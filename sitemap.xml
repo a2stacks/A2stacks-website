@@ -5,38 +5,56 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://a2stacks.com/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://a2stacks.com/#services</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://a2stacks.com/ai-development</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://a2stacks.com/#founders</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://a2stacks.com/ai-agents</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://a2stacks.com/#process</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://a2stacks.com/web-development</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://a2stacks.com/#work</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://a2stacks.com/enterprise-software</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://a2stacks.com/#contact</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://a2stacks.com/automation</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://a2stacks.com/mobile-app-development</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://a2stacks.com/case-studies</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://a2stacks.com/insights</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

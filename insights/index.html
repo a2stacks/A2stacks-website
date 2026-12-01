@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>Engineering Insights & Architecture Guides | A2Stacks Technologies</title>
+  <meta name="description" content="Practical engineering guides on AI agents, RAG architectures, custom CRM vs SaaS, legacy AI integration, and scalable API-driven web applications.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://a2stacks.com/insights">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a2stacks.com/insights">
+  <meta property="og:title" content="Engineering Insights & Architecture Guides | A2Stacks Technologies">
+  <meta property="og:description" content="Practical engineering guides on AI agents, RAG architectures, custom CRM vs SaaS, legacy AI integration, and scalable API-driven web applications.">
+  <meta property="og:image" content="https://a2stacks.com/assets/photos/Ananta.png">
+  <meta property="og:site_name" content="A2Stacks Technologies">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Engineering Insights & Architecture Guides | A2Stacks Technologies">
+  <meta name="twitter:description" content="Practical engineering guides on AI agents, RAG architectures, custom CRM vs SaaS, legacy AI integration, and scalable API-driven web applications.">
+  <meta name="twitter:image" content="https://a2stacks.com/assets/photos/Ananta.png">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=3.7">
+  <link rel="stylesheet" href="/assets/subpage.css?v=1.0">
+
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('a2stacks_theme') || localStorage.getItem('aa_theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.classList.add('theme-preload-light');
+          document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.remove('dark-theme');
+            document.body.classList.add('light-theme');
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Engineering Insights & Architecture Guides | A2Stacks Technologies",
+      "description": "Practical engineering guides on AI agents, RAG architectures, custom CRM vs SaaS, legacy AI integration, and scalable API-driven web applications.",
+      "url": "https://a2stacks.com/insights",
+      "isPartOf": {
+        "@id": "https://a2stacks.com/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://a2stacks.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Engineering Insights",
+          "item": "https://a2stacks.com/insights"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="dark-theme">
+  <header class="site-header" id="siteHeader">
+    <nav class="nav container" aria-label="Primary Navigation">
+      <a class="brand" href="/" aria-label="A2Stacks Technologies Home">
+        <div class="brand-logo-wrap">
+          <svg class="brand-svg" width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 38L8 30L24 22L40 30L24 38Z" stroke="#d4af37" stroke-width="2" fill="rgba(212, 175, 55, 0.12)" stroke-linejoin="round"/>
+            <path d="M24 28L8 20L24 12L40 20L24 28Z" stroke="#d4af37" stroke-width="2" fill="rgba(212, 175, 55, 0.2)" stroke-linejoin="round"/>
+            <path d="M24 18L12 12L24 6L36 12L24 18Z" stroke="#00f0ff" stroke-width="2.4" fill="rgba(0, 240, 255, 0.28)" stroke-linejoin="round"/>
+            <circle cx="24" cy="12" r="2.5" fill="#00f0ff"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong class="brand-name"><span class="brand-accent">A<sup class="brand-sup">2</sup></span>Stacks</strong>
+          <small class="brand-tagline">TECHNOLOGIES</small>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="/" class="nav-item">Home</a>
+        <a href="/ai-development" class="nav-item">AI Engineering</a>
+        <a href="/web-development" class="nav-item">Web Apps</a>
+        <a href="/enterprise-software" class="nav-item">Enterprise</a>
+        <a href="/case-studies" class="nav-item">Case Studies</a>
+        <a href="/insights" class="nav-item">Insights</a>
+        <div class="nav-cta-group">
+          <a class="nav-cta button-luxury-outline" href="/#contact">
+            <span>Start a Project</span>
+            <svg class="cta-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/917978991323?text=Hello%20a2stacks%20technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="whatsapp-quick-btn" title="Chat on WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="whatsapp-label">WhatsApp</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="subpage-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a> <span>/</span> <span>Engineering Insights</span>
+        </nav>
+        <div class="section-badge">TECHNICAL ARCHITECTURE NOTES</div>
+        <h1 class="subpage-title">Engineering <em class="luxury-gold-text">Insights &amp; Guides</em></h1>
+        <p class="subpage-lead">Practical notes from our engineering practice on AI agents, RAG pipelines, custom enterprise software, and scalable web architectures.</p>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container">
+        <div class="subpage-grid-2">
+          
+          <article class="subpage-card" id="ai-agents-guide">
+            <span class="subpage-card-num">GUIDE 01 // AI AGENTS</span>
+            <h3>How to Build AI Agents for Business Workflows</h3>
+            <p>Production AI agents succeed when constrained by deterministic tool schemas, clear fallback paths, and strict permission boundaries—not open-ended prompts. Learn how we structure tool-calling, state validation, and human escalation.</p>
+            <div style="margin-top: 18px;"><a href="/ai-agents" class="service-detail-link" style="margin-right: 12px;">Explore AI Agent Services &rarr;</a> <a href="/automation" class="service-detail-link" style="margin-right: 12px;">Workflow Automation &rarr;</a></div>
+          </article>
+          <article class="subpage-card" id="custom-crm">
+            <span class="subpage-card-num">GUIDE 02 // ENTERPRISE ARCHITECTURE</span>
+            <h3>Custom CRM vs Ready-Made CRM: When Does Custom Development Make Sense?</h3>
+            <p>Off-the-shelf CRMs work well for standard sales pipelines, but per-seat pricing and rigid data models break down when your operations involve custom billing, multi-role approvals, or institutional rules.</p>
+            <div style="margin-top: 18px;"><a href="/enterprise-software" class="service-detail-link" style="margin-right: 12px;">Enterprise Software Services &rarr;</a> <a href="/case-studies#ctc-sms" class="service-detail-link" style="margin-right: 12px;">View CTC SMS Case Study &rarr;</a></div>
+          </article>
+          <article class="subpage-card" id="legacy-ai">
+            <span class="subpage-card-num">GUIDE 03 // SYSTEMS INTEGRATION</span>
+            <h3>Integrating AI into Legacy Enterprise Software</h3>
+            <p>You rarely need to rewrite an entire legacy ERP to add intelligence. By wrapping existing SQL databases or REST services behind a clean API gateway, you can introduce document extraction, search, and triage safely.</p>
+            <div style="margin-top: 18px;"><a href="/ai-development" class="service-detail-link" style="margin-right: 12px;">AI Development Services &rarr;</a> <a href="/enterprise-software" class="service-detail-link" style="margin-right: 12px;">Enterprise Software &rarr;</a></div>
+          </article>
+          <article class="subpage-card" id="ai-automation">
+            <span class="subpage-card-num">GUIDE 04 // PRODUCTION AUTOMATION</span>
+            <h3>Designing Production-Ready AI Automation Systems</h3>
+            <p>Reliable automation separates deterministic orchestration (retries, idempotency keys, webhook verification) from probabilistic LLM steps—ensuring bad model outputs never corrupt business records.</p>
+            <div style="margin-top: 18px;"><a href="/automation" class="service-detail-link" style="margin-right: 12px;">Workflow Automation &rarr;</a> <a href="/ai-agents" class="service-detail-link" style="margin-right: 12px;">AI Agent Services &rarr;</a></div>
+          </article>
+          <article class="subpage-card" id="scalable-apis">
+            <span class="subpage-card-num">GUIDE 05 // WEB & BACKEND</span>
+            <h3>Building Scalable API-Driven Business Applications</h3>
+            <p>Clean API boundaries, indexed relational schemas, stateless JWT auth, and lightweight frontends allow your web platform and Android app to share one reliable source of truth.</p>
+            <div style="margin-top: 18px;"><a href="/web-development" class="service-detail-link" style="margin-right: 12px;">Custom Web Development &rarr;</a> <a href="/mobile-app-development" class="service-detail-link" style="margin-right: 12px;">Android App Development &rarr;</a></div>
+          </article>
+          <article class="subpage-card" id="rag-architecture">
+            <span class="subpage-card-num">GUIDE 06 // APPLIED AI</span>
+            <h3>RAG Architecture for Enterprise Knowledge Systems</h3>
+            <p>Effective Retrieval-Augmented Generation depends far more on document chunking, metadata filtering, and hybrid search than on swapping foundation models. See how we ground answers in verifiable citations.</p>
+            <div style="margin-top: 18px;"><a href="/ai-development" class="service-detail-link" style="margin-right: 12px;">AI Development Services &rarr;</a> <a href="/case-studies#nyayavakil" class="service-detail-link" style="margin-right: 12px;">NyayaVakil Case Study &rarr;</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="/" class="brand footer-brand">
+          <div class="brand-copy">
+            <strong class="brand-name"><span class="brand-accent">A<sup class="brand-sup">2</sup></span>Stacks</strong>
+            <small class="brand-tagline">TECHNOLOGIES</small>
+          </div>
+        </a>
+        <p class="footer-motto">Turning Ideas Into Technology.</p>
+        <p class="footer-bio">
+          Independent senior engineering studio dedicated to AI systems, custom software, and high-performance web architecture.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="col-title">DEDICATED SERVICES</span>
+        <a href="/ai-development">AI Development</a>
+        <a href="/ai-agents">AI Agent Systems</a>
+        <a href="/web-development">Web Applications</a>
+        <a href="/enterprise-software">Enterprise Software</a>
+        <a href="/automation">Workflow Automation</a>
+        <a href="/mobile-app-development">Android Apps</a>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="col-title">PROOF &amp; RESOURCES</span>
+        <a href="/case-studies">Engineering Case Studies</a>
+        <a href="/insights">Architecture Insights</a>
+        <a href="/#engineers">Meet the Engineers</a>
+        <a href="/#faq">Frequently Asked Questions</a>
+        <a href="/#contact">Initiate a Project</a>
+      </div>
+
+      <div class="footer-contact-col">
+        <span class="col-title">OPERATIONAL HUBS</span>
+        <p class="hub-address">
+          Angul, Odisha<br>
+          Bharatpur, Bhubaneswar, Odisha
+        </p>
+        <p class="hub-address" style="margin-top: 10px;">
+          <a href="mailto:a2stacksofficial@gmail.com" style="color: var(--gold-primary); text-decoration: none;">a2stacksofficial@gmail.com</a><br>
+          <a href="tel:+917978991323" style="color: var(--text-secondary); text-decoration: none;">+91 79789 91323</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <div class="copyright-text">
+        &copy; 2026 A2Stacks Technologies. All rights reserved. Senior engineering practice.
+      </div>
+      <div class="footer-signature">
+        DESIGNED WITH INTENTION · ENGINEERED WITH PRECISION
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
