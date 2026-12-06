@@ -332,11 +332,20 @@ body.light-theme .service-detail-link {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .subpage-hero .subpage-title {
-    animation: page-title-enter 260ms ease-out;
+  .hero-content, .subpage-hero .subpage-title {
+    animation: studio-arrive 360ms ease-out both;
   }
-  @keyframes page-title-enter {
-    from { transform: translateY(5px); }
-    to { transform: translateY(0); }
+
+  .hero-art-col, .subpage-hero .subpage-lead {
+    animation: studio-arrive 420ms 60ms ease-out both;
+  }
+
+  @keyframes studio-arrive {
+    from { opacity: .85; translate: 0 8px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .subpage-menu[open] ul {
+    animation: studio-arrive 160ms ease-out;
   }
 }
