@@ -65,7 +65,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="assets/style.css?v=3.9">
-  <link rel="stylesheet" href="assets/subpage.css?v=1.1">
+  <link rel="stylesheet" href="assets/subpage.css?v=1.2">
 
   <script src="/assets/theme.js"></script>
 
@@ -248,7 +248,6 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="/assets/studio.css">
 </head>
 <body class="dark-theme">
 
@@ -265,7 +264,22 @@
   <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Status / Announcement Ribbon -->
-
+  <aside class="announcement-bar" role="complementary" aria-label="Studio status">
+    <div class="container announcement-inner">
+      <div class="status-indicator">
+        <span class="status-pulse"></span>
+        <span class="status-text">INDEPENDENT DIGITAL STUDIO</span>
+      </div>
+      <div class="announcement-message">
+        <span>Available for Select Q1/Q2 Projects</span>
+        <span class="announcement-sep">✦</span>
+        <span class="highlight-gold">Direct Senior Engineer Collaboration</span>
+        <span class="announcement-sep">✦</span>
+        <span>Odisha, India · Global Delivery</span>
+      </div>
+      <a href="#contact" class="announcement-link">Book Consultation <span>→</span></a>
+    </div>
+  </aside>
 
   <!-- Master Site Header -->
   <header class="site-header" id="top">
@@ -384,23 +398,318 @@
   </div>
 
   <main>
-    <section class="studio-hero" id="hero">
-      <div class="container studio-stage">
-        <div class="studio-intro">
-          <p class="studio-kicker">Independent engineering studio &nbsp;/&nbsp; Odisha, India</p>
-          <h1>Software for the<br>way you <em>work.</em></h1>
-          <p class="studio-deck">We build customer-facing websites, internal business systems and applied AI. Work directly with the engineers who design and ship your product.</p>
-          <div class="studio-actions"><a class="button button-gold" href="#contact">Start a project &nearr;</a><a class="studio-link" href="/case-studies">Explore our work &rarr;</a></div>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+      <div class="hero-ambient-orb orb-gold"></div>
+      <div class="hero-ambient-orb orb-sapphire"></div>
+      <div class="hero-grid-overlay"></div>
+
+      <div class="container hero-inner">
+        <!-- Hero Text Column -->
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-badge">SENIOR ENGINEERING STUDIO</span>
+            <span class="eyebrow-line"></span>
+            <span class="eyebrow-caption">IDEAS, ENGINEERED FOR IMPACT</span>
+          </div>
+
+          <h1 class="hero-title">
+            Technology,<br>
+            <span class="serif-italic luxury-gold-text">beautifully</span><br>
+            engineered.
+          </h1>
+
+          <p class="hero-lead">
+            We architect bespoke high-performance websites, enterprise CRM systems, autonomous AI integrations, and mission-critical software for ambitious visionaries and growing businesses.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-gold magnetic-btn" href="#contact">
+              <span>Initiate Project</span>
+              <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+            </a>
+            <a class="button button-ghost magnetic-btn" href="#work">
+              <span>Explore Selected Work</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-proof-strip">
+            <div class="proof-avatars">
+              <span class="avatar-tag avatar-photo-tag" title="Asutosh Sahu (Lead Software Architect)">
+                <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu" class="hero-avatar-img">
+              </span>
+              <span class="avatar-tag avatar-photo-tag" title="Ananta Kishore Swain (Lead AI &amp; Systems Engineer)">
+                <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain" class="hero-avatar-img">
+              </span>
+            </div>
+            <div class="proof-text">
+              <strong>Direct Senior Engineer Engagement</strong>
+              <span>No account managers. Zero middlemen. Personal attention from blueprint to scale.</span>
+            </div>
+          </div>
         </div>
-        <div class="stack-figure" aria-hidden="true"><div class="stack-axis"></div><div class="stack-model"><i></i><i></i><i></i><i></i><i></i></div></div>
+
+        <!-- Hero 3D Interactive Console & Holographic Showcase -->
+        <div class="hero-art-col">
+          <div class="tech-orbit orbit-outer"></div>
+          <div class="tech-orbit orbit-inner"></div>
+
+          <!-- 3D Interactive Tilt Console -->
+          <div class="tech-console tilt-card" id="heroConsole" data-tilt>
+            <!-- Console Window Bar -->
+            <div class="console-head">
+              <div class="console-lights">
+                <span class="light red"></span>
+                <span class="light yellow"></span>
+                <span class="light green"></span>
+              </div>
+              <div class="console-tabs" id="consoleTabs">
+                <button class="console-tab active" data-file="architecture">system.ts</button>
+                <button class="console-tab" data-file="ai_agent">ai_agent.py</button>
+                <button class="console-tab" data-file="metrics">metrics.json</button>
+              </div>
+              <div class="console-status">
+                <span class="live-dot"></span>
+                <span class="status-code">PROD_ONLINE</span>
+              </div>
+            </div>
+
+            <!-- Console Code Body -->
+            <div class="console-body">
+              <div class="code-editor-lines" id="consoleCode">
+                <!-- Dynamically injected terminal typing effect -->
+              </div>
+            </div>
+
+            <!-- Console HUD Footer -->
+            <div class="console-footer">
+              <div class="hud-item">
+                <span class="hud-label">STACK:</span>
+                <span class="hud-value">FULL-STACK & AI</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">LATENCY:</span>
+                <span class="hud-value text-gold">12ms // OPTIMIZED</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">STUDIO:</span>
+                <span class="hud-value text-cyan">A2STACKS_CORE ✦</span>
+              </div>
+            </div>
+
+            <!-- Console Corner Accents -->
+            <span class="bracket bracket-tl"></span>
+            <span class="bracket bracket-tr"></span>
+            <span class="bracket bracket-bl"></span>
+            <span class="bracket bracket-br"></span>
+          </div>
+
+          <!-- Floating Ambient Tech Chips -->
+          <div class="floating-badge badge-top-right">
+            <div class="badge-icon">✦</div>
+            <div class="badge-content">
+              <strong>AI & Automation</strong>
+              <small>Gemini · Custom Agents · Workflows</small>
+            </div>
+          </div>
+
+          <div class="floating-badge badge-bottom-left">
+            <div class="badge-icon">⚡</div>
+            <div class="badge-content">
+              <strong>99+ Performance Index</strong>
+              <small>Sub-second Latency Architectures</small>
+            </div>
+          </div>
+
+        </div>
       </div>
-      <nav class="container studio-disciplines" aria-label="Engineering disciplines">
-        <a href="/web-development">Web platforms <span>&nearr;</span></a><a href="/enterprise-software">Enterprise systems <span>&nearr;</span></a><a href="/ai-development">Applied AI <span>&nearr;</span></a>
-      </nav>
+
+      <!-- Hero Bottom Luxury Stats Console -->
+      <div class="hero-stats-wrapper">
+        <div class="container">
+          <div class="hero-stats-console spotlight-card" id="statsConsole">
+            <div class="console-glow-accent"></div>
+
+            <!-- Stat Module 1 -->
+            <div class="stat-card">
+              <div class="stat-top-meta">
+                <div class="stat-icon-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <span class="stat-tag">SENIOR TALENT</span>
+              </div>
+              <div class="stat-value-group">
+                <span class="stat-number" data-target="100">100</span>
+                <span class="stat-unit">%</span>
+              </div>
+              <h4 class="stat-title">Direct Senior Engineering</h4>
+              <p class="stat-caption">Direct execution by Asutosh &amp; Ananta. Zero interns.</p>
+            </div>
+
+            <div class="stat-divider-needle"></div>
+
+            <!-- Stat Module 2 -->
+            <div class="stat-card">
+              <div class="stat-top-meta">
+                <div class="stat-icon-badge cyan-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <span class="stat-tag">HIGH RELIABILITY</span>
+              </div>
+              <div class="stat-value-group">
+                <span class="stat-number" data-target="99.9">99.9</span>
+                <span class="stat-unit">%</span>
+              </div>
+              <h4 class="stat-title">Uptime &amp; SLA Focus</h4>
+              <p class="stat-caption">Sub-second latency &amp; enterprise-grade cloud architecture.</p>
+            </div>
+
+            <div class="stat-divider-needle"></div>
+
+            <!-- Stat Module 3 -->
+            <div class="stat-card">
+              <div class="stat-top-meta">
+                <div class="stat-icon-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                </div>
+                <span class="stat-tag">FULL SPECTRUM</span>
+              </div>
+              <div class="stat-value-group">
+                <span class="stat-number" data-target="8" data-pad="true">08</span>
+                <span class="stat-unit">+</span>
+              </div>
+              <h4 class="stat-title">Core Digital Disciplines</h4>
+              <p class="stat-caption">Web, Custom CRM, AI Agents, Mobile &amp; Business Software.</p>
+            </div>
+
+            <div class="stat-divider-needle"></div>
+
+            <!-- Stat Module 4 -->
+            <div class="stat-card">
+              <div class="stat-top-meta">
+                <div class="stat-icon-badge emerald-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <span class="stat-tag">ALWAYS ON</span>
+              </div>
+              <div class="stat-value-group">
+                <span class="stat-number" data-target="24">24</span>
+                <span class="stat-unit">/7</span>
+              </div>
+              <h4 class="stat-title">Direct Channel Access</h4>
+              <p class="stat-caption">Instant WhatsApp &amp; private client communications.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH MARQUEE (Infinite Luxury Ticker) -->
+    <section class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span class="mq-item"><i class="mq-dot"></i>REACT / NEXT.JS</span>
+          <span class="mq-item"><i class="mq-dot"></i>TYPESCRIPT</span>
+          <span class="mq-item"><i class="mq-dot"></i>PYTHON & AI AGENTS</span>
+          <span class="mq-item"><i class="mq-dot"></i>CUSTOM ENTERPRISE CRM</span>
+          <span class="mq-item"><i class="mq-dot"></i>SUPABASE & POSTGRES</span>
+          <span class="mq-item"><i class="mq-dot"></i>NODE.JS ARCHITECTURE</span>
+          <span class="mq-item"><i class="mq-dot"></i>NATIVE ANDROID DEV</span>
+          <span class="mq-item"><i class="mq-dot"></i>REST & GRAPHQL APIS</span>
+          <span class="mq-item"><i class="mq-dot"></i>HIGH-CONVERSION UI/UX</span>
+        </div>
+        <!-- Duplicate for continuous loop -->
+        <div class="marquee-content" aria-hidden="true">
+          <span class="mq-item"><i class="mq-dot"></i>REACT / NEXT.JS</span>
+          <span class="mq-item"><i class="mq-dot"></i>TYPESCRIPT</span>
+          <span class="mq-item"><i class="mq-dot"></i>PYTHON & AI AGENTS</span>
+          <span class="mq-item"><i class="mq-dot"></i>CUSTOM ENTERPRISE CRM</span>
+          <span class="mq-item"><i class="mq-dot"></i>SUPABASE & POSTGRES</span>
+          <span class="mq-item"><i class="mq-dot"></i>NODE.JS ARCHITECTURE</span>
+          <span class="mq-item"><i class="mq-dot"></i>NATIVE ANDROID DEV</span>
+          <span class="mq-item"><i class="mq-dot"></i>REST & GRAPHQL APIS</span>
+          <span class="mq-item"><i class="mq-dot"></i>HIGH-CONVERSION UI/UX</span>
+        </div>
+      </div>
     </section>
 
     <!-- ABOUT SECTION -->
+    <section class="section intro-section" id="about">
+      <div class="container">
+        <div class="section-badge reveal">01 // THE STUDIO PHILOSOPHY</div>
 
+        <div class="intro-main-grid">
+          <div class="intro-headline reveal">
+            <h2>
+              A focused team.<br>
+              <em class="luxury-gold-text">Uncompromising</em><br>
+              craftsmanship.
+            </h2>
+            <p class="large-lead">
+              A2Stacks Technologies was forged on a straightforward conviction: exceptional software doesn’t come from bloated agencies and detached managers. It is born when ambitious business leaders work directly with senior architects and engineers.
+            </p>
+            <div class="intro-cta-wrap">
+              <a class="under-link" href="#engineers">
+                <span>Meet the Engineers</span>
+                <span class="link-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="intro-cards-col">
+            <!-- Luxury Feature Card 1 -->
+            <div class="pillar-card spotlight-card reveal">
+              <div class="pillar-num">01</div>
+              <div class="pillar-header">
+                <div class="pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3>Architectural Rigor</h3>
+              </div>
+              <p>We write clean, modular, and maintainable code built to endure. Every database query, state transition, and layout is tuned for speed, reliability, and security.</p>
+            </div>
+
+            <!-- Luxury Feature Card 2 -->
+            <div class="pillar-card spotlight-card reveal">
+              <div class="pillar-num">02</div>
+              <div class="pillar-header">
+                <div class="pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <h3>Intelligent Automation</h3>
+              </div>
+              <p>We infuse modern intelligence into daily operations. From autonomous AI support agents to smart predictive dashboards, we give your business an automated technological edge.</p>
+            </div>
+
+            <!-- Luxury Feature Card 3 -->
+            <div class="pillar-card spotlight-card reveal">
+              <div class="pillar-num">03</div>
+              <div class="pillar-header">
+                <div class="pillar-icon">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                </div>
+                <h3>Velocity &amp; Accountability</h3>
+              </div>
+              <p>Direct lines of communication, weekly demonstrable milestones, and rapid iteration cycles. You remain in complete control with 100% intellectual property ownership.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Studio Quote Banner -->
+        <div class="quote-banner reveal">
+          <div class="quote-symbol">“</div>
+          <blockquote class="quote-text">
+            Great technology should feel effortless to the user while quietly executing immense computational power beneath the surface.
+          </blockquote>
+          <div class="quote-author">
+            <strong>ASUTOSH SAHU &amp; ANANTA KISHORE SWAIN</strong>
+            <small>ENGINEERING LEADERSHIP · A2STACKS TECHNOLOGIES</small>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- SERVICES SECTION -->
     <section class="section services-section" id="services">
@@ -409,7 +718,8 @@
           <div>
             <div class="section-badge">02 // CAPABILITIES &amp; EXPERTISE</div>
             <h2 class="section-title">
-              Engineering services
+              Digital solutions,<br>
+              <em class="luxury-gold-text">crafted with purpose.</em>
             </h2>
           </div>
           <p class="section-subtitle">
@@ -433,7 +743,8 @@
           <div>
             <div class="section-badge">03 // SELECTED CASE STUDIES</div>
             <h2 class="section-title">
-              Selected client work
+              Engineered to perform,<br>
+              <em class="luxury-gold-text">designed to lead.</em>
             </h2>
           </div>
           <p class="section-subtitle">
@@ -767,81 +1078,6 @@
     </section>
 
     <!-- BLUEPRINT & PROCESS SECTION -->
-    <section class="section intro-section" id="about">
-      <div class="container">
-        <div class="section-badge reveal">01 // THE STUDIO PHILOSOPHY</div>
-
-        <div class="intro-main-grid">
-          <div class="intro-headline reveal">
-            <h2>
-              A focused team.<br>
-              <em class="luxury-gold-text">Uncompromising</em><br>
-              craftsmanship.
-            </h2>
-            <p class="large-lead">
-              A2Stacks Technologies was forged on a straightforward conviction: exceptional software doesn’t come from bloated agencies and detached managers. It is born when ambitious business leaders work directly with senior architects and engineers.
-            </p>
-            <div class="intro-cta-wrap">
-              <a class="under-link" href="#engineers">
-                <span>Meet the Engineers</span>
-                <span class="link-arrow">↗</span>
-              </a>
-            </div>
-          </div>
-
-          <div class="intro-cards-col">
-            <!-- Luxury Feature Card 1 -->
-            <div class="pillar-card spotlight-card reveal">
-              <div class="pillar-num">01</div>
-              <div class="pillar-header">
-                <div class="pillar-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                </div>
-                <h3>Architectural Rigor</h3>
-              </div>
-              <p>We write clean, modular, and maintainable code built to endure. Every database query, state transition, and layout is tuned for speed, reliability, and security.</p>
-            </div>
-
-            <!-- Luxury Feature Card 2 -->
-            <div class="pillar-card spotlight-card reveal">
-              <div class="pillar-num">02</div>
-              <div class="pillar-header">
-                <div class="pillar-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-                </div>
-                <h3>Intelligent Automation</h3>
-              </div>
-              <p>We infuse modern intelligence into daily operations. From autonomous AI support agents to smart predictive dashboards, we give your business an automated technological edge.</p>
-            </div>
-
-            <!-- Luxury Feature Card 3 -->
-            <div class="pillar-card spotlight-card reveal">
-              <div class="pillar-num">03</div>
-              <div class="pillar-header">
-                <div class="pillar-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-                </div>
-                <h3>Velocity &amp; Accountability</h3>
-              </div>
-              <p>Direct lines of communication, weekly demonstrable milestones, and rapid iteration cycles. You remain in complete control with 100% intellectual property ownership.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Studio Quote Banner -->
-        <div class="quote-banner reveal">
-          <div class="quote-symbol">“</div>
-          <blockquote class="quote-text">
-            Great technology should feel effortless to the user while quietly executing immense computational power beneath the surface.
-          </blockquote>
-          <div class="quote-author">
-            <strong>ASUTOSH SAHU &amp; ANANTA KISHORE SWAIN</strong>
-            <small>ENGINEERING LEADERSHIP · A2STACKS TECHNOLOGIES</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section process-section" id="process">
       <div class="container">
         <div class="section-head-split reveal">
