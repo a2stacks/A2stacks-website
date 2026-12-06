@@ -31,21 +31,7 @@
   <link rel="stylesheet" href="/assets/style.css?v=3.7">
   <link rel="stylesheet" href="/assets/subpage.css?v=1.0">
 
-  <script>
-    (function() {
-      try {
-        var saved = localStorage.getItem('a2stacks_theme') || localStorage.getItem('aa_theme');
-        if (saved === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.classList.add('theme-preload-light');
-          document.addEventListener('DOMContentLoaded', function() {
-            document.body.classList.remove('dark-theme');
-            document.body.classList.add('light-theme');
-          });
-        }
-      } catch(e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
 
   <script type="application/ld+json">
   {
