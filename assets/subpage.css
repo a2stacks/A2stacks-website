@@ -326,3 +326,17 @@ body.light-theme .service-detail-link {
     padding: 22px 18px;
   }
 }
+
+.nav-item[aria-current="page"], .subpage-menu a[aria-current="page"] {
+  color: var(--gold-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .subpage-hero .subpage-title {
+    animation: page-title-enter 260ms ease-out;
+  }
+  @keyframes page-title-enter {
+    from { transform: translateY(5px); }
+    to { transform: translateY(0); }
+  }
+}

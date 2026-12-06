@@ -749,6 +749,12 @@
   /* ==========================================================================
      12. Service Selection Link Router (Pre-fill contact form from card)
      ========================================================================== */
+  const requestedService = new URLSearchParams(location.search).get('service');
+  const serviceSelect = document.getElementById('userService');
+  if (serviceSelect && Array.from(serviceSelect.options).some(option => option.value === requestedService)) {
+    serviceSelect.value = requestedService;
+  }
+
   const serviceActionLinks = document.querySelectorAll('[data-select-service]');
   const userServiceSelect = document.getElementById('userService');
 
