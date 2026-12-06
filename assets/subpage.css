@@ -2,6 +2,49 @@
    A2Stacks Technologies — Dedicated Service, Case Study & Insights Styles
    ========================================================================== */
 
+.subpage-menu {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .subpage-menu {
+    display: block;
+    position: relative;
+  }
+
+  .subpage-menu summary {
+    padding: 10px 14px;
+    color: var(--text-primary);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .subpage-menu ul {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(230px, 70vw);
+    padding: 8px;
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+    list-style: none;
+  }
+
+  .subpage-menu a {
+    display: block;
+    padding: 10px 12px;
+    color: var(--text-primary);
+  }
+
+  .subpage-menu a:hover,
+  .subpage-menu a:focus-visible {
+    color: var(--gold-primary);
+  }
+}
+
 .subpage-hero {
   position: relative;
   padding: 150px 0 72px;

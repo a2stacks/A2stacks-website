@@ -41,95 +41,10 @@
   updateThemeUI();
 
   /* ==========================================================================
-     00. Cinematic Film Intro / Opening Animation Controller
-     ========================================================================== */
-  const cinematicIntro = document.getElementById('cinematicIntro');
-  const introLoaderBar = document.getElementById('introLoaderBar');
-  const introPercent = document.getElementById('introPercent');
-  const introStatusCode = document.getElementById('introStatusCode');
-  const introSkipBtn = document.getElementById('introSkipBtn');
-
-  let introCompleted = false;
-
-  function endCinematicIntro() {
-    if (introCompleted || !cinematicIntro) return;
-    introCompleted = true;
-
-    // Trigger anamorphic shutter curtain parting & beam sweep
-    cinematicIntro.classList.add('intro-revealing');
-    document.body.classList.remove('intro-active');
-
-    setTimeout(() => {
-      cinematicIntro.classList.add('intro-dismissed');
-      // Trigger hero reveals cleanly
-      document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
-      if (typeof runStatsCounter === 'function') {
-        runStatsCounter();
-      }
-    }, 850);
-  }
-
-  if (cinematicIntro && !prefersReducedMotion) {
-    cinematicIntro.hidden = false;
-    document.body.classList.add('intro-active');
-    const startTime = performance.now();
-    const duration = 2200; // 2.2 seconds total intro duration
-    const statusMessages = [
-      { at: 0, text: 'INITIALIZING_STUDIO_SYSTEMS' },
-      { at: 32, text: 'CALIBRATING_LUXURY_ENGINES' },
-      { at: 68, text: 'SYNCHRONIZING_ENGINEERING_CORE' },
-      { at: 94, text: 'SYSTEM_READY // WELCOME' }
-    ];
-
-    function updateIntroProgress(currentTime) {
-      if (introCompleted) return;
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Custom cinematic ease
-      const easeVal = 1 - Math.pow(1 - progress, 2.5);
-      const percent = Math.floor(easeVal * 100);
-
-      if (introLoaderBar) introLoaderBar.style.width = `${percent}%`;
-      if (introPercent) introPercent.textContent = (percent < 10 ? '0' : '') + percent + '%';
-
-      // Update status text
-      const currentStatus = statusMessages.slice().reverse().find(s => percent >= s.at);
-      if (currentStatus && introStatusCode && introStatusCode.textContent !== currentStatus.text) {
-        introStatusCode.textContent = currentStatus.text;
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(updateIntroProgress);
-      } else {
-        setTimeout(endCinematicIntro, 350);
-      }
-    }
-    requestAnimationFrame(updateIntroProgress);
-
-    // Skip handlers
-    introSkipBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      endCinematicIntro();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !introCompleted) {
-        endCinematicIntro();
-      }
-    });
-
-    cinematicIntro.addEventListener('click', () => {
-      if (!introCompleted) {
-        endCinematicIntro();
-      }
-    });
-  }
-
-  /* ==========================================================================
      01. Interactive Dynamic Background Canvas (Constellation & Luxury Starfield)
      ========================================================================== */
   const canvas = document.getElementById('bgCanvas');
-  if (canvas && !prefersReducedMotion) {
+  if (canvas && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -632,31 +547,30 @@
     iframe.style.transform = `scale(${scale})`;
   }
 
-  function setupLiveIframeListeners() {
-    const cadlabIframe = document.getElementById('cadlabLiveIframe');
-    const mockupLoader = document.getElementById('mockupLoader');
-    if (cadlabIframe && mockupLoader) {
-      cadlabIframe.addEventListener('load', () => {
-        mockupLoader.classList.add('is-loaded');
-        scaleCadlabIframe();
-      });
-      // Fallback timer ensuring loader disappears smoothly
-      setTimeout(() => {
-        mockupLoader.classList.add('is-loaded');
-        scaleCadlabIframe();
-      }, 3500);
-    }
-  }
-
-  reloadMockupBtn?.addEventListener('click', () => {
+  let cadlabLoadTimeout;
+  function loadCadlabIframe(reload = false) {
     const iframe = document.getElementById('cadlabLiveIframe');
     const loader = document.getElementById('mockupLoader');
-    if (iframe) {
-      loader?.classList.remove('is-loaded');
-      const baseSrc = 'https://cadlab.co.in/';
-      iframe.src = baseSrc + (baseSrc.includes('?') ? '&' : '?') + 't=' + Date.now();
+    if (!iframe || (!reload && iframe.hasAttribute('src'))) return;
+
+    const url = new URL(iframe.dataset.src);
+    if (reload) url.searchParams.set('t', Date.now());
+    loader?.classList.remove('is-loaded');
+    clearTimeout(cadlabLoadTimeout);
+    function finishLoading() {
+      loader?.classList.add('is-loaded');
+      scaleCadlabIframe();
     }
-  });
+    iframe.onload = () => {
+      clearTimeout(cadlabLoadTimeout);
+      finishLoading();
+    };
+    iframe.src = url.href;
+    scaleCadlabIframe();
+    cadlabLoadTimeout = setTimeout(finishLoading, 3500);
+  }
+
+  reloadMockupBtn?.addEventListener('click', () => loadCadlabIframe(true));
 
   window.addEventListener('resize', scaleCadlabIframe);
   window.addEventListener('load', scaleCadlabIframe);
@@ -667,9 +581,14 @@
     }
   }
 
-  // Initial call on page load
-  setupLiveIframeListeners();
-  setTimeout(scaleCadlabIframe, 150);
+  if (cadlabMockup && 'IntersectionObserver' in window) {
+    const mockupObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      loadCadlabIframe();
+    });
+    mockupObserver.observe(cadlabMockup);
+  }
 
   const mockViews = {
     live: `
@@ -679,7 +598,7 @@
           <span>Connecting to live cadlab.co.in...</span>
         </div>
         <iframe 
-          src="https://cadlab.co.in/" 
+          data-src="https://cadlab.co.in/"
           id="cadlabLiveIframe" 
           class="mockup-live-iframe"
           title="CadlaB | Geospatial Intelligence &amp; Engineering Live Site"
@@ -787,11 +706,7 @@
         this.classList.add('active');
         cadlabMockup.classList.toggle('has-live-frame', viewKey === 'live');
         cadlabMockup.innerHTML = mockViews[viewKey];
-        if (viewKey === 'live') {
-          setupLiveIframeListeners();
-          scaleCadlabIframe();
-          setTimeout(scaleCadlabIframe, 100);
-        }
+        if (viewKey === 'live') loadCadlabIframe();
       }
     });
   });
@@ -914,25 +829,32 @@
   const submitBtnText = document.getElementById('submitBtnText');
   const submitBtn = document.getElementById('submitBtn');
   const formHintText = document.getElementById('formHintText');
+  const contactDraft = document.getElementById('contactDraft');
+  const contactDraftTitle = document.getElementById('contactDraftTitle');
+  const contactDraftLink = document.getElementById('contactDraftLink');
+  const contactDraftGmail = document.getElementById('contactDraftGmail');
+  const contactDraftCopy = document.getElementById('contactDraftCopy');
+  const contactDraftStatus = document.getElementById('contactDraftStatus');
+  const contactDraftText = document.getElementById('contactDraftText');
 
   function setDispatchChannel(channel) {
     if (dispatchChannelInput) dispatchChannelInput.value = channel;
     const isWa = channel === 'whatsapp';
     chooseEmailBtn?.classList.toggle('active', !isWa);
     chooseWhatsAppBtn?.classList.toggle('active', isWa);
+    chooseEmailBtn?.setAttribute('aria-pressed', String(!isWa));
+    chooseWhatsAppBtn?.setAttribute('aria-pressed', String(isWa));
 
     if (submitBtnText) {
-      submitBtnText.textContent = isWa ? 'Transmit via WhatsApp' : 'Transmit via Email';
+      submitBtnText.textContent = isWa ? 'Prepare WhatsApp Draft' : 'Prepare Email';
     }
     if (submitBtn) {
       submitBtn.classList.toggle('button-whatsapp-active', isWa);
     }
     if (formHintText) {
-      if (isWa) {
-        formHintText.innerHTML = 'Submitting formats your scope into an instant inquiry brief and opens WhatsApp with <strong>+91 79789 91323</strong>.';
-      } else {
-        formHintText.innerHTML = `Submitting opens your native mail client with a structured project brief addressed to <strong>${CONTACT_EMAIL}</strong>.`;
-      }
+      formHintText.textContent = isWa
+        ? 'Review and send the draft in WhatsApp.'
+        : 'Review and send the draft from your email app or Gmail.';
     }
   }
 
@@ -952,6 +874,34 @@
       channel: dispatchChannelInput?.value || 'email'
     };
   }
+
+  function openContactDraft({ text, url, label, gmailUrl }) {
+    contactDraftText.value = text;
+    contactDraftText.hidden = true;
+    contactDraftStatus.textContent = 'Review the draft and send it in the app you choose.';
+    contactDraftLink.href = url;
+    contactDraftLink.textContent = label;
+    contactDraftLink.target = gmailUrl ? '_self' : '_blank';
+    contactDraftGmail.hidden = !gmailUrl;
+    if (gmailUrl) contactDraftGmail.href = gmailUrl;
+    contactDraft.hidden = false;
+    contactDraftTitle.focus();
+    contactDraftLink.click();
+  }
+
+  contactDraftCopy?.addEventListener('click', async () => {
+    const text = contactDraftText.value;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (contactDraftText.value === text) contactDraftStatus.textContent = 'Draft copied.';
+    } catch {
+      if (contactDraftText.value !== text) return;
+      contactDraftStatus.textContent = 'Copy the draft from the selected text below.';
+      contactDraftText.hidden = false;
+      contactDraftText.focus();
+      contactDraftText.select();
+    }
+  });
 
   function sendViaWhatsApp(data) {
     let waText;
@@ -974,15 +924,13 @@
 *Project Overview:*
 ${data.message || 'Ready to discuss requirements with your engineers.'}
 -----------------------------------------
-_Transmitted via a2stacks technologies_`;
-      showToast('Opening WhatsApp with your project brief...', '💬');
+_Prepared on a2stacks.com_`;
     } else {
       waText = "Hello a2stacks technologies, I would like to discuss a project with your engineers.";
-      showToast('Connecting directly to engineers on WhatsApp...', '💬');
     }
 
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
+    openContactDraft({ text: waText, url: waUrl, label: 'Open WhatsApp' });
   }
 
   function sendViaEmail(data) {
@@ -1006,27 +954,14 @@ PROJECT REQUIREMENTS & VISION:
 ${data.message}
 
 -----------------------------------------
-Transmitted to a2stacks technologies
+Prepared for A2Stacks Technologies
 Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
-
-    // Copy brief to clipboard so data is preserved even if mail client isn't configured
-    try {
-      navigator.clipboard.writeText(bodyContent);
-    } catch (err) {}
 
     const encodedBody = encodeURIComponent(bodyContent);
     const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodedBody}`;
     const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${subject}&body=${encodedBody}`;
 
-    // Trigger mailto cleanly via DOM anchor
-    const mailAnchor = document.createElement('a');
-    mailAnchor.href = mailtoUrl;
-    mailAnchor.style.display = 'none';
-    document.body.appendChild(mailAnchor);
-    mailAnchor.click();
-    mailAnchor.remove();
-
-    showToast(`Brief copied to clipboard! <a href="${gmailUrl}" target="_blank" rel="noopener" style="color:#00f0ff; text-decoration:underline; font-weight:600; margin-left:6px;">Open in Web Gmail ↗</a>`, '✉');
+    openContactDraft({ text: bodyContent, url: mailtoUrl, label: 'Open Email App', gmailUrl });
   }
 
   // Form Submit Handler (respects selected dispatch channel)
@@ -1048,6 +983,10 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     const data = getFormData();
     sendViaWhatsApp(data);
   });
+  if (contactForm) {
+    contactForm.hidden = false;
+    document.getElementById('contactFallback').hidden = true;
+  }
 
   /* ==========================================================================
      17. Live IST Clock (Odisha, India) & Year Update
@@ -1881,7 +1820,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
         const data = lastExtractedBrief || getFormData();
         if (data && data.name) {
           sendViaWhatsApp(data);
-          appendMessage('bot', `📲 **Dispatched via WhatsApp!** Opening WhatsApp chat directly with engineering leads at **+91 79789 91323**.`);
+          appendMessage('bot', `📲 **WhatsApp draft ready.** Open the draft and send it to **+91 79789 91323**.`);
           return;
         }
       }
