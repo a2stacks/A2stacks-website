@@ -87,6 +87,7 @@ body.intro-active {
   user-select: none;
 }
 
+.cinematic-intro[hidden],
 .cinematic-intro.intro-dismissed {
   display: none !important;
 }
@@ -5216,14 +5217,14 @@ body.light-theme .footer-social-link:hover {
    Scroll Reveal Animation System
    ========================================================================== */
 
-.reveal {
+.reveal-enabled .reveal {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-.reveal.visible {
+.reveal-enabled .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }

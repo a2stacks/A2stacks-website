@@ -67,26 +67,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/style.css?v=3.7">
+  <link rel="stylesheet" href="assets/style.css?v=3.8">
   <link rel="stylesheet" href="assets/subpage.css?v=1.0">
 
-  <!-- Instant Theme Resolution (Prevents FOUC & Respects OS System Preference) -->
-  <script>
-    (function() {
-      try {
-        var saved = localStorage.getItem('aa_theme_mode');
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        if (saved === 'light' || (!saved && prefersLight)) {
-          document.documentElement.setAttribute('data-theme', 'light');
-          document.documentElement.classList.add('theme-preload-light');
-          document.addEventListener('DOMContentLoaded', function() {
-            document.body.classList.remove('dark-theme');
-            document.body.classList.add('light-theme');
-          });
-        }
-      } catch(e) {}
-    })();
-  </script>
+  <script src="/assets/theme.js"></script>
 
   <!-- JSON-LD Structured Data (Schema.org Graph) for Search Engines & Rich Snippets -->
   <script type="application/ld+json">
@@ -298,10 +282,10 @@
   }
   </script>
 </head>
-<body class="dark-theme intro-active">
+<body class="dark-theme">
 
   <!-- Cinematic Film Intro / Opening Experience -->
-  <div class="cinematic-intro" id="cinematicIntro" role="dialog" aria-modal="true" aria-label="A2Stacks Technologies Studio Intro">
+  <div class="cinematic-intro" id="cinematicIntro" hidden role="dialog" aria-modal="true" aria-label="A2Stacks Technologies Studio Intro">
     <!-- Dual Theatrical Shutter Curtains for Anamorphic Film Reveal -->
     <div class="intro-curtain curtain-top"></div>
     <div class="intro-curtain curtain-bottom"></div>
@@ -578,10 +562,10 @@
           <div class="hero-proof-strip">
             <div class="proof-avatars">
               <span class="avatar-tag avatar-photo-tag" title="Asutosh Sahu (Lead Software Architect)">
-                <img src="assets/photos/asutosh.png" alt="Asutosh Sahu" class="hero-avatar-img">
+                <img src="assets/photos/asutosh-thumbnail.png" alt="Asutosh Sahu" class="hero-avatar-img">
               </span>
               <span class="avatar-tag avatar-photo-tag" title="Ananta Kishore Swain (Lead AI &amp; Systems Engineer)">
-                <img src="assets/photos/Ananta.png" alt="Ananta Kishore Swain" class="hero-avatar-img">
+                <img src="assets/photos/Ananta-thumbnail.png" alt="Ananta Kishore Swain" class="hero-avatar-img">
               </span>
             </div>
             <div class="proof-text">
@@ -1676,7 +1660,7 @@
             
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
-                <img src="assets/photos/asutosh.png" alt="Asutosh Sahu - Lead Software Architect &amp; Head of Engineering Dept" class="founder-photo">
+                <img src="assets/photos/asutosh-thumbnail.png" alt="Asutosh Sahu - Lead Software Architect &amp; Head of Engineering Dept" class="founder-photo" loading="lazy">
                 <span class="portrait-monogram emblem-gold">AS</span>
               </div>
               <div class="founder-title-meta">
@@ -1746,7 +1730,7 @@
             
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
-                <img src="assets/photos/Ananta.png" alt="Ananta Kishore Swain - Lead AI &amp; Systems Engineer" class="founder-photo">
+                <img src="assets/photos/Ananta-thumbnail.png" alt="Ananta Kishore Swain - Lead AI &amp; Systems Engineer" class="founder-photo" loading="lazy">
                 <span class="portrait-monogram emblem-sapphire">AK</span>
               </div>
               <div class="founder-title-meta">
@@ -2354,6 +2338,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <!-- Application Script -->
-  <script src="assets/script.js?v=3.6"></script>
+  <script src="assets/script.js?v=3.7"></script>
 </body>
 </html>

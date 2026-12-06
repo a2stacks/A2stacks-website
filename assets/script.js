@@ -17,14 +17,10 @@
   const drawerThemeToggle = document.getElementById('drawerThemeToggle');
   const drawerThemeState = document.getElementById('drawerThemeState');
   const drawerThemeIcon = document.getElementById('drawerThemeIcon');
-  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function updateThemeUI(theme) {
-    const isLight = theme === 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    document.body.classList.toggle('light-theme', isLight);
-    document.body.classList.toggle('dark-theme', !isLight);
-    document.documentElement.classList.toggle('theme-preload-light', isLight);
+  function updateThemeUI() {
+    const isLight = document.documentElement.dataset.theme === 'light';
 
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', isLight ? 'Switch to Dark Theme' : 'Switch to Light Theme');
@@ -37,50 +33,12 @@
     if (drawerThemeIcon) {
       drawerThemeIcon.textContent = isLight ? '🌙' : '☀️';
     }
-
-    if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', isLight ? '#f6f5f0' : '#050914');
-    }
   }
 
-  function applyTheme(theme, isManual) {
-    updateThemeUI(theme);
-    if (isManual) {
-      localStorage.setItem('aa_theme_mode', theme);
-      localStorage.setItem('aa_theme_manual', 'true');
-    }
-  }
-
-  function toggleTheme() {
-    const isCurrentlyLight = document.body.classList.contains('light-theme');
-    const nextTheme = isCurrentlyLight ? 'dark' : 'light';
-    applyTheme(nextTheme, true);
-  }
-
-  themeToggle?.addEventListener('click', toggleTheme);
-  drawerThemeToggle?.addEventListener('click', toggleTheme);
-
-  // Initial Theme Evaluation: Storage priority, falling back to System Preference
-  const savedTheme = localStorage.getItem('aa_theme_mode');
-  const systemPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-
-  let initialTheme = 'dark';
-  if (savedTheme) {
-    initialTheme = savedTheme;
-  } else if (systemPrefersLight) {
-    initialTheme = 'light';
-  }
-  applyTheme(initialTheme, false);
-
-  // Live OS Theme Change Listener (automatically adapts if user hasn't forced manual override)
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      const hasManualChoice = localStorage.getItem('aa_theme_manual') === 'true';
-      if (!hasManualChoice) {
-        applyTheme(e.matches ? 'light' : 'dark', false);
-      }
-    });
-  }
+  themeToggle?.addEventListener('click', () => window.a2stacksTheme?.toggle());
+  drawerThemeToggle?.addEventListener('click', () => window.a2stacksTheme?.toggle());
+  document.addEventListener('a2stacks-theme-change', updateThemeUI);
+  updateThemeUI();
 
   /* ==========================================================================
      00. Cinematic Film Intro / Opening Animation Controller
@@ -111,7 +69,9 @@
     }, 850);
   }
 
-  if (cinematicIntro) {
+  if (cinematicIntro && !prefersReducedMotion) {
+    cinematicIntro.hidden = false;
+    document.body.classList.add('intro-active');
     const startTime = performance.now();
     const duration = 2200; // 2.2 seconds total intro duration
     const statusMessages = [
@@ -169,7 +129,7 @@
      01. Interactive Dynamic Background Canvas (Constellation & Luxury Starfield)
      ========================================================================== */
   const canvas = document.getElementById('bgCanvas');
-  if (canvas) {
+  if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -341,7 +301,7 @@
      02. Custom Luxury Trailing Cursor
      ========================================================================== */
   const customCursor = document.getElementById('customCursor');
-  if (customCursor && window.matchMedia('(pointer: fine)').matches) {
+  if (customCursor && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     const dot = customCursor.querySelector('.cursor-dot');
     const ring = customCursor.querySelector('.cursor-ring');
 
@@ -533,7 +493,7 @@
      06. 3D Tilt Card Physics (Hero Console, Engineering Cards)
      ========================================================================== */
   const tiltCards = document.querySelectorAll('[data-tilt]');
-  if (window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
     tiltCards.forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -559,7 +519,7 @@
      07. Spotlight Mouse Glow Tracking for Cards
      ========================================================================== */
   const spotlightCards = document.querySelectorAll('.spotlight-card');
-  if (window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
     document.addEventListener('mousemove', (e) => {
       spotlightCards.forEach((card) => {
         const rect = card.getBoundingClientRect();
@@ -623,27 +583,29 @@
   const revealElements = document.querySelectorAll('.reveal');
   const statsConsole = document.querySelector('.hero-stats-wrapper, #statsConsole, .hero-stats-bar');
 
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
+  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      rootMargin: '0px 0px -60px 0px',
+      threshold: 0.1
     });
-  }, {
-    rootMargin: '0px 0px -60px 0px',
-    threshold: 0.1
-  });
+    revealElements.forEach((el) => revealObserver.observe(el));
+    document.documentElement.classList.add('reveal-enabled');
 
-  revealElements.forEach((el) => revealObserver.observe(el));
-
-  if (statsConsole) {
-    const statsObserver = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting) {
-        runStatsCounter();
-      }
-    }, { threshold: 0.15 });
-    statsObserver.observe(statsConsole);
+    if (statsConsole) {
+      const statsObserver = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          runStatsCounter();
+        }
+      }, { threshold: 0.15 });
+      statsObserver.observe(statsConsole);
+    }
   }
 
   /* ==========================================================================
