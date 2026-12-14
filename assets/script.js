@@ -9,6 +9,8 @@
   const CONTACT_EMAIL = "a2stacksofficial@gmail.com";
   const CONTACT_PHONE = "+917978991323";
   const WHATSAPP_NUMBER = "917978991323";
+  // Paste your free Web3Forms access key from https://web3forms.com to enable direct API email delivery
+  const WEB3FORMS_ACCESS_KEY = "";
 
   /* ==========================================================================
      00. Ultra-Luxury Theme Engine (System Default, Smooth Physics, Luxury Palette)
@@ -345,9 +347,9 @@
       { ln: '01', html: '<span class="code-comment">// Real-Time Studio Performance Telemetry</span>' },
       { ln: '02', html: '{' },
       { ln: '03', html: '  <span class="code-keyword">"senior_engineer_engagement"</span>: <span class="code-str">"100% Direct Access"</span>,' },
-      { ln: '04', html: '  <span class="code-keyword">"uptime_reliability"</span>: <span class="code-str">"99.98% SLA"</span>,' },
-      { ln: '05', html: '  <span class="code-keyword">"lighthouse_score"</span>: { <span class="code-keyword">"performance"</span>: <span class="code-str">100</span>, <span class="code-keyword">"seo"</span>: <span class="code-str">100</span> },' },
-      { ln: '06', html: '  <span class="code-keyword">"encryption"</span>: <span class="code-str">"AES-256-GCM / Zero Lock-in"</span>' },
+      { ln: '04', html: '  <span class="code-keyword">"architecture_standard"</span>: <span class="code-str">"Modular &amp; Maintainable"</span>,' },
+      { ln: '05', html: '  <span class="code-keyword">"code_ownership"</span>: <span class="code-str">"100% Client IP Transfer"</span>,' },
+      { ln: '06', html: '  <span class="code-keyword">"security"</span>: <span class="code-str">"HTTPS / CSP / Zero Lock-in"</span>' },
       { ln: '07', html: '}' }
     ]
   };
@@ -634,9 +636,9 @@
         </div>
       </div>
       <div class="mock-footer-strip">
-        <span>STATUS: OPERATIONAL</span>
-        <span>PERFORMANCE: 100/100</span>
-        <span>RESPONSIVE ENGINE: V2.4</span>
+        <span>STATUS: LIVE PRODUCTION</span>
+        <span>ARCHITECTURE: RESPONSIVE</span>
+        <span>CLIENT: CADLAB.CO.IN</span>
       </div>
     `,
     metrics: `
@@ -939,11 +941,58 @@ _Prepared on a2stacks.com_`;
     openContactDraft({ text: waText, url: waUrl, label: 'Open WhatsApp' });
   }
 
-  function sendViaEmail(data) {
+  async function sendViaEmail(data) {
     if (!data.name) {
       showToast('Please enter your name / organization first.', '⚠');
       document.getElementById('userName')?.focus();
       return;
+    }
+
+    const submitBtn = contactForm?.querySelector('button[type="submit"]');
+    const botcheck = contactForm?.querySelector('input[name="botcheck"]')?.checked || false;
+
+    if (WEB3FORMS_ACCESS_KEY) {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.dataset.origText = submitBtn.innerHTML;
+        submitBtn.textContent = 'Sending inquiry...';
+      }
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Project Brief: ${data.name} // A2Stacks Technologies`,
+            from_name: 'A2Stacks Website',
+            name: data.name,
+            email: data.email,
+            phone: data.phone || 'Not specified',
+            service: data.service,
+            budget: data.budget,
+            message: data.message,
+            botcheck
+          })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showToast('Inquiry submitted directly! Our engineers will respond within 12 business hours.', '✓');
+          contactForm?.reset();
+          return;
+        }
+      } catch (err) {
+        // Fall through to mailto fallback if network request fails
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (submitBtn.dataset.origText) {
+            submitBtn.innerHTML = submitBtn.dataset.origText;
+          }
+        }
+      }
     }
 
     const subject = encodeURIComponent(`Project Brief: ${data.name} // A2Stacks Technologies`);
@@ -1168,7 +1217,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     },
     work: {
       emoji: '🚀',
-      text: "Reviewing CADLAB? Ask me about its sub-0.6s loading benchmarks and custom frontend!"
+      text: "Reviewing CADLAB? Ask me about its clean responsive architecture and live deployment!"
     },
     process: {
       emoji: '🛠',
@@ -1262,7 +1311,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
 
     if (sec === 'work') {
       return {
-        text: `🚀 Reviewing our **CADLAB** flagship case study?\nWe built CADLAB's entire corporate web ecosystem with sub-0.6s loading benchmarks and fluid modern typography.\n\nWould you like a similar high-performance digital footprint for your brand?`,
+        text: `🚀 Reviewing our **CADLAB** flagship case study?\nWe built CADLAB's corporate web presence with clean responsive layouts and modern typography.\n\nWould you like a similar digital footprint for your brand?`,
         actions: [
           { label: 'Inspect CADLAB Live ↗', action: 'cadlab' },
           { label: '✍️ Request Similar Build', action: 'scroll', value: '#contact' },
@@ -1317,7 +1366,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     }
 
     return {
-      text: `Hello! I am the **A2Stacks Digital Assistant** — the real-time intelligence layer of our engineering studio led by **Asutosh Sahu** & **Ananta Kishore Swain**.\n\nI monitor your session live, can recommend technical stacks, answer architectural questions, or **automatically fill out your project inquiry form** directly from what you type here!\n\nHow can I help engineer your vision today?`,
+      text: `Hello! I am the **A2Stacks Guided Assistant** — here to help you navigate our engineering studio led by **Asutosh Sahu** & **Ananta Kishore Swain**.\n\nI can point you to our technical capabilities, answer common project questions, or **help pre-fill your project inquiry form** from what you type here!\n\nHow can I help with your project today?`,
       actions: [
         { label: '⚡ Explore Capabilities', action: 'scroll', value: '#services' },
         { label: '🚀 CADLAB Case Study', action: 'scroll', value: '#work' },
@@ -1588,52 +1637,73 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     }
   }
 
-  // Append Message Helper
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatSafeBotText(rawText) {
+    let safe = escapeHtml(rawText);
+    safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#00f0ff;text-decoration:underline;">$1</a>');
+    safe = safe.replace(/\n/g, '<br>');
+    return safe;
+  }
+
+  // Append Message Helper (XSS-Safe)
   function appendMessage(sender, text, actions = []) {
     if (!chatMessages) return;
 
     const msgEl = document.createElement('div');
-    msgEl.className = `chat-msg ${sender}`;
+    msgEl.className = `chat-msg ${sender === 'user' ? 'user' : 'bot'}`;
 
-    const avatarHtml = sender === 'bot'
-      ? `<div class="msg-avatar"><svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M24 38L8 30L24 22L40 30L24 38Z" stroke="#d4af37" stroke-width="3" fill="rgba(212,175,55,0.2)"/><path d="M24 28L8 20L24 12L40 20L24 28Z" stroke="#d4af37" stroke-width="3" fill="rgba(212,175,55,0.3)"/><path d="M24 18L12 12L24 6L36 12L24 18Z" stroke="#00f0ff" stroke-width="3.5" fill="rgba(0,240,255,0.4)"/><circle cx="24" cy="12" r="3" fill="#00f0ff"/></svg></div>`
-      : `<div class="msg-avatar">YOU</div>`;
+    const avatarEl = document.createElement('div');
+    avatarEl.className = 'msg-avatar';
+    if (sender === 'bot') {
+      avatarEl.innerHTML = `<svg width="18" height="18" viewBox="0 0 48 48" fill="none"><path d="M24 38L8 30L24 22L40 30L24 38Z" stroke="#d4af37" stroke-width="3" fill="rgba(212,175,55,0.2)"/><path d="M24 28L8 20L24 12L40 20L24 28Z" stroke="#d4af37" stroke-width="3" fill="rgba(212,175,55,0.3)"/><path d="M24 18L12 12L24 6L36 12L24 18Z" stroke="#00f0ff" stroke-width="3.5" fill="rgba(0,240,255,0.4)"/><circle cx="24" cy="12" r="3" fill="#00f0ff"/></svg>`;
+    } else {
+      avatarEl.textContent = 'YOU';
+    }
 
-    let actionsHtml = '';
+    const bubbleEl = document.createElement('div');
+    bubbleEl.className = 'msg-bubble';
+
+    const textDiv = document.createElement('div');
+    if (sender === 'user') {
+      textDiv.textContent = text;
+    } else {
+      textDiv.innerHTML = formatSafeBotText(text);
+    }
+    bubbleEl.appendChild(textDiv);
+
     if (actions && actions.length > 0) {
-      actionsHtml = '<div class="msg-actions-row">';
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'msg-actions-row';
       actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
         let btnCls = 'msg-action-btn';
         if (act.isWa || act.action === 'transmit_whatsapp') btnCls += ' wa-btn';
         if (act.action === 'transmit_email') btnCls += ' email-btn';
         if (act.action === 'view_form') btnCls += ' view-form-btn';
-        actionsHtml += `<button type="button" class="${btnCls}" data-act="${act.action}" data-val="${act.value || ''}">${act.label}</button>`;
+        btn.className = btnCls;
+        btn.textContent = act.label;
+        btn.addEventListener('click', function () {
+          handleActionClick(act.action, act.value || '');
+        });
+        actionsRow.appendChild(btn);
       });
-      actionsHtml += '</div>';
+      bubbleEl.appendChild(actionsRow);
     }
 
-    const formattedText = text
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-
-    msgEl.innerHTML = `
-      ${avatarHtml}
-      <div class="msg-bubble">
-        <div>${formattedText}</div>
-        ${actionsHtml}
-      </div>
-    `;
-
+    msgEl.appendChild(avatarEl);
+    msgEl.appendChild(bubbleEl);
     chatMessages.appendChild(msgEl);
     chatMessages.scrollTop = chatMessages.scrollHeight;
-
-    msgEl.querySelectorAll('.msg-action-btn').forEach(btn => {
-      btn.addEventListener('click', function () {
-        const actionType = this.getAttribute('data-act');
-        const val = this.getAttribute('data-val');
-        handleActionClick(actionType, val);
-      });
-    });
   }
 
   // Typing Indicator Helper
@@ -1664,7 +1734,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
   const knowledgeBase = [
     {
       keywords: ['hello', 'hi', 'hey', 'namaste', 'good morning', 'good evening', 'who are you', 'what are you', 'about you'],
-      reply: "Hello! I am the **A2Stacks Digital Assistant** — your interactive guide to our senior engineering studio. Led by **Asutosh Sahu** (Lead Software Architect & Head of Engineering) and **Ananta Kishore Swain** (Lead AI & Systems Engineer), we craft bespoke high-performance websites, custom CRM systems, AI-powered automation, and native Android apps.\n\nHow can I help engineer your vision today?",
+      reply: "Hello! I am the **A2Stacks Guided Assistant** — your interactive guide to our senior engineering studio. Led by **Asutosh Sahu** (Lead Software Architect & Head of Engineering) and **Ananta Kishore Swain** (Lead AI & Systems Engineer), we craft bespoke websites, custom CRM systems, AI-powered automation, and native Android apps.\n\nHow can I help with your project today?",
       actions: [
         { label: '⚡ Our Capabilities', action: 'scroll', value: '#services' },
         { label: '🚀 CADLAB Case Study', action: 'cadlab' },
@@ -1683,7 +1753,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     },
     {
       keywords: ['website', 'web design', 'landing page', 'redesign', 'frontend', 'responsive', 'seo'],
-      reply: "Our websites are engineered with semantic HTML5, modern CSS3, and hardware-accelerated JavaScript. We guarantee:\n\n• **Sub-second loading speeds** (< 0.6s FCP)\n• **100/100 Lighthouse performance** & SEO A+ rating\n• **Bespoke luxury aesthetics** (no off-the-shelf templates)\n• **100% fluid mobile & desktop responsiveness**",
+      reply: "Our websites are engineered with semantic HTML5, modern CSS3, and clean JavaScript. We focus on:\n\n• **Fast loading speeds** with lean, unbloated assets\n• **Technical SEO foundations** (metadata, schema, XML sitemaps)\n• **Custom brand design** tailored to your business\n• **Fluid mobile & desktop responsiveness**",
       actions: [
         { label: 'Select Website Service ✍️', action: 'service', value: 'Website design & development' },
         { label: 'Inspect CADLAB Case Study ↗', action: 'cadlab' }
@@ -1721,7 +1791,7 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     },
     {
       keywords: ['cadlab', 'case study', 'portfolio work', 'proof', 'past project', 'client'],
-      reply: "Our featured flagship project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where we engineered the complete corporate web architecture, brand positioning, and sub-0.6s loading performance.\n\nWe also have upcoming enterprise ERPs and AI domain assistants currently incubating in our studio pipeline.",
+      reply: "Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where we engineered the corporate web architecture, brand positioning, and responsive frontend.\n\nYou can also explore our full engineering case studies including Creative Techno College, Student Zone Android App, and NyayaVakil AI.",
       actions: [
         { label: 'Visit CADLAB Live ↗', action: 'cadlab' },
         { label: 'Jump to Case Studies Section', action: 'scroll', value: '#work' }
