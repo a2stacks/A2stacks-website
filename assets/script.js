@@ -10,7 +10,7 @@
   const CONTACT_PHONE = "+917978991323";
   const WHATSAPP_NUMBER = "917978991323";
   // Paste your free Web3Forms access key from https://web3forms.com to enable direct API email delivery
-  const WEB3FORMS_ACCESS_KEY = "";
+  const WEB3FORMS_ACCESS_KEY = "7ecadec3-ab3f-4d9a-a202-741cd59e4f60";
 
   /* ==========================================================================
      00. Ultra-Luxury Theme Engine (System Default, Smooth Physics, Luxury Palette)
@@ -572,7 +572,13 @@
     cadlabLoadTimeout = setTimeout(finishLoading, 3500);
   }
 
-  reloadMockupBtn?.addEventListener('click', () => loadCadlabIframe(true));
+  reloadMockupBtn?.addEventListener('click', () => {
+    const activeTab = document.querySelector('.mock-tab-btn.active');
+    const viewKey = activeTab?.getAttribute('data-mock-view') || 'overview';
+    if (mockViews[viewKey] && cadlabMockup) {
+      cadlabMockup.innerHTML = mockViews[viewKey];
+    }
+  });
 
   window.addEventListener('resize', scaleCadlabIframe);
   window.addEventListener('load', scaleCadlabIframe);
@@ -625,8 +631,8 @@
           <h4 class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></h4>
           <p class="mock-copy">State-of-the-art computational modeling, design optimization, and digital engineering services.</p>
           <div class="mock-btn-row">
-            <span class="mock-btn gold">Explore Services</span>
-            <span class="mock-btn outline">Case Studies</span>
+            <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mock-btn gold" style="text-decoration:none;">Visit cadlab.co.in ↗</a>
+            <a href="/case-studies#cadlab" class="mock-btn outline" style="text-decoration:none;">Read Case Study</a>
           </div>
         </div>
         <div class="mock-hero-graphic">
@@ -643,31 +649,31 @@
     `,
     metrics: `
       <div class="mock-inner-nav">
-        <span class="mock-logo">CADLAB<span> // AUDIT</span></span>
-        <span class="mock-cta">VERIFIED PASS</span>
+        <span class="mock-logo">CADLAB<span> // ARCHITECTURE</span></span>
+        <span class="mock-cta">LIVE PRODUCTION</span>
       </div>
-      <div class="mock-metrics-grid" style="padding: 20px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center;">
-        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 12px 6px; border-radius: 6px;">
-          <div style="font-size: 24px; font-weight: 700; color: #34d399;">100</div>
-          <div style="font-size: 8.5px; color: #94a3b8; margin-top: 4px;">PERFORMANCE</div>
+      <div class="mock-metrics-grid" style="padding: 20px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; text-align: center;">
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 8px; border-radius: 6px;">
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">Semantic HTML5</div>
+          <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">SEARCH-READY STRUCTURE</div>
         </div>
-        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 12px 6px; border-radius: 6px;">
-          <div style="font-size: 24px; font-weight: 700; color: #34d399;">100</div>
-          <div style="font-size: 8.5px; color: #94a3b8; margin-top: 4px;">ACCESSIBILITY</div>
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 8px; border-radius: 6px;">
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">Fluid Responsive</div>
+          <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">MOBILE &amp; DESKTOP READY</div>
         </div>
-        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 12px 6px; border-radius: 6px;">
-          <div style="font-size: 24px; font-weight: 700; color: #34d399;">100</div>
-          <div style="font-size: 8.5px; color: #94a3b8; margin-top: 4px;">BEST PRACTICES</div>
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 8px; border-radius: 6px;">
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">Zero Bloat</div>
+          <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">LEAN ASSET DELIVERY</div>
         </div>
-        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 12px 6px; border-radius: 6px;">
-          <div style="font-size: 24px; font-weight: 700; color: #34d399;">100</div>
-          <div style="font-size: 8.5px; color: #94a3b8; margin-top: 4px;">SEO RANKING</div>
+        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); padding: 14px 8px; border-radius: 6px;">
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">SSL &amp; Edge CDN</div>
+          <div style="font-size: 9px; color: #94a3b8; margin-top: 4px;">VERIFIED LIVE DOMAIN</div>
         </div>
       </div>
       <div class="mock-footer-strip">
-        <span>FCP: 0.52s</span>
-        <span>LCP: 0.81s</span>
-        <span>CLS: 0.000</span>
+        <span>DOMAIN: CADLAB.CO.IN</span>
+        <span>DESIGN: BESPOKE UI</span>
+        <span>STATUS: DEPLOYED</span>
       </div>
     `,
     tech: `
