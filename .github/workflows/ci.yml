@@ -1,0 +1,77 @@
+name: A2Stacks CI Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'fix/**']
+
+jobs:
+  build-and-unit-test:
+    name: Build, Unit Tests & Static Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build CSS bundles
+        run: npm run build
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Validate HTML, JSON, and XML
+        run: |
+          python3 - << 'EOF'
+          from html.parser import HTMLParser
+          import glob, json, xml.etree.ElementTree as ET
+
+          class V(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.s = []
+                  self.v = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+              def handle_starttag(self, t, a):
+                  if t.lower() not in self.v: self.s.append(t.lower())
+              def handle_endtag(self, t):
+                  t = t.lower()
+                  if t in self.v: return
+                  if not self.s or self.s.pop() != t: raise ValueError(f'Bad tag {t}')
+
+          for p in ['index.html'] + sorted(glob.glob('*/index.html')):
+              v = V()
+              v.feed(open(p, encoding='utf-8').read())
+              assert not v.s, f'{p} unclosed: {v.s}'
+          json.load(open('vercel.json', encoding='utf-8'))
+          ET.parse('sitemap.xml')
+          print('All HTML, JSON, and XML files are valid!')
+          EOF
+
+  e2e-playwright:
+    name: Playwright E2E Tests
+    needs: build-and-unit-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright Chromium
+        run: npx --yes playwright install chromium --with-deps
+
+      - name: Run Playwright E2E suite against local static server
+        run: |
+          npx --yes http-server . -p 4173 -s &
+          SERVER_PID=$!
+          sleep 2
+          npx --yes @playwright/test test tests/e2e.spec.mjs
+          kill $SERVER_PID
