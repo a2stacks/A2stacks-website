@@ -65,13 +65,15 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install Playwright Chromium
-        run: npx --yes playwright install chromium --with-deps
+      - name: Install Playwright & Chromium
+        run: |
+          npm install --no-save @playwright/test
+          npx playwright install chromium --with-deps
 
       - name: Run Playwright E2E suite against local static server
         run: |
-          npx --yes http-server . -p 4173 -s &
+          python3 -m http.server 4173 >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 2
-          npx --yes @playwright/test test tests/e2e.spec.mjs
+          npx playwright test tests/e2e.spec.mjs
           kill $SERVER_PID
