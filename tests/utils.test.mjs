@@ -8,6 +8,7 @@ import {
   formatWhatsAppBrief,
   findBotReply
 } from '../assets/js/config.js';
+import { trackConversion } from '../assets/js/analytics.js';
 
 test('escapeHtml neutralizes XSS payloads', () => {
   const input = '<img src=x onerror="alert(1)"> & \'test\'';
@@ -71,4 +72,18 @@ test('findBotReply matches domain queries and falls back cleanly', () => {
 
   const fallback = findBotReply('completely unrelated xyz123');
   assert.equal(fallback.actions.length > 0, true);
+});
+
+test('trackConversion strips sensitive PII fields', () => {
+  const evt = trackConversion('inquiry_success', {
+    service: 'AI chatbot',
+    name: 'Secret Name',
+    email: 'secret@example.com',
+    message: 'Sensitive project details'
+  });
+  assert.equal(evt.event, 'inquiry_success');
+  assert.equal(evt.service, 'AI chatbot');
+  assert.equal('name' in evt, false);
+  assert.equal('email' in evt, false);
+  assert.equal('message' in evt, false);
 });

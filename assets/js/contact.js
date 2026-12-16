@@ -11,6 +11,7 @@ import {
   buildMailtoFallback,
   formatWhatsAppBrief
 } from './config.js';
+import { trackConversion } from './analytics.js';
 
 export function showToast(message, icon = '✦') {
   const toastContainer = document.getElementById('toastContainer');
@@ -191,6 +192,10 @@ export function initContact() {
   });
 
   function sendViaWhatsApp(data) {
+    trackConversion('whatsapp_brief_open', {
+      service: data?.service || 'General',
+      budget: data?.budget || 'TBD'
+    });
     const waText = formatWhatsAppBrief(data);
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
     openContactDraft({ text: waText, url: waUrl, label: 'Open WhatsApp' });
@@ -242,6 +247,7 @@ export function initContact() {
     }
 
     lastPendingPayload = data;
+    trackConversion('inquiry_attempt', { service: data.service, budget: data.budget, channel: 'email' });
     const mailtoUrl = buildMailtoFallback(data);
     if (submitBtn) submitBtn.disabled = true;
     if (submitBtnText) submitBtnText.textContent = 'Sending Inquiry...';
@@ -280,6 +286,7 @@ export function initContact() {
 
       lastSuccessfulSubmitAt = Date.now();
       lastPendingPayload = null;
+      trackConversion('inquiry_success', { service: data.service, budget: data.budget, channel: 'email' });
       contactForm?.reset();
       if (contactDraft) contactDraft.hidden = true;
       setFormStatus(
@@ -289,6 +296,7 @@ export function initContact() {
       );
       showToast('Inquiry received! Our engineers will respond within 12 business hours.', '✓');
     } catch (err) {
+      trackConversion('inquiry_failure', { service: data.service, budget: data.budget, channel: 'email' });
       setFormStatus(
         'error',
         'Delivery Failed — Please Retry',
