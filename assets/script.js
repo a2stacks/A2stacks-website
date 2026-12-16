@@ -807,7 +807,16 @@
 
     const toast = document.createElement('div');
     toast.className = 'toast';
-    toast.innerHTML = `<span style="color: var(--gold-primary);">${icon}</span><span>${message}</span>`;
+
+    const iconSpan = document.createElement('span');
+    iconSpan.style.color = 'var(--gold-primary)';
+    iconSpan.textContent = icon;
+
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = message;
+
+    toast.appendChild(iconSpan);
+    toast.appendChild(msgSpan);
     toastContainer.appendChild(toast);
 
     setTimeout(() => {

@@ -18,6 +18,13 @@ function getClientIp(req) {
 
 function isRateLimited(ip) {
   const now = Date.now();
+  if (ipBuckets.size > 500) {
+    for (const [key, val] of ipBuckets.entries()) {
+      if (now - val.windowStart > RATE_WINDOW_MS) {
+        ipBuckets.delete(key);
+      }
+    }
+  }
   const entry = ipBuckets.get(ip);
   if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
     ipBuckets.set(ip, { windowStart: now, count: 1 });
@@ -175,6 +182,8 @@ module.exports = async function handler(req, res) {
 
   const ip = getClientIp(req);
   if (isRateLimited(ip)) {
+    res.setHeader('Retry-After', '600');
+    res.setHeader('X-RateLimit-Limit', String(RATE_MAX_REQUESTS));
     return res.status(429).json({ ok: false, error: 'Too many requests. Please wait a few minutes and try again.' });
   }
 
