@@ -4,9 +4,12 @@
  */
 
 export function initAnimations() {
-  // 1. Background Constellation Canvas (paused on < 768px for mobile performance)
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Background Constellation Canvas (paused on < 768px, hidden tabs, or reduced-motion)
   const canvas = document.getElementById('bgCanvas');
-  if (canvas) {
+  if (canvas && !prefersReducedMotion) {
     const ctx = canvas.getContext('2d');
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
@@ -99,8 +102,7 @@ export function initAnimations() {
     let isRunning = false;
 
     function render() {
-      if (window.innerWidth < 768) {
-        ctx.clearRect(0, 0, width, height);
+      if (window.innerWidth < 768 || document.hidden) {
         isRunning = false;
         return;
       }
@@ -114,7 +116,7 @@ export function initAnimations() {
     }
 
     function checkAnimationState() {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 768 && !document.hidden) {
         if (!isRunning) {
           isRunning = true;
           render();
@@ -124,12 +126,13 @@ export function initAnimations() {
           cancelAnimationFrame(animationFrameId);
           animationFrameId = null;
         }
-        ctx.clearRect(0, 0, width, height);
+        if (window.innerWidth < 768) ctx.clearRect(0, 0, width, height);
         isRunning = false;
       }
     }
 
     checkAnimationState();
+    document.addEventListener('visibilitychange', checkAnimationState);
     window.addEventListener('resize', () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
@@ -145,24 +148,30 @@ export function initAnimations() {
     });
   }
 
-  // 2. Custom Luxury Trailing Cursor
+  // 2. Custom Luxury Trailing Cursor (stops rAF when idle to avoid continuous DOM updates)
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
-  if (cursorDot && cursorRing && window.matchMedia('(pointer: fine)').matches) {
+  if (cursorDot && cursorRing && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+    let cursorRaf = null;
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+      if (Math.abs(mouseX - ringX) > 0.2 || Math.abs(mouseY - ringY) > 0.2) {
+        cursorRaf = requestAnimationFrame(animateRing);
+      } else {
+        cursorRaf = null;
+      }
+    }
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.style.left = `${mouseX}px`;
       cursorDot.style.top = `${mouseY}px`;
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(animateRing);
     });
-    (function animateRing() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorRing.style.left = `${ringX}px`;
-      cursorRing.style.top = `${ringY}px`;
-      requestAnimationFrame(animateRing);
-    })();
     document.querySelectorAll('a, button, .service-card, .founder-card, .faq-trigger, input, select, textarea').forEach((el) => {
       el.addEventListener('mouseenter', () => {
         cursorRing.classList.add('hover-active');
@@ -216,6 +225,15 @@ export function initAnimations() {
     if (typingTimer) clearTimeout(typingTimer);
     const lines = codeSnippets[fileKey] || codeSnippets.architecture;
     consoleCode.innerHTML = '';
+    if (prefersReducedMotion) {
+      lines.forEach((line) => {
+        const lineEl = document.createElement('div');
+        lineEl.className = 'code-line';
+        lineEl.innerHTML = `<span class="line-num">${line.ln}</span><span class="line-content">${line.html}</span>`;
+        consoleCode.appendChild(lineEl);
+      });
+      return;
+    }
     let i = 0;
     (function appendNextLine() {
       if (i < lines.length) {
@@ -249,8 +267,8 @@ export function initAnimations() {
     });
   });
 
-  // 4. 3D Tilt & Spotlight Glow (desktop fine pointer only)
-  if (window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
+  // 4. 3D Tilt & Spotlight Glow (desktop fine pointer only, disabled for reduced-motion)
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches && window.innerWidth >= 768) {
     document.querySelectorAll('[data-tilt]').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -300,14 +318,22 @@ export function initAnimations() {
     });
   }
 
-  // 6. Scroll Reveal Observer
+  // 6. Scroll Reveal Observer (with reduced-motion & 1.5s fail-safe visibility)
   const revealElements = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((el) => el.classList.add('is-visible', 'visible'));
+    statNumbers.forEach((stat) => {
+      const target = parseFloat(stat.getAttribute('data-target') || '0');
+      const isDecimal = target % 1 !== 0;
+      const padZero = stat.getAttribute('data-pad') === 'true';
+      stat.textContent = isDecimal ? target.toFixed(1) : padZero && target < 10 ? `0${target}` : target.toString();
+    });
+  } else {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
+            entry.target.classList.add('is-visible', 'visible');
             if (entry.target.classList.contains('hero-stats-console')) runStatsCounter();
             observer.unobserve(entry.target);
           }
@@ -316,9 +342,12 @@ export function initAnimations() {
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
     revealElements.forEach((el) => revealObserver.observe(el));
-  } else {
-    revealElements.forEach((el) => el.classList.add('is-visible'));
-    runStatsCounter();
+
+    // Fail-safe: ensure no section remains hidden if observer misses
+    setTimeout(() => {
+      revealElements.forEach((el) => el.classList.add('is-visible', 'visible'));
+      runStatsCounter();
+    }, 1500);
   }
 
   // 7. CADLAB Interactive Preview Switcher

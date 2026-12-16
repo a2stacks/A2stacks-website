@@ -9,7 +9,8 @@
   will-change: opacity, transform;
 }
 
-.reveal-enabled .reveal.visible {
+.reveal-enabled .reveal.visible,
+.reveal-enabled .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
