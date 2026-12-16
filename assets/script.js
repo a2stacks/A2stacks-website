@@ -1044,9 +1044,12 @@ Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
     const data = getFormData();
     sendViaWhatsApp(data);
   });
+  const contactFallback = document.getElementById('contactFallback');
   if (contactForm) {
     contactForm.hidden = false;
-    document.getElementById('contactFallback').hidden = true;
+    if (contactFallback) {
+      contactFallback.hidden = true;
+    }
   }
 
   /* ==========================================================================
