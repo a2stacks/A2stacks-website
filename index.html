@@ -1713,7 +1713,7 @@
                     <button type="button" class="dispatch-choice-btn active" data-channel="email" id="chooseEmailBtn" aria-pressed="true">
                       <span class="dispatch-radio-dot"></span>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                      <span class="choice-text">Email Client (Standard)</span>
+                      <span class="choice-text">Direct Email (Instant)</span>
                     </button>
                     <button type="button" class="dispatch-choice-btn" data-channel="whatsapp" id="chooseWhatsAppBtn" aria-pressed="false">
                       <span class="dispatch-radio-dot"></span>
@@ -1727,7 +1727,7 @@
                 <!-- Form Action Buttons -->
                 <div class="form-submit-row">
                   <button type="submit" class="button button-gold form-submit-btn" id="submitBtn">
-                    <span id="submitBtnText">Prepare Email</span>
+                    <span id="submitBtnText">Send Project Inquiry</span>
                     <svg id="submitBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                   </button>
 
@@ -1739,8 +1739,18 @@
 
                 <p class="form-disclaimer" id="formHint">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                  <span id="formHintText">Review and send the draft from your email app or Gmail.</span>
+                  <span id="formHintText">Submits directly to our engineering team. Expect a response within 12 business hours.</span>
                 </p>
+                <div class="form-status-panel" id="formStatusPanel" role="status" aria-live="polite" hidden>
+                  <div class="form-status-head">
+                    <strong id="formStatusTitle"></strong>
+                  </div>
+                  <p id="formStatusMessage"></p>
+                  <div class="form-status-actions" id="formStatusActions" hidden>
+                    <button type="button" class="button button-gold" id="retrySubmitBtn">Retry Submission</button>
+                    <a id="fallbackMailtoLink" class="button button-secondary" style="text-decoration:none;">Open Email App</a>
+                  </div>
+                </div>
                 <div class="contact-draft" id="contactDraft" hidden>
                   <h4 id="contactDraftTitle" tabindex="-1">Your inquiry draft is ready</h4>
                   <div class="contact-draft-actions">

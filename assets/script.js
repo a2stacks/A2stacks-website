@@ -851,6 +851,16 @@
   const contactDraftStatus = document.getElementById('contactDraftStatus');
   const contactDraftText = document.getElementById('contactDraftText');
 
+  const formStatusPanel = document.getElementById('formStatusPanel');
+  const formStatusTitle = document.getElementById('formStatusTitle');
+  const formStatusMessage = document.getElementById('formStatusMessage');
+  const formStatusActions = document.getElementById('formStatusActions');
+  const retrySubmitBtn = document.getElementById('retrySubmitBtn');
+  const fallbackMailtoLink = document.getElementById('fallbackMailtoLink');
+  const formLoadedAt = Date.now();
+  let lastSuccessfulSubmitAt = 0;
+  let lastPendingPayload = null;
+
   function setDispatchChannel(channel) {
     if (dispatchChannelInput) dispatchChannelInput.value = channel;
     const isWa = channel === 'whatsapp';
@@ -860,16 +870,57 @@
     chooseWhatsAppBtn?.setAttribute('aria-pressed', String(isWa));
 
     if (submitBtnText) {
-      submitBtnText.textContent = isWa ? 'Prepare WhatsApp Draft' : 'Prepare Email';
+      submitBtnText.textContent = isWa ? 'Send via WhatsApp' : 'Send Project Inquiry';
     }
     if (submitBtn) {
       submitBtn.classList.toggle('button-whatsapp-active', isWa);
     }
     if (formHintText) {
       formHintText.textContent = isWa
-        ? 'Review and send the draft in WhatsApp.'
-        : 'Review and send the draft from your email app or Gmail.';
+        ? 'Formats your project brief and opens WhatsApp directly.'
+        : 'Submits directly to our engineering team. Expect a response within 12 business hours.';
     }
+  }
+
+  function setFormStatus(state, title, message, mailtoUrl = '') {
+    if (!formStatusPanel) return;
+    formStatusPanel.classList.remove('is-loading', 'is-success', 'is-error');
+    if (state) formStatusPanel.classList.add(`is-${state}`);
+    if (formStatusTitle) formStatusTitle.textContent = title;
+    if (formStatusMessage) formStatusMessage.textContent = message;
+    if (formStatusActions) {
+      formStatusActions.hidden = state !== 'error';
+    }
+    if (fallbackMailtoLink && mailtoUrl) {
+      fallbackMailtoLink.href = mailtoUrl;
+    }
+    formStatusPanel.hidden = false;
+  }
+
+  function validateInquiryData(data) {
+    if (!data.name || data.name.length < 2) {
+      return { field: 'userName', error: 'Please enter your name or organization (at least 2 characters).' };
+    }
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!data.email || !emailRe.test(data.email)) {
+      return { field: 'userEmail', error: 'Please enter a valid email address.' };
+    }
+    if (!data.service || data.service === 'General Project Consultation') {
+      const sel = document.getElementById('userService');
+      if (sel && !sel.value) {
+        return { field: 'userService', error: 'Please select the primary capability required.' };
+      }
+    }
+    if (!data.message || data.message.length < 10) {
+      return { field: 'userMessage', error: 'Please share a brief project overview (at least 10 characters).' };
+    }
+    if (Date.now() - formLoadedAt < 2500) {
+      return { field: null, error: 'Please take a moment to review your inquiry before submitting.' };
+    }
+    if (lastSuccessfulSubmitAt && Date.now() - lastSuccessfulSubmitAt < 15000) {
+      return { field: null, error: 'Your inquiry was just received. Please wait a few seconds before sending another.' };
+    }
+    return null;
   }
 
   chooseEmailBtn?.addEventListener('click', () => setDispatchChannel('email'));
@@ -885,7 +936,8 @@
       service: formData.get('service')?.toString().trim() || 'General Project Consultation',
       budget: formData.get('budget')?.toString().trim() || 'Flexible / TBD',
       message: formData.get('message')?.toString().trim() || '',
-      channel: dispatchChannelInput?.value || 'email'
+      channel: dispatchChannelInput?.value || 'email',
+      botcheck: Boolean(contactForm.querySelector('input[name="botcheck"]')?.checked)
     };
   }
 
@@ -947,62 +999,9 @@ _Prepared on a2stacks.com_`;
     openContactDraft({ text: waText, url: waUrl, label: 'Open WhatsApp' });
   }
 
-  async function sendViaEmail(data) {
-    if (!data.name) {
-      showToast('Please enter your name / organization first.', '⚠');
-      document.getElementById('userName')?.focus();
-      return;
-    }
-
-    const submitBtn = contactForm?.querySelector('button[type="submit"]');
-    const botcheck = contactForm?.querySelector('input[name="botcheck"]')?.checked || false;
-
-    if (WEB3FORMS_ACCESS_KEY) {
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.dataset.origText = submitBtn.innerHTML;
-        submitBtn.textContent = 'Sending inquiry...';
-      }
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: `Project Brief: ${data.name} // A2Stacks Technologies`,
-            from_name: 'A2Stacks Website',
-            name: data.name,
-            email: data.email,
-            phone: data.phone || 'Not specified',
-            service: data.service,
-            budget: data.budget,
-            message: data.message,
-            botcheck
-          })
-        });
-        const json = await res.json();
-        if (res.ok && json.success) {
-          showToast('Inquiry submitted directly! Our engineers will respond within 12 business hours.', '✓');
-          contactForm?.reset();
-          return;
-        }
-      } catch (err) {
-        // Fall through to mailto fallback if network request fails
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          if (submitBtn.dataset.origText) {
-            submitBtn.innerHTML = submitBtn.dataset.origText;
-          }
-        }
-      }
-    }
-
+  function buildMailtoFallback(data) {
     const subject = encodeURIComponent(`Project Brief: ${data.name} // A2Stacks Technologies`);
-    const bodyContent = 
+    const bodyContent =
 `PROJECT INITIATION BRIEF // A2Stacks Technologies
 -----------------------------------------
 Client Name / Org : ${data.name}
@@ -1017,13 +1016,129 @@ ${data.message}
 -----------------------------------------
 Prepared for A2Stacks Technologies
 Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
-
-    const encodedBody = encodeURIComponent(bodyContent);
-    const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodedBody}`;
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${subject}&body=${encodedBody}`;
-
-    openContactDraft({ text: bodyContent, url: mailtoUrl, label: 'Open Email App', gmailUrl });
+    return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
   }
+
+  async function submitToWeb3Forms(data) {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Project Brief: ${data.name} // A2Stacks Technologies`,
+        from_name: 'A2Stacks Website',
+        name: data.name,
+        email: data.email,
+        phone: data.phone || 'Not specified',
+        service: data.service,
+        budget: data.budget,
+        message: data.message,
+        botcheck: data.botcheck
+      })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) {
+      throw new Error(json.message || `Submission rejected (${res.status})`);
+    }
+    return json;
+  }
+
+  async function sendViaEmail(data) {
+    const validationError = validateInquiryData(data);
+    if (validationError) {
+      setFormStatus('error', 'Check Your Details', validationError.error, buildMailtoFallback(data));
+      showToast(validationError.error, '⚠');
+      if (validationError.field) {
+        document.getElementById(validationError.field)?.focus();
+      }
+      return;
+    }
+
+    if (data.botcheck) {
+      setFormStatus('error', 'Submission Blocked', 'Automated spam submission detected.');
+      return;
+    }
+
+    lastPendingPayload = data;
+    const mailtoUrl = buildMailtoFallback(data);
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitBtnText) submitBtnText.textContent = 'Sending Inquiry...';
+    setFormStatus('loading', 'Transmitting Inquiry...', 'Validating and delivering your project brief to our engineering team.');
+
+    try {
+      let delivered = false;
+      let serverFallbackNeeded = false;
+
+      // 1. Try production Vercel API endpoint (/api/inquiries) first
+      try {
+        const apiRes = await fetch('/api/inquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const apiJson = await apiRes.json().catch(() => ({}));
+        if (apiRes.ok && apiJson.ok) {
+          delivered = true;
+        } else if (apiRes.status === 404 || (apiRes.status === 503 && apiJson.code === 'SERVER_EMAIL_NOT_CONFIGURED')) {
+          serverFallbackNeeded = true;
+        } else {
+          throw new Error(apiJson.error || `Server error (${apiRes.status})`);
+        }
+      } catch (apiErr) {
+        if (apiErr.name === 'TypeError') {
+          serverFallbackNeeded = true;
+        } else if (!serverFallbackNeeded) {
+          throw apiErr;
+        }
+      }
+
+      // 2. Fallback to direct Web3Forms API if server endpoint is unconfigured/offline
+      if (!delivered && serverFallbackNeeded) {
+        if (!WEB3FORMS_ACCESS_KEY) {
+          throw new Error('No inquiry delivery endpoint is currently configured.');
+        }
+        await submitToWeb3Forms(data);
+        delivered = true;
+      }
+
+      if (!delivered) {
+        throw new Error('Inquiry could not be confirmed by the delivery service.');
+      }
+
+      lastSuccessfulSubmitAt = Date.now();
+      lastPendingPayload = null;
+      contactForm?.reset();
+      if (contactDraft) contactDraft.hidden = true;
+      setFormStatus(
+        'success',
+        'Inquiry Received',
+        `Thank you, ${data.name}. Your brief has been delivered to our senior engineers. Expect a response within 12 business hours.`
+      );
+      showToast('Inquiry received! Our engineers will respond within 12 business hours.', '✓');
+    } catch (err) {
+      setFormStatus(
+        'error',
+        'Delivery Failed — Please Retry',
+        `${err.message || 'Network or service error occurred.'} Your details are preserved above—click Retry Submission or open your email app.`,
+        mailtoUrl
+      );
+      showToast('Inquiry delivery failed. You can retry or send via email app.', '⚠');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitBtnText) {
+        submitBtnText.textContent = dispatchChannelInput?.value === 'whatsapp' ? 'Send via WhatsApp' : 'Send Project Inquiry';
+      }
+    }
+  }
+
+  retrySubmitBtn?.addEventListener('click', () => {
+    const payload = lastPendingPayload || getFormData();
+    if (payload) sendViaEmail(payload);
+  });
 
   // Form Submit Handler (respects selected dispatch channel)
   contactForm?.addEventListener('submit', function (e) {
