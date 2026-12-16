@@ -594,7 +594,7 @@
   font-family: var(--font-serif);
   font-size: 14px;
   font-weight: 700;
-  color: var(--text-white);
+  color: #f8fafc;
   letter-spacing: 0.06em;
 }
 
@@ -637,17 +637,17 @@
   font-family: var(--font-serif);
   font-size: 26px;
   line-height: 1.1;
-  color: var(--text-white);
+  color: #f8fafc;
   margin-bottom: 8px;
 }
 
 .mock-heading em {
-  color: var(--gold-light);
+  color: #f5dfb0;
 }
 
 .mock-copy {
   font-size: 10px;
-  color: var(--text-secondary);
+  color: #cbd5e1;
   line-height: 1.5;
   margin-bottom: 14px;
 }
@@ -670,8 +670,8 @@
 }
 
 .mock-btn.outline {
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
 }
 
 .mock-hero-graphic {
@@ -4155,13 +4155,31 @@ body.light-theme .form-group label {
   color: #0a1120 !important;
 }
 
-/* Crucial Fix for Form Inputs in Light Mode */
+/* Crucial Fix for Form Inputs & Browser Autofill in Light Mode */
 body.light-theme .interactive-form input,
 body.light-theme .interactive-form select,
 body.light-theme .interactive-form textarea {
   background: #f8f7f4 !important;
   border: 1px solid rgba(0, 0, 0, 0.14) !important;
   color: #0a1120 !important;
+}
+body.light-theme .interactive-form input:-webkit-autofill,
+body.light-theme .interactive-form input:-webkit-autofill:hover,
+body.light-theme .interactive-form input:-webkit-autofill:focus,
+body.light-theme .interactive-form textarea:-webkit-autofill,
+body.light-theme .interactive-form select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #f8f7f4 inset !important;
+  -webkit-text-fill-color: #0a1120 !important;
+  caret-color: #0a1120 !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+.interactive-form input:-webkit-autofill,
+.interactive-form input:-webkit-autofill:hover,
+.interactive-form input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #0b1528 inset !important;
+  -webkit-text-fill-color: #f1f5f9 !important;
+  caret-color: #f1f5f9 !important;
+  transition: background-color 5000s ease-in-out 0s;
 }
 body.light-theme .interactive-form input:focus,
 body.light-theme .interactive-form select:focus,
