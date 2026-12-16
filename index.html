@@ -64,8 +64,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/style.css?v=3.9">
-  <link rel="stylesheet" href="assets/subpage.css?v=1.2">
+  <link rel="stylesheet" href="assets/style.min.css?v=4.0">
+  <link rel="stylesheet" href="assets/subpage.min.css?v=1.3">
 
   <script src="/assets/theme.js"></script>
 
@@ -250,6 +250,7 @@
   </script>
 </head>
 <body class="dark-theme">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- Interactive Background Canvas (Constellation & Luxury Glow Mesh) -->
   <canvas id="bgCanvas" aria-hidden="true"></canvas>
@@ -397,7 +398,7 @@
     </div>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
       <div class="hero-ambient-orb orb-gold"></div>
@@ -408,28 +409,28 @@
         <!-- Hero Text Column -->
         <div class="hero-content">
           <div class="hero-eyebrow">
-            <span class="eyebrow-badge">SENIOR ENGINEERING STUDIO</span>
+            <span class="eyebrow-badge">CUSTOM SOFTWARE, AI &amp; WEB ENGINEERING</span>
             <span class="eyebrow-line"></span>
-            <span class="eyebrow-caption">IDEAS, ENGINEERED FOR IMPACT</span>
+            <span class="eyebrow-caption">DIRECT SENIOR ENGINEERS</span>
           </div>
 
           <h1 class="hero-title">
-            Technology,<br>
-            <span class="serif-italic luxury-gold-text">beautifully</span><br>
-            engineered.
+            Software built to<br>
+            <span class="serif-italic luxury-gold-text">grow</span> your<br>
+            business.
           </h1>
 
           <p class="hero-lead">
-            We architect bespoke high-performance websites, enterprise CRM systems, autonomous AI integrations, and mission-critical software for ambitious visionaries and growing businesses.
+            We help businesses launch fast websites, custom CRM/ERP portals, AI workflow automation, and Android apps—built directly by senior engineers with clear milestones and 100% code ownership.
           </p>
 
           <div class="hero-actions">
-            <a class="button button-gold magnetic-btn" href="#contact">
-              <span>Initiate Project</span>
+            <a class="button button-gold magnetic-btn" href="#contact" data-track-cta="hero_consultation">
+              <span>Request a Consultation</span>
               <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
             </a>
-            <a class="button button-ghost magnetic-btn" href="#work">
-              <span>Explore Selected Work</span>
+            <a class="button button-ghost magnetic-btn" href="#work" data-track-cta="hero_case_studies">
+              <span>View Case Studies</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
             </a>
           </div>
@@ -437,10 +438,10 @@
           <div class="hero-proof-strip">
             <div class="proof-avatars">
               <span class="avatar-tag avatar-photo-tag" title="Asutosh Sahu (Lead Software Architect)">
-                <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu" class="hero-avatar-img">
+                <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu" class="hero-avatar-img" decoding="async">
               </span>
               <span class="avatar-tag avatar-photo-tag" title="Ananta Kishore Swain (Lead AI &amp; Systems Engineer)">
-                <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain" class="hero-avatar-img">
+                <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain" class="hero-avatar-img" decoding="async">
               </span>
             </div>
             <div class="proof-text">
@@ -727,12 +728,46 @@
           </p>
         </div>
 
-        <div class="subpage-grid-3">
-          <article class="subpage-card"><h3><a href="/web-development">Web development</a></h3><p>Business websites, web applications and portfolios.</p></article>
-          <article class="subpage-card"><h3><a href="/enterprise-software">Enterprise software</a></h3><p>Custom CRM systems, internal tools and workflow automation.</p></article>
-          <article class="subpage-card"><h3><a href="/ai-development">Applied AI</a></h3><p>AI agents, knowledge systems and predictive analytics.</p></article>
+        <div class="subpage-grid-2">
+          <article class="subpage-card">
+            <span class="subpage-card-num">01 // WEB APPLICATIONS</span>
+            <h3><a href="/web-development">Websites &amp; Custom Web Apps</a></h3>
+            <p>Fast, mobile-ready corporate websites, client portals, and API-driven web applications built for search visibility and lead conversion.</p>
+            <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="/web-development" class="service-detail-link">Explore Web Engineering &rarr;</a>
+              <a href="#contact" class="service-detail-link" data-select-service="Website design & development">Request Quote &rarr;</a>
+            </div>
+          </article>
+          <article class="subpage-card">
+            <span class="subpage-card-num">02 // ENTERPRISE &amp; CRM</span>
+            <h3><a href="/enterprise-software">Custom CRM, ERP &amp; Internal Tools</a></h3>
+            <p>Tailored CRM pipelines, staff management portals, and operational dashboards without recurring per-seat SaaS subscription fees.</p>
+            <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="/enterprise-software" class="service-detail-link">Explore Enterprise Systems &rarr;</a>
+              <a href="#contact" class="service-detail-link" data-select-service="Custom CRM system">Request Quote &rarr;</a>
+            </div>
+          </article>
+          <article class="subpage-card">
+            <span class="subpage-card-num">03 // AI &amp; AUTOMATION</span>
+            <h3><a href="/ai-development">AI Agents &amp; Workflow Automation</a></h3>
+            <p>Domain-trained AI assistants, RAG document search, predictive analytics, and automated business workflows across web and WhatsApp.</p>
+            <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="/ai-development" class="service-detail-link">Applied AI &rarr;</a>
+              <a href="/ai-agents" class="service-detail-link">AI Agents &rarr;</a>
+              <a href="/automation" class="service-detail-link">Automation &rarr;</a>
+            </div>
+          </article>
+          <article class="subpage-card">
+            <span class="subpage-card-num">04 // MOBILE APPS</span>
+            <h3><a href="/mobile-app-development">Android Mobile Applications</a></h3>
+            <p>Reliable native Android apps with responsive touch interfaces, background sync, offline resilience, and Play Store deployment.</p>
+            <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
+              <a href="/mobile-app-development" class="service-detail-link">Explore Android Apps &rarr;</a>
+              <a href="#contact" class="service-detail-link" data-select-service="Android application">Request Quote &rarr;</a>
+            </div>
+          </article>
         </div>
-        <a class="button button-gold" href="/services">Explore all services &rarr;</a>
+        <a class="button button-gold" href="/services" style="margin-top: 24px;">Explore all services &rarr;</a>
       </div>
     </section>
 
@@ -1326,7 +1361,7 @@
             
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
-                <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu - Lead Software Architect &amp; Head of Engineering Dept" class="founder-photo" loading="lazy">
+                <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu - Lead Software Architect &amp; Head of Engineering Dept" class="founder-photo" loading="lazy" decoding="async">
                 <span class="portrait-monogram emblem-gold">AS</span>
               </div>
               <div class="founder-title-meta">
@@ -1396,7 +1431,7 @@
             
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
-                <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain - Lead AI &amp; Systems Engineer" class="founder-photo" loading="lazy">
+                <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain - Lead AI &amp; Systems Engineer" class="founder-photo" loading="lazy" decoding="async">
                 <span class="portrait-monogram emblem-sapphire">AK</span>
               </div>
               <div class="founder-title-meta">
@@ -1713,7 +1748,7 @@
                     <button type="button" class="dispatch-choice-btn active" data-channel="email" id="chooseEmailBtn" aria-pressed="true">
                       <span class="dispatch-radio-dot"></span>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                      <span class="choice-text">Email Client (Standard)</span>
+                      <span class="choice-text">Direct Email (Instant)</span>
                     </button>
                     <button type="button" class="dispatch-choice-btn" data-channel="whatsapp" id="chooseWhatsAppBtn" aria-pressed="false">
                       <span class="dispatch-radio-dot"></span>
@@ -1727,7 +1762,7 @@
                 <!-- Form Action Buttons -->
                 <div class="form-submit-row">
                   <button type="submit" class="button button-gold form-submit-btn" id="submitBtn">
-                    <span id="submitBtnText">Prepare Email</span>
+                    <span id="submitBtnText">Send Project Inquiry</span>
                     <svg id="submitBtnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
                   </button>
 
@@ -1739,8 +1774,18 @@
 
                 <p class="form-disclaimer" id="formHint">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                  <span id="formHintText">Review and send the draft from your email app or Gmail.</span>
+                  <span id="formHintText">Submits directly to our engineering team. Expect a response within 12 business hours.</span>
                 </p>
+                <div class="form-status-panel" id="formStatusPanel" role="status" aria-live="polite" hidden>
+                  <div class="form-status-head">
+                    <strong id="formStatusTitle"></strong>
+                  </div>
+                  <p id="formStatusMessage"></p>
+                  <div class="form-status-actions" id="formStatusActions" hidden>
+                    <button type="button" class="button button-gold" id="retrySubmitBtn">Retry Submission</button>
+                    <a id="fallbackMailtoLink" class="button button-secondary" style="text-decoration:none;">Open Email App</a>
+                  </div>
+                </div>
                 <div class="contact-draft" id="contactDraft" hidden>
                   <h4 id="contactDraftTitle" tabindex="-1">Your inquiry draft is ready</h4>
                   <div class="contact-draft-actions">
@@ -2015,7 +2060,7 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <!-- Application Script -->
-  <script src="assets/script.js?v=3.9"></script>
+  <!-- Application Script (Modular ES Entry) -->
+  <script type="module" src="assets/js/main.js?v=4.0"></script>
 </body>
 </html>

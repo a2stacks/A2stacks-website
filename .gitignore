@@ -14,3 +14,6 @@ $RECYCLE.BIN/
 # Local logs & scratch scripts
 *.log
 scratch/
+
+# Node dependencies
+node_modules/

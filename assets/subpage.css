@@ -327,6 +327,56 @@ body.light-theme .service-detail-link {
   }
 }
 
+/* Form Status Panel (Loading / Success / Error / Retry) */
+.form-status-panel {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.form-status-panel.is-loading {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.form-status-panel.is-success {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.form-status-panel.is-error {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.form-status-head strong {
+  display: block;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.form-status-panel p {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.form-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+body.light-theme .form-status-panel {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+
 .nav-item[aria-current="page"], .subpage-menu a[aria-current="page"] {
   color: var(--gold-primary);
 }

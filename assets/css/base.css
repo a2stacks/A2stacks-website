@@ -1,0 +1,228 @@
+/* ==========================================================================
+   A & A TECH CONSULTANCY — ULTRA-LUXURY DESIGN SYSTEM & ANIMATION ENGINE
+   Theme: Deep Obsidian · Champagne Gold · Electric Sapphire · Frosted Glass
+   ========================================================================== */
+
+:root {
+  /* Core Backgrounds */
+  --bg-obsidian: #040812;
+  --bg-deep: #070e1c;
+  --bg-surface: #0b1528;
+  --bg-card: rgba(13, 24, 43, 0.72);
+  --bg-card-hover: rgba(18, 33, 58, 0.88);
+  --bg-glass: rgba(8, 16, 30, 0.75);
+  --bg-footer: #02050b;
+  --bg-transparency: rgba(8, 16, 28, 0.65);
+
+  /* Luxury Gold Accents */
+  --gold-primary: #d9b56d;
+  --gold-light: #f5dfb0;
+  --gold-pale: #fff2d6;
+  --gold-dark: #b08942;
+  --gold-glow: rgba(217, 181, 109, 0.28);
+  --gold-gradient: linear-gradient(135deg, #f5dfb0 0%, #d9b56d 50%, #9e752e 100%);
+  --gold-text-grad: linear-gradient(120deg, #ffffff 0%, #f5dfb0 40%, #d9b56d 100%);
+
+  /* Electric Cyber Accents */
+  --cyan-primary: #38bdf8;
+  --cyan-soft: #7dd3fc;
+  --cyan-glow: rgba(56, 189, 248, 0.3);
+  --emerald-live: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.4);
+
+  /* Typography Colors */
+  --text-white: #ffffff;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-dim: #475569;
+
+  /* Borders & Dividers */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glass: rgba(217, 181, 109, 0.18);
+  --border-gold-glow: rgba(217, 181, 109, 0.45);
+  --border-cyan-glow: rgba(56, 189, 248, 0.45);
+
+  /* Typography Stacks */
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Shadows */
+  --shadow-card: 0 20px 45px -15px rgba(0, 0, 0, 0.65), 0 0 25px rgba(217, 181, 109, 0.03);
+  --shadow-gold-hover: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(217, 181, 109, 0.22);
+  --shadow-cyan-hover: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(56, 189, 248, 0.22);
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --speed-fast: 0.2s;
+  --speed-base: 0.35s;
+  --speed-slow: 0.65s;
+}
+
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  background-color: var(--bg-obsidian);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  line-height: 1.7;
+  overflow-x: hidden;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+::selection {
+  background: rgba(217, 181, 109, 0.3);
+  color: var(--gold-pale);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--speed-fast) ease;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 10000;
+  padding: 10px 18px;
+  background: var(--gold-primary);
+  color: #050914;
+  font-weight: 700;
+  border-radius: 8px;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: min(1240px, calc(100% - 56px));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Background Canvas & Custom Cursor
+   ========================================================================== */
+
+#bgCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background-color: var(--gold-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px var(--gold-primary);
+  transition: transform 0.08s ease-out, background-color 0.2s ease;
+  z-index: 10000;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(217, 181, 109, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  z-index: 9999;
+}
+
+.cursor-hover .cursor-ring {
+  width: 58px;
+  height: 58px;
+  border-color: var(--cyan-primary);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.cursor-hover .cursor-dot {
+  background-color: var(--cyan-primary);
+  box-shadow: 0 0 14px var(--cyan-primary);
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Scroll Progress Indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan-primary), var(--gold-primary), #ffffff);
+  z-index: 10001;
+  box-shadow: 0 0 12px var(--gold-primary);
+  transition: width 0.1s linear;
+}
+
