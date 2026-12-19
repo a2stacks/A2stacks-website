@@ -6,7 +6,6 @@
 export const CONTACT_EMAIL = 'a2stacksofficial@gmail.com';
 export const CONTACT_PHONE = '+917978991323';
 export const WHATSAPP_NUMBER = '917978991323';
-export const WEB3FORMS_ACCESS_KEY = '7ecadec3-ab3f-4d9a-a202-741cd59e4f60';
 
 export function escapeHtml(str) {
   return String(str)
@@ -30,7 +29,13 @@ export function formatSafeBotText(rawText) {
 
 export function validateInquiryData(
   data,
-  { formLoadedAt = 0, lastSuccessfulSubmitAt = 0, now = Date.now(), hasServiceSelect = true, serviceSelected = true } = {}
+  {
+    formLoadedAt = 0,
+    lastSuccessfulSubmitAt = 0,
+    now = Date.now(),
+    hasServiceSelect = true,
+    serviceSelected = true
+  } = {}
 ) {
   if (!data || typeof data !== 'object') {
     return { field: null, error: 'Invalid inquiry data.' };
@@ -103,7 +108,17 @@ _Prepared on a2stacks.com_`;
 
 export const KNOWLEDGE_BASE = [
   {
-    keywords: ['hello', 'hi', 'hey', 'namaste', 'good morning', 'good evening', 'who are you', 'what are you', 'about you'],
+    keywords: [
+      'hello',
+      'hi',
+      'hey',
+      'namaste',
+      'good morning',
+      'good evening',
+      'who are you',
+      'what are you',
+      'about you'
+    ],
     reply:
       'Hello! I am the **A2Stacks Guided Assistant** — your interactive guide to our senior engineering studio. Led by **Asutosh Sahu** (Lead Software Architect & Head of Engineering) and **Ananta Kishore Swain** (Lead AI & Systems Engineer), we craft bespoke websites, custom CRM systems, AI-powered automation, and native Android apps.\n\nHow can I help with your project today?',
     actions: [
@@ -114,7 +129,16 @@ export const KNOWLEDGE_BASE = [
     ]
   },
   {
-    keywords: ['service', 'services', 'capabilities', 'what do you do', 'what can you do', 'offer', 'disciplines', 'build'],
+    keywords: [
+      'service',
+      'services',
+      'capabilities',
+      'what do you do',
+      'what can you do',
+      'offer',
+      'disciplines',
+      'build'
+    ],
     reply:
       'We offer 8 core engineering disciplines designed for performance and scale:\n\n• **01. Website Architecture**: High-speed, luxury, conversion-tuned websites.\n• **02. Executive Portfolios**: Distinctive digital footprints for industry leaders.\n• **03. Custom CRM & ERP**: Tailored business workflow engines without monthly SaaS fees.\n• **04. AI Dashboards**: Real-time KPI control rooms with predictive analytics.\n• **05. Autonomous AI Chatbots**: 24/7 intelligent domain-trained agents.\n• **06. Enterprise Software**: Inventory, operations, and custom internal SaaS.\n• **07. Android Applications**: Native touch UI with offline sync resilience.\n• **08. Bespoke R&D**: Custom MVP prototyping and architecture audits.',
     actions: [
@@ -165,19 +189,37 @@ export const KNOWLEDGE_BASE = [
   {
     keywords: ['cadlab', 'case study', 'portfolio work', 'proof', 'past project', 'client'],
     reply:
-      "Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where we engineered the corporate web architecture, brand positioning, and responsive frontend.\n\nYou can also explore our full engineering case studies including Creative Techno College, Student Zone Android App, and NyayaVakil AI.",
+      'Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where we engineered the corporate web architecture, brand positioning, and responsive frontend.\n\nYou can also explore our full engineering case studies including Creative Techno College, Student Zone Android App, and NyayaVakil AI.',
     actions: [
       { label: 'Visit CADLAB Live ↗', action: 'cadlab' },
       { label: 'Jump to Case Studies Section', action: 'scroll', value: '#work' }
     ]
   },
   {
-    keywords: ['founder', 'founders', 'asutosh', 'ananta', 'sahu', 'swain', 'team', 'who made', 'leadership', 'engineers', 'profiles', 'github', 'linkedin'],
+    keywords: [
+      'founder',
+      'founders',
+      'asutosh',
+      'ananta',
+      'sahu',
+      'swain',
+      'team',
+      'who made',
+      'leadership',
+      'engineers',
+      'profiles',
+      'github',
+      'linkedin'
+    ],
     reply:
-      "**A2Stacks Technologies** is driven directly by senior software architects and engineers:\n\n• **Asutosh Sahu** (Lead Software Architect & Head of Engineering Dept)\n  Specialties: Full-Stack Architecture · Distributed Systems · Enterprise Software\n  Projects: Creative Techno College Web & Creative Student Zone Android App\n  Profiles: [LinkedIn](https://www.linkedin.com/in/asutosh-sahu-b3219426b/) · [GitHub](https://github.com/Asutosh-0/)\n\n• **Ananta Kishore Swain** (Lead AI & Systems Engineer)\n  Specialties: Autonomous AI Workflows · Systems Integration · Cloud Infrastructure\n  Projects: NyayaVakil AI Co-Pilot, CTC Staff Management System (SMS), AI Academic Success Tracker & NeuroTraceAI\n  Profiles: [LinkedIn](https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/) · [GitHub](https://github.com/ananta12-d) · [Portfolio](https://ananta-portfolio-beta.vercel.app/)\n\nYou collaborate directly with senior technical leads from day one — zero junior account managers.",
+      '**A2Stacks Technologies** is driven directly by senior software architects and engineers:\n\n• **Asutosh Sahu** (Lead Software Architect & Head of Engineering Dept)\n  Specialties: Full-Stack Architecture · Distributed Systems · Enterprise Software\n  Projects: Creative Techno College Web & Creative Student Zone Android App\n  Profiles: [LinkedIn](https://www.linkedin.com/in/asutosh-sahu-b3219426b/) · [GitHub](https://github.com/Asutosh-0/)\n\n• **Ananta Kishore Swain** (Lead AI & Systems Engineer)\n  Specialties: Autonomous AI Workflows · Systems Integration · Cloud Infrastructure\n  Projects: NyayaVakil AI Co-Pilot, CTC Staff Management System (SMS), AI Academic Success Tracker & NeuroTraceAI\n  Profiles: [LinkedIn](https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/) · [GitHub](https://github.com/ananta12-d) · [Portfolio](https://ananta-portfolio-beta.vercel.app/)\n\nYou collaborate directly with senior technical leads from day one — zero junior account managers.',
     actions: [
       { label: 'Meet Senior Engineers ↗', action: 'scroll', value: '#engineers' },
-      { label: "Ananta's LinkedIn ↗", action: 'link', value: 'https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/' },
+      {
+        label: "Ananta's LinkedIn ↗",
+        action: 'link',
+        value: 'https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/'
+      },
       { label: "Ananta's GitHub ↗", action: 'link', value: 'https://github.com/ananta12-d' },
       { label: "Asutosh's LinkedIn ↗", action: 'link', value: 'https://www.linkedin.com/in/asutosh-sahu-b3219426b/' },
       { label: "Asutosh's GitHub ↗", action: 'link', value: 'https://github.com/Asutosh-0/' }
@@ -208,7 +250,21 @@ export const KNOWLEDGE_BASE = [
     actions: [{ label: 'Read FAQ Section ↗', action: 'scroll', value: '#faq' }]
   },
   {
-    keywords: ['contact', 'email', 'phone', 'whatsapp', 'call', 'address', 'location', 'office', 'where are you', 'odisha', 'angul', 'bhubaneswar', 'bharatpur'],
+    keywords: [
+      'contact',
+      'email',
+      'phone',
+      'whatsapp',
+      'call',
+      'address',
+      'location',
+      'office',
+      'where are you',
+      'odisha',
+      'angul',
+      'bhubaneswar',
+      'bharatpur'
+    ],
     reply:
       'Direct engineering communication channels:\n\n• **Email**: a2stacksofficial@gmail.com\n• **Call / WhatsApp**: +91 79789 91323\n• **Operational Hubs**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha\n\nWe guarantee a direct engineering response within 12 business hours!',
     actions: [
@@ -228,7 +284,9 @@ export const KNOWLEDGE_BASE = [
 ];
 
 export function findBotReply(userQuery) {
-  const q = String(userQuery || '').toLowerCase().trim();
+  const q = String(userQuery || '')
+    .toLowerCase()
+    .trim();
   for (const item of KNOWLEDGE_BASE) {
     for (const kw of item.keywords) {
       if (q.includes(kw)) {

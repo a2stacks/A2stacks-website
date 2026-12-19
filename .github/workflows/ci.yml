@@ -17,14 +17,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
+      - run: npm ci
       - name: Build CSS bundles
         run: npm run build
 
+      - run: npm run lint
+      - run: npm run format:check
       - name: Run unit tests
         run: npm test
 
+      - run: npm run test:integration
       - name: Validate HTML, JSON, and XML
         run: |
           python3 - << 'EOF'
@@ -47,7 +51,7 @@ jobs:
               v = V()
               v.feed(open(p, encoding='utf-8').read())
               assert not v.s, f'{p} unclosed: {v.s}'
-          json.load(open('vercel.json', encoding='utf-8'))
+          for p in glob.glob('*.json'): json.load(open(p, encoding='utf-8'))
           ET.parse('sitemap.xml')
           print('All HTML, JSON, and XML files are valid!')
           EOF
@@ -63,11 +67,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Install Playwright & Chromium
         run: |
-          npm install --no-save @playwright/test
+          npm ci
           npx playwright install chromium --with-deps
 
       - name: Run Playwright E2E suite against local static server
@@ -75,5 +79,5 @@ jobs:
           python3 -m http.server 4173 >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 2
-          npx playwright test tests/e2e.spec.mjs
-          kill $SERVER_PID
+          trap 'kill "$SERVER_PID"' EXIT
+          npm run test:e2e

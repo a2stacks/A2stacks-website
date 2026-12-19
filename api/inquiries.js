@@ -1,243 +1,146 @@
-/**
- * Vercel Serverless Function: POST /api/inquiries
- * Handles server-side validation, rate limiting, optional Turnstile verification,
- * Supabase PostgreSQL persistence, and Resend/Web3Forms email notification.
- */
+import { createHmac } from 'node:crypto';
+import { isIP } from 'node:net';
+import { endpoint, env, post, rpc, email, verificationConfigured } from '../lib/runtime.js';
+import { processJob } from '../lib/notify.js';
 
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX_REQUESTS = 5;
-const ipBuckets = new Map();
-
-function getClientIp(req) {
-  const fwd = req.headers['x-forwarded-for'];
-  if (typeof fwd === 'string' && fwd.length > 0) {
-    return fwd.split(',')[0].trim();
+const services = [
+  'Website design & development',
+  'Portfolio website',
+  'Custom CRM system',
+  'AI-integrated dashboard',
+  'AI chatbot',
+  'Web software',
+  'Android application',
+  'Something else'
+];
+const budgets = ['Starter / MVP', 'Growth / Custom', 'Enterprise Scale', 'Flexible / TBD'];
+const fields = ['name', 'email', 'phone', 'service', 'budget', 'message'];
+const allowed = new Set([...fields, 'botcheck', 'channel', 'turnstileToken']);
+export function normalize(body) {
+  if (
+    !body ||
+    typeof body !== 'object' ||
+    Array.isArray(body) ||
+    Object.keys(body).some((key) => !allowed.has(key)) ||
+    ![undefined, false, '', 'false'].includes(body.botcheck) ||
+    ![undefined, 'email'].includes(body.channel)
+  )
+    return null;
+  const data = { phone: '', budget: 'Flexible / TBD' };
+  for (const key of fields) {
+    const value = body[key] === undefined ? data[key] : body[key];
+    if (typeof value !== 'string' || /[\p{Cs}\u0000]/u.test(value) || (key !== 'message' && /\p{Cc}/u.test(value)))
+      return null;
+    data[key] = value.trim().normalize('NFC').replace(/\r\n?/g, '\n');
   }
-  return req.socket?.remoteAddress || 'unknown';
+  data.email = data.email.toLowerCase();
+  if (
+    data.name.length < 2 ||
+    data.name.length > 120 ||
+    !email(data.email) ||
+    !/^[-+\d(). ]{0,30}$/.test(data.phone) ||
+    !services.includes(data.service) ||
+    !budgets.includes(data.budget) ||
+    data.message.length < 10 ||
+    data.message.length > 4000
+  )
+    return null;
+  return data;
 }
-
-function isRateLimited(ip) {
-  const now = Date.now();
-  if (ipBuckets.size > 500) {
-    for (const [key, val] of ipBuckets.entries()) {
-      if (now - val.windowStart > RATE_WINDOW_MS) {
-        ipBuckets.delete(key);
-      }
-    }
-  }
-  const entry = ipBuckets.get(ip);
-  if (!entry || now - entry.windowStart > RATE_WINDOW_MS) {
-    ipBuckets.set(ip, { windowStart: now, count: 1 });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > RATE_MAX_REQUESTS;
+const script =
+  "local n=redis.call('INCR',KEYS[1]); if n==1 then redis.call('EXPIRE',KEYS[1],ARGV[1]) end; return {n,redis.call('TTL',KEYS[1])}";
+async function limit(req) {
+  const ip =
+    env.VERCEL === '1' || env.VERCEL_ENV === 'production'
+      ? req.headers['x-vercel-forwarded-for']
+      : req.socket?.remoteAddress;
+  const max = Number(env.INQUIRY_RATE_LIMIT_MAX || 5),
+    window = Number(env.INQUIRY_RATE_LIMIT_WINDOW_SECONDS || 600);
+  const token = env.UPSTASH_REDIS_REST_TOKEN;
+  if (!token || !isIP(ip) || ![max, window].every((n) => Number.isSafeInteger(n) && n > 0 && n <= 86400)) throw Error();
+  const key = 'inquiry:' + createHmac('sha256', token).update(ip).digest('hex');
+  const { ok, data } = await post(
+    env.UPSTASH_REDIS_REST_URL,
+    ['EVAL', script, 1, key, window],
+    { Authorization: 'Bearer ' + token },
+    2000
+  );
+  const [count, ttl] = data.result;
+  if (!ok || !Number.isInteger(count) || count < 1 || !Number.isInteger(ttl) || ttl < 0) throw Error();
+  return count > max ? Math.max(1, ttl) : 0;
 }
-
-function validatePayload(body) {
-  if (!body || typeof body !== 'object') {
-    return 'Invalid request payload.';
-  }
-  if (body.botcheck === true || body.botcheck === 'true') {
-    return 'Spam check failed.';
-  }
-  const name = typeof body.name === 'string' ? body.name.trim() : '';
-  const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-  const service = typeof body.service === 'string' ? body.service.trim() : '';
-  const budget = typeof body.budget === 'string' ? body.budget.trim() : '';
-  const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-  if (name.length < 2 || name.length > 120) {
-    return 'Name must be between 2 and 120 characters.';
-  }
-  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  if (!emailRe.test(email) || email.length > 254) {
-    return 'A valid email address is required.';
-  }
-  if (phone.length > 30) {
-    return 'Phone number is too long.';
-  }
-  if (service.length < 2 || service.length > 120) {
-    return 'Please select a valid service capability.';
-  }
-  if (budget.length > 80) {
-    return 'Budget tier value is too long.';
-  }
-  if (message.length < 10 || message.length > 4000) {
-    return 'Project overview must be between 10 and 4000 characters.';
-  }
-  return null;
-}
-
-async function verifyTurnstile(token, ip) {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
-
-  const form = new URLSearchParams({ secret, response: token, remoteip: ip });
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    body: form
+async function verify(token, host) {
+  if (!verificationConfigured()) throw Error();
+  if (typeof token !== 'string' || !token.trim() || token.length > 2048) return false;
+  const { ok, data } = await post('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    secret: env.TURNSTILE_SECRET_KEY,
+    response: token
   });
-  const data = await res.json().catch(() => ({}));
-  return Boolean(data.success);
+  if (
+    !ok ||
+    typeof data.success !== 'boolean' ||
+    data['error-codes']?.some((c) => ['invalid-input-secret', 'missing-input-secret', 'internal-error'].includes(c))
+  )
+    throw Error();
+  return data.success && data.hostname === host && data.action === 'inquiry';
 }
-
-async function saveToSupabase(record) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return { stored: false };
-
-  const endpoint = `${url.replace(/\/$/, '')}/rest/v1/inquiries`;
-  const res = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      Prefer: 'return=representation'
-    },
-    body: JSON.stringify(record)
-  });
-
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '');
-    throw new Error(`Database error (${res.status}): ${errText}`);
-  }
-  return { stored: true };
-}
-
-async function notifyTeam(record) {
-  const resendKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.INQUIRY_NOTIFY_EMAIL || 'a2stacksofficial@gmail.com';
-
-  if (resendKey) {
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'A2Stacks Inquiries <onboarding@resend.dev>';
-    const textBody = [
-      `New Project Inquiry — A2Stacks Technologies`,
-      `Name: ${record.name}`,
-      `Email: ${record.email}`,
-      `Phone: ${record.phone || 'Not specified'}`,
-      `Service: ${record.service}`,
-      `Budget: ${record.budget}`,
-      ``,
-      `Overview:`,
-      record.message
-    ].join('\n');
-
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${resendKey}`
-      },
-      body: JSON.stringify({
-        from: fromEmail,
-        to: [toEmail],
-        reply_to: record.email,
-        subject: `Project Brief: ${record.name} // A2Stacks Technologies`,
-        text: textBody
-      })
-    });
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      throw new Error(`Email notification failed (${res.status}): ${errText}`);
-    }
-    return { notified: true, provider: 'resend' };
-  }
-
-  const web3Key = process.env.WEB3FORMS_ACCESS_KEY;
-  if (web3Key) {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: web3Key,
-        subject: `Project Brief: ${record.name} // A2Stacks Technologies`,
-        from_name: 'A2Stacks Website API',
-        name: record.name,
-        email: record.email,
-        phone: record.phone || 'Not specified',
-        service: record.service,
-        budget: record.budget,
-        message: record.message
-      })
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.success) {
-      throw new Error(json.message || `Web3Forms error (${res.status})`);
-    }
-    return { notified: true, provider: 'web3forms' };
-  }
-
-  return { notified: false };
-}
-
-export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ ok: false, error: 'Method not allowed.' });
-  }
-
-  const ip = getClientIp(req);
-  if (isRateLimited(ip)) {
-    res.setHeader('Retry-After', '600');
-    res.setHeader('X-RateLimit-Limit', String(RATE_MAX_REQUESTS));
-    return res.status(429).json({ ok: false, error: 'Too many requests. Please wait a few minutes and try again.' });
-  }
-
-  let body = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      return res.status(400).json({ ok: false, error: 'Invalid JSON body.' });
-    }
-  }
-
-  const validationError = validatePayload(body);
-  if (validationError) {
-    return res.status(400).json({ ok: false, error: validationError });
-  }
-
-  const turnstileOk = await verifyTurnstile(body.turnstileToken, ip);
-  if (!turnstileOk) {
-    return res.status(400).json({ ok: false, error: 'Security verification failed. Please retry.' });
-  }
-
-  const record = {
-    name: body.name.trim(),
-    email: body.email.trim(),
-    phone: typeof body.phone === 'string' ? body.phone.trim() : '',
-    service: body.service.trim(),
-    budget: typeof body.budget === 'string' && body.budget.trim() ? body.budget.trim() : 'Flexible / TBD',
-    message: body.message.trim(),
-    source: 'website',
-    status: 'new'
-  };
-
+export default endpoint('inquiry', 'POST', async (req, res, log, reply) => {
+  const h = req.headers,
+    host = h.host?.split(':')[0];
+  if (
+    !host ||
+    (env.VERCEL_ENV === 'production' && host !== 'a2stacks.com') ||
+    (h.origin &&
+      h.origin !== 'https://' + h.host &&
+      !(env.VERCEL_ENV === 'development' && h.origin === 'http://' + h.host))
+  )
+    return reply(403, 'origin');
+  if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(h['content-type'] || '')) return reply(415, 'content_type');
+  const size = 16384;
+  if (Number(h['content-length']) > size) return reply(413, 'too_large');
+  const k = h['idempotency-key'];
+  if (typeof k !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(k))
+    return reply(400, 'key');
+  let body;
   try {
-    const dbResult = await saveToSupabase(record);
-    const mailResult = await notifyTeam(record);
-
-    if (!dbResult.stored && !mailResult.notified) {
-      return res.status(503).json({
-        ok: false,
-        code: 'SERVER_EMAIL_NOT_CONFIGURED',
-        error: 'Server-side inquiry storage and email provider are not configured yet.'
-      });
-    }
-
-    return res.status(201).json({
-      ok: true,
-      stored: dbResult.stored,
-      notified: mailResult.notified
-    });
-  } catch (err) {
-    return res.status(502).json({
-      ok: false,
-      error: err.message || 'Unable to process inquiry at this time.'
-    });
+    const raw = req.body;
+    const source = typeof raw === 'string' || Buffer.isBuffer(raw) ? raw : JSON.stringify(raw);
+    if (Buffer.byteLength(source) > size) return reply(413, 'too_large');
+    body = JSON.parse(source);
+  } catch {
+    return reply(400, 'json');
   }
-};
+  log.rate = 'unavailable';
+  const wait = await limit(req);
+  log.rate = wait ? 'limited' : 'allowed';
+  if (wait) {
+    res.setHeader('Retry-After', String(wait));
+    return reply(429, 'limited');
+  }
+  const data = normalize(body);
+  if (!data) return reply(422, 'invalid');
+  if (!(await verify(body.turnstileToken, host))) return reply(403, 'verification');
+  const saved = await rpc(log, 'record_inquiry', { k, data });
+  if (saved?.conflict) return reply(409, 'conflict');
+  if (
+    !saved?.id ||
+    typeof saved.created !== 'boolean' ||
+    !['sent', 'pending', 'sending', 'failed'].includes(saved.state)
+  )
+    throw Error();
+  log.notification = saved.state;
+  if (saved.created) {
+    try {
+      await processJob(log, saved.id);
+    } catch {
+      log.delivery = 'deferred';
+    }
+  }
+  const notified = log.notification === 'sent';
+  return reply(saved.created ? 201 : 200, {
+    stored: true,
+    id: saved.id,
+    notified,
+    status: notified ? 'received' : 'received_pending_notification'
+  });
+});
