@@ -25,3 +25,5 @@ node_modules/
 *.key
 test-results/
 playwright-report/
+
+/assets/errors.js
