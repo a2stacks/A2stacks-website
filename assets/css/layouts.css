@@ -368,6 +368,55 @@
   margin-top: 2px;
 }
 
+/* Interactive Filter Pills & Scope Helpers */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: var(--space-6);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-pill {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--accent-gold-border);
+  color: var(--text-primary);
+}
+
+.filter-pill[aria-pressed="true"] {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+
+.filter-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.is-filtered-out {
+  display: none !important;
+}
+
 /* Services Grid */
 .services-grid-home {
   display: grid;
@@ -704,6 +753,46 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--duration-fast) ease, transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+.process-card:hover {
+  border-color: var(--accent-gold-border);
+  transform: translateY(-2px);
+}
+
+.process-card.is-active {
+  border-color: var(--accent-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.process-detail-panel {
+  margin-top: var(--space-6);
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--accent-gold-border);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.process-detail-panel strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 0.35rem;
+}
+
+.process-detail-panel p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .process-card-top {

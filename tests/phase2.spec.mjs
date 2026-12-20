@@ -130,4 +130,40 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
     }
     await expect(page.locator('#contactForm a[href="/privacy-policy"]')).toBeVisible();
   });
+
+  test('interactive 3D isometric stack, process stepper, CADLAB 3D toggle, and filters work', async ({ page }) => {
+    await page.goto(BASE_URL);
+
+    // 3D stack explode & layer sync
+    await page.click('#stackExplodeBtn');
+    await expect(page.locator('#isoStack')).toHaveClass(/is-exploded/);
+    await expect(page.locator('#stackExplodeBtn')).toHaveAttribute('aria-pressed', 'true');
+
+    await page.click('.iso-plate[data-layer="2"]');
+    await expect(page.locator('.iso-plate[data-layer="2"]')).toHaveClass(/is-active/);
+    await expect(page.locator('#arch-panel-web .arch-layer[data-layer="2"]')).toHaveClass(/is-active/);
+
+    await page.click('#stackResetBtn');
+    await expect(page.locator('#isoStack')).not.toHaveClass(/is-exploded/);
+
+    // CADLAB 3D tilt toggle
+    await page.click('#cadlab3dBtn');
+    await expect(page.locator('#cadlabMockupFrame')).toHaveClass(/is-3d/);
+
+    // Portfolio attribution filter
+    await page.click('[data-filter="research"]');
+    await expect(page.locator('#portfolioFilterStatus')).toContainText('Showing 1 of 2');
+    await page.click('[data-filter="all"]');
+    await expect(page.locator('#portfolioFilterStatus')).toContainText('Showing 2 of 2');
+
+    // Interactive process phase stepper
+    await page.click('.process-card[data-phase="03"]');
+    await expect(page.locator('.process-card[data-phase="03"]')).toHaveClass(/is-active/);
+    await expect(page.locator('#processPhaseOutput')).toContainText('automated tests');
+
+    // Services page capability filter
+    await page.goto(BASE_URL + '/services/');
+    await page.click('[data-filter="ai"]');
+    await expect(page.locator('#servicesFilterStatus')).toContainText('Showing 3 of 8');
+  });
 });

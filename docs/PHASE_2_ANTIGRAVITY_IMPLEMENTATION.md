@@ -23,7 +23,8 @@ Audited via source inspection and headless Chromium rendering across all 13 publ
 - Quiet, enterprise-grade software engineering aesthetic: subtle structural hairlines, intentional whitespace, disciplined visual hierarchy, and restrained elevation.
 - Preserves the authentic A2Stacks geometric stacked-plate SVG logo, Obsidian (`#0A0E17`) and Champagne Gold (`#E5C16C`) brand identity, with restrained Cyan (`#5EC2E6`) secondary accents.
 - Removed decorative gimmicks that detracted from credibility or performance: background constellation canvas, custom trailing cursor, 3D tilt mousemove loop, fake terminal typing simulator, and overlapping floating badges.
-- Replaced the hero terminal with an accessible, tabbed **System Architecture Blueprint** (`ILLUSTRATIVE VIEW`) showcasing real three-layer architectures for **CADLAB**, **CTC Staff Management System**, and **NyayaVakil**.
+- Replaced the hero terminal with an interactive **3D Isometric Stack Visualizer** (`#isoScene`, `#isoStack`, pure CSS 3D `preserve-3d` with explode/compact toggle, pointer parallax, drag orbit, reset angle, and synchronized layer inspection) paired with an accessible, tabbed **System Architecture Blueprint** (`ILLUSTRATIVE VIEW`) covering **CADLAB**, **CTC Staff Management System**, and **NyayaVakil**.
+- Added an interactive **6-face CSS 3D wireframe cube** and **3D Tilt** toggle (`#cadlab3dBtn`) in the CADLAB showcase, subtle cursor-tracked depth sheen (`.depth-card`) on desktop fine pointers, interactive **4-Phase Process Stepper** (`#processDetailPanel`), and interactive **Filter Bars** for Capabilities (`/services/`) and Additional Work (`/#work`).
 - Replaced the fake animated metrics strip with a 4-column **Principles Strip** communicating verifiable engagement facts (`Direct Senior Engineers`, `Full Code Ownership`, `4 Core Practices`, `30-Day Launch Warranty`).
 - Clearly separated project attribution on both `/` and `/case-studies/` into:
   1. **A2Stacks Client Project** (`CADLAB`)
@@ -45,7 +46,7 @@ Audited via source inspection and headless Chromium rendering across all 13 publ
 - **Eliminated `!important` Light-Theme Hacks**: Both dark and light modes read strictly from semantic tokens.
 - **Safe CSS Minifier Fix**: Updated `scripts/build-css.mjs` to preserve mandatory whitespace around `+` and `-` operators inside `calc(...)` expressions (preventing broken `bottom: calc(...)` rules on mobile).
 - **Bundle Size Reduction**:
-  - `assets/style.min.css`: `187.1 KB` -> `72.8 KB` raw (`140.9 KB` -> `58.5 KB` minified, **-58.5%**)
+  - `assets/style.min.css`: `187.1 KB` -> `80.7 KB` raw (`140.9 KB` -> `65.1 KB` minified, **-53.8%**)
   - `assets/subpage.min.css`: `8.1 KB` -> `5.8 KB` raw (`6.0 KB` -> `4.6 KB` minified, **-23.3%**)
 - **Build-Time Static Partials**: Added `scripts/build-layout.mjs` and `partials/{header,drawer,footer,mobile-dock,chatbot}.html`, compiling identical static semantic navigation, active `aria-current="page"` indicators, theme toggles, mobile drawers, and footers (including `info@a2stacks.com`, `inquiry@a2stacks.com`, `career@a2stacks.com`, social profiles, Privacy Policy, Terms of Service, IST clock) into all 13 HTML pages with zero JS injection.
 
@@ -131,7 +132,7 @@ Note: Full manual screen-reader (NVDA/VoiceOver) testing and `axe-core` CLI audi
 
 ## 8. Performance Measurements
 
-- CSS payload reduced from `146.9 KB` minified (`style.min.css` + `subpage.min.css`) to `63.1 KB` minified (**-57.0%** overall).
+| CSS payload reduced | `146.9 KB` -> `69.7 KB` minified (`style.min.css` + `subpage.min.css`, **-52.6%** overall). |
 - Google Fonts reduced from 4 font families to 2 (`Playfair Display` + `Plus Jakarta Sans`).
 - Eliminated continuous `requestAnimationFrame` background particle canvas, custom cursor tracking loop, and mousemove 3D tilt handlers.
 - Removed hero terminal typing timers and animated counter loops.
@@ -148,7 +149,7 @@ Note: Full manual screen-reader (NVDA/VoiceOver) testing and `axe-core` CLI audi
 | `npm test` (Node unit tests) | PASS (11/11) |
 | `npm run test:integration` (PGlite + API mocks) | PASS (11/11) |
 | HTML / JSON / XML static validation | PASS (13 HTML pages, JSON, `sitemap.xml`) |
-| Playwright E2E (`--workers=1`) | PASS (19/19 across `contact.spec.mjs`, `e2e.spec.mjs`, `phase2.spec.mjs`) |
+| Playwright E2E (`--workers=1`) | PASS (20/20 across `contact.spec.mjs`, `e2e.spec.mjs`, `phase2.spec.mjs`) |
 
 *Environment note*: Running `npm run test:e2e` with default multi-worker parallelism against Python's single-threaded `http.server` on Windows caused one transient cold-start timeout; re-running with `--workers=1` (as documented in `playwright.config.mjs`) passed all 19/19 tests deterministically.
 

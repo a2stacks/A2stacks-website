@@ -1,10 +1,15 @@
 /**
- * Lightweight UI Interactions: Scroll Reveal, Hero Architecture Preview Tabs,
- * CADLAB Interactive Preview Switcher & Accessible FAQ Accordion.
+ * Interactive 3D & UI Engine:
+ * - 3D Isometric Stack Visualizer (Explode, Pointer Parallax, Drag Orbit, Layer Sync)
+ * - Hero Architecture Preview Tabs
+ * - Interactive Process Stepper & Capability / Portfolio Filters
+ * - CADLAB 3D Perspective Toggle & Preview Switcher
+ * - Accessible FAQ Accordion & Subtle Depth Card Sheen
  */
 
 export function initAnimations() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   // 1. Subtle Scroll Reveal (respects reduced-motion, never leaves sections hidden)
   const revealElements = document.querySelectorAll('.reveal');
@@ -22,14 +27,123 @@ export function initAnimations() {
       { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
     );
     revealElements.forEach((el) => observer.observe(el));
-
-    // Fail-safe so nothing stays invisible if scrolled past quickly
     setTimeout(() => {
       revealElements.forEach((el) => el.classList.add('is-visible', 'visible'));
     }, 1200);
   }
 
-  // 2. Hero Architecture Showcase Tabs (accessible keyboard arrow support)
+  // 2. Interactive 3D Isometric Stack & Architecture Layer Sync
+  const isoStack = document.getElementById('isoStack');
+  const isoScene = document.getElementById('isoScene');
+  const stackExplodeBtn = document.getElementById('stackExplodeBtn');
+  const stackResetBtn = document.getElementById('stackResetBtn');
+  const isoPlates = Array.from(document.querySelectorAll('.iso-plate[data-layer]'));
+  const archLayers = Array.from(document.querySelectorAll('.arch-layer[data-layer]'));
+
+  function selectArchLayer(layerNum) {
+    if (!layerNum) return;
+    isoPlates.forEach((plate) => {
+      const match = plate.getAttribute('data-layer') === layerNum;
+      plate.classList.toggle('is-active', match);
+      plate.setAttribute('aria-pressed', String(match));
+    });
+    archLayers.forEach((row) => {
+      const match = row.getAttribute('data-layer') === layerNum;
+      row.classList.toggle('is-active', match);
+      row.setAttribute('aria-pressed', String(match));
+    });
+  }
+
+  isoPlates.forEach((plate) => {
+    plate.addEventListener('click', () => selectArchLayer(plate.getAttribute('data-layer')));
+  });
+  archLayers.forEach((row) => {
+    row.addEventListener('click', () => selectArchLayer(row.getAttribute('data-layer')));
+  });
+
+  if (stackExplodeBtn && isoStack) {
+    stackExplodeBtn.addEventListener('click', () => {
+      const exploded = isoStack.classList.toggle('is-exploded');
+      stackExplodeBtn.setAttribute('aria-pressed', String(exploded));
+      stackExplodeBtn.textContent = exploded ? 'Compact Stack' : 'Explode Layers';
+    });
+  }
+
+  if (isoStack && isoScene) {
+    let baseRx = 54;
+    let baseRz = -34;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const setIsoAngle = (rx, rz) => {
+      const clampedRx = Math.max(38, Math.min(68, rx));
+      const clampedRz = Math.max(-58, Math.min(-10, rz));
+      isoStack.style.setProperty('--iso-rx', `${clampedRx.toFixed(1)}deg`);
+      isoStack.style.setProperty('--iso-rz', `${clampedRz.toFixed(1)}deg`);
+      return { rx: clampedRx, rz: clampedRz };
+    };
+
+    stackResetBtn?.addEventListener('click', () => {
+      baseRx = 54;
+      baseRz = -34;
+      setIsoAngle(baseRx, baseRz);
+      if (isoStack.classList.contains('is-exploded')) {
+        isoStack.classList.remove('is-exploded');
+        if (stackExplodeBtn) {
+          stackExplodeBtn.setAttribute('aria-pressed', 'false');
+          stackExplodeBtn.textContent = 'Explode Layers';
+        }
+      }
+      selectArchLayer('3');
+    });
+
+    if (!prefersReducedMotion) {
+      isoScene.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button.iso-plate')) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        isoScene.setPointerCapture?.(e.pointerId);
+      });
+
+      isoScene.addEventListener('pointermove', (e) => {
+        if (dragging) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          setIsoAngle(baseRx - dy * 0.16, baseRz + dx * 0.2);
+          return;
+        }
+        if (hasFinePointer) {
+          const rect = isoScene.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          setIsoAngle(baseRx - ny * 10, baseRz + nx * 14);
+        }
+      });
+
+      const endDrag = (e) => {
+        if (dragging) {
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          const next = setIsoAngle(baseRx - dy * 0.16, baseRz + dx * 0.2);
+          baseRx = next.rx;
+          baseRz = next.rz;
+          dragging = false;
+        }
+      };
+
+      isoScene.addEventListener('pointerup', endDrag);
+      isoScene.addEventListener('pointercancel', () => {
+        dragging = false;
+      });
+      isoScene.addEventListener('mouseleave', () => {
+        if (!dragging) setIsoAngle(baseRx, baseRz);
+      });
+    }
+  }
+
+  // 3. Hero Architecture Showcase Tabs (accessible keyboard arrow support)
   const archTabs = Array.from(document.querySelectorAll('.arch-tab[role="tab"]'));
   if (archTabs.length > 0) {
     const activateTab = (tab, moveFocus = false) => {
@@ -64,10 +178,19 @@ export function initAnimations() {
     });
   }
 
-  // 3. CADLAB Interactive Preview Switcher
+  // 4. CADLAB Interactive Preview Switcher & 3D Perspective Toggle
   const cadlabMockup = document.getElementById('cadlabMockup');
+  const cadlabMockupFrame = document.getElementById('cadlabMockupFrame');
+  const cadlab3dBtn = document.getElementById('cadlab3dBtn');
   const mockTabs = document.querySelectorAll('.mock-tab-btn[data-mock-view]');
   const reloadMockupBtn = document.getElementById('reloadMockupBtn');
+
+  cadlab3dBtn?.addEventListener('click', () => {
+    if (!cadlabMockupFrame) return;
+    const is3d = cadlabMockupFrame.classList.toggle('is-3d');
+    cadlab3dBtn.setAttribute('aria-pressed', String(is3d));
+    cadlab3dBtn.classList.toggle('active', is3d);
+  });
 
   const mockViews = {
     overview: `
@@ -88,7 +211,14 @@ export function initAnimations() {
           </div>
         </div>
         <div class="mock-hero-graphic" aria-hidden="true">
-          <div class="wireframe-cube"></div><div class="pulse-node-1"></div><div class="pulse-node-2"></div>
+          <div class="cube-3d">
+            <span class="cube-face cube-front"></span>
+            <span class="cube-face cube-back"></span>
+            <span class="cube-face cube-right"></span>
+            <span class="cube-face cube-left"></span>
+            <span class="cube-face cube-top"></span>
+            <span class="cube-face cube-bottom"></span>
+          </div>
         </div>
       </div>
       <div class="mock-footer-strip">
@@ -165,7 +295,102 @@ export function initAnimations() {
     });
   });
 
-  // 4. Accessible FAQ Accordion
+  // 5. Interactive Process Phase Stepper
+  const processCards = Array.from(document.querySelectorAll('.process-card[data-phase]'));
+  const processInputEl = document.getElementById('processPhaseInput');
+  const processOutputEl = document.getElementById('processPhaseOutput');
+  const processCadenceEl = document.getElementById('processPhaseCadence');
+  const phaseDetails = {
+    '01': {
+      input: 'Business goals, existing tools, sample documents, and timeline constraints.',
+      output: 'Written scope specification, system diagram, and milestone schedule.',
+      cadence: 'Kickoff call followed by written proposal within 3–5 business days.'
+    },
+    '02': {
+      input: 'Feedback on wireframes, navigation flows, and core data fields.',
+      output: 'Responsive UI system, token palette, and relational database schema.',
+      cadence: 'Interactive design walkthroughs before writing production code.'
+    },
+    '03': {
+      input: 'Weekly review of live staging URLs and edge-case business rules.',
+      output: 'Modular frontend, APIs, automated tests, and cross-device QA.',
+      cadence: 'Weekly live staging demonstrations with direct WhatsApp feedback.'
+    },
+    '04': {
+      input: 'Domain DNS access, deployment accounts, and final sign-off.',
+      output: 'Production rollout, HTTPS/CSP hardening, full IP & source handover.',
+      cadence: 'Launch verification plus 30-day post-launch defect warranty.'
+    }
+  };
+
+  if (processCards.length > 0 && processInputEl && processOutputEl && processCadenceEl) {
+    const selectPhase = (card) => {
+      const phase = card.getAttribute('data-phase') || '01';
+      processCards.forEach((c) => {
+        const active = c === card;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      const info = phaseDetails[phase];
+      if (info) {
+        processInputEl.textContent = info.input;
+        processOutputEl.textContent = info.output;
+        processCadenceEl.textContent = info.cadence;
+      }
+    };
+    processCards.forEach((card) => {
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-pressed', String(card.classList.contains('is-active')));
+      card.addEventListener('click', () => selectPhase(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectPhase(card);
+        }
+      });
+    });
+  }
+
+  // 6. Interactive Filter Controls (Services & Portfolio Attribution)
+  document.querySelectorAll('[data-filter-bar]').forEach((bar) => {
+    const targetSelector = bar.getAttribute('data-filter-target');
+    const statusId = bar.getAttribute('data-filter-status');
+    const statusEl = statusId ? document.getElementById(statusId) : null;
+    const buttons = Array.from(bar.querySelectorAll('.filter-pill[data-filter]'));
+    const items = targetSelector ? Array.from(document.querySelectorAll(targetSelector)) : [];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+        let visible = 0;
+        items.forEach((item) => {
+          const cats = (item.getAttribute('data-category') || '').split(/\s+/);
+          const show = filter === 'all' || cats.includes(filter);
+          item.classList.toggle('is-filtered-out', !show);
+          if (show) visible++;
+        });
+        if (statusEl) {
+          statusEl.textContent = `Showing ${visible} of ${items.length}`;
+        }
+      });
+    });
+  });
+
+  // 7. Subtle Cursor-Tracked Depth Sheen (desktop fine pointer only)
+  if (!prefersReducedMotion && hasFinePointer) {
+    document.querySelectorAll('.depth-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  // 8. Accessible FAQ Accordion
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');

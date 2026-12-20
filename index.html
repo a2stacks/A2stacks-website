@@ -301,13 +301,38 @@
             </div>
           </div>
 
-          <!-- Authentic Interactive Architecture Showcase (Replaces Decorative Terminal) -->
+          <!-- Interactive 3D Isometric Stack & Architecture Showcase -->
           <div class="hero-visual">
-            <div class="arch-preview" aria-label="Illustrative architecture showcase">
+            <div class="arch-preview depth-card" aria-label="Interactive 3D architecture showcase">
               <div class="arch-preview-head">
-                <span class="arch-preview-title">System Architecture Blueprint</span>
+                <span class="arch-preview-title">Interactive 3D Stack</span>
                 <span class="arch-preview-label">Illustrative View</span>
               </div>
+
+              <div class="iso-stage">
+                <div class="iso-scene" id="isoScene" title="Drag or move pointer to tilt 3D layers">
+                  <div class="iso-stack" id="isoStack">
+                    <button type="button" class="iso-plate iso-plate-1" data-layer="1" aria-pressed="false">
+                      <span class="iso-plate-code">01 &middot; BASE</span>
+                      <span class="iso-plate-name">Data, Auth &amp; Edge</span>
+                    </button>
+                    <button type="button" class="iso-plate iso-plate-2" data-layer="2" aria-pressed="false">
+                      <span class="iso-plate-code">02 &middot; CORE</span>
+                      <span class="iso-plate-name">Logic &amp; APIs</span>
+                    </button>
+                    <button type="button" class="iso-plate iso-plate-3 is-active" data-layer="3" aria-pressed="true">
+                      <span class="iso-plate-code">03 &middot; TOP</span>
+                      <span class="iso-plate-name">Client Interface</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="iso-controls">
+                  <button type="button" class="iso-control-btn" id="stackExplodeBtn" aria-pressed="false">Explode Layers</button>
+                  <button type="button" class="iso-control-btn" id="stackResetBtn">Reset Angle</button>
+                  <span class="iso-hint">Drag or click a layer</span>
+                </div>
+              </div>
+
               <div class="arch-tabs" role="tablist" aria-label="Example system architectures">
                 <button type="button" class="arch-tab" role="tab" id="arch-tab-web" aria-controls="arch-panel-web" aria-selected="true" tabindex="0">Web Platform</button>
                 <button type="button" class="arch-tab" role="tab" id="arch-tab-erp" aria-controls="arch-panel-erp" aria-selected="false" tabindex="-1">Enterprise Portal</button>
@@ -320,27 +345,27 @@
                   <span>Client Project &middot; Live</span>
                 </div>
                 <div class="arch-layers">
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">01</span>
-                    <div>
+                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
+                    <span class="arch-layer-num">03</span>
+                    <span>
                       <strong>Semantic Interface &amp; Responsive Layout</strong>
                       <p>Accessible HTML5 structure, design-token CSS, and mobile-first grids tuned for readability.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
                     <span class="arch-layer-num">02</span>
-                    <div>
+                    <span>
                       <strong>Modular Client Scripting &amp; SEO</strong>
                       <p>Lightweight Vanilla JS interactions, canonical URLs, structured metadata, and Open Graph tags.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">03</span>
-                    <div>
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
+                    <span class="arch-layer-num">01</span>
+                    <span>
                       <strong>Edge Static Delivery &amp; Inquiry Routing</strong>
                       <p>HTTPS static hosting with optimized WebP and vector assets plus direct lead capture.</p>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 </div>
                 <div class="arch-panel-foot">
                   <span>cadlab.co.in</span>
@@ -354,27 +379,27 @@
                   <span>Institutional Portal</span>
                 </div>
                 <div class="arch-layers">
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">01</span>
-                    <div>
+                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
+                    <span class="arch-layer-num">03</span>
+                    <span>
                       <strong>Role-Based Operations Interface</strong>
                       <p>Separated from the public college site with dedicated dashboards for faculty and administrators.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
                     <span class="arch-layer-num">02</span>
-                    <div>
+                    <span>
                       <strong>Attendance &amp; Roster Workflows</strong>
                       <p>Digitized daily attendance tracking, scheduling records, and structured administrative actions.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">03</span>
-                    <div>
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
+                    <span class="arch-layer-num">01</span>
+                    <span>
                       <strong>Authenticated Backend &amp; Data Access</strong>
                       <p>Protected behind institutional login credentials to safeguard staff records and permissions.</p>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 </div>
                 <div class="arch-panel-foot">
                   <span>Founder Institutional Experience</span>
@@ -388,27 +413,27 @@
                   <span>Independent Research</span>
                 </div>
                 <div class="arch-layers">
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">01</span>
-                    <div>
+                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
+                    <span class="arch-layer-num">03</span>
+                    <span>
                       <strong>Structured Case Input Interface</strong>
                       <p>Responsive web client guiding practitioners through FIR scrutiny and bail-eligibility checks.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
                     <span class="arch-layer-num">02</span>
-                    <div>
+                    <span>
                       <strong>Dual-Regime Statutory Mapping</strong>
                       <p>Cross-references IPC/CrPC and BNS/BNSS sections via structured prompt pipelines.</p>
-                    </div>
-                  </div>
-                  <div class="arch-layer">
-                    <span class="arch-layer-num">03</span>
-                    <div>
+                    </span>
+                  </button>
+                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
+                    <span class="arch-layer-num">01</span>
+                    <span>
                       <strong>Cloud Web Deployment</strong>
                       <p>Publicly deployed reference application hosted on Vercel for rapid legal research checks.</p>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
                 </div>
                 <div class="arch-panel-foot">
                   <span>nyayavakil-legal-copilot.vercel.app</span>
@@ -570,10 +595,10 @@
         </div>
 
         <!-- Flagship Client Project: CADLAB (Preserves interactive preview switcher) -->
-        <article class="project-showcase reveal">
+        <article class="project-showcase depth-card reveal">
           <div class="project-showcase-grid">
             <div class="project-media-wrapper">
-              <div class="mockup-frame">
+              <div class="mockup-frame" id="cadlabMockupFrame">
                 <div class="mockup-browser-bar">
                   <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
                   <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mockup-url-bar" title="Open cadlab.co.in in new tab">
@@ -606,7 +631,14 @@
                       </div>
                     </div>
                     <div class="mock-hero-graphic" aria-hidden="true">
-                      <div class="wireframe-cube"></div><div class="pulse-node-1"></div><div class="pulse-node-2"></div>
+                      <div class="cube-3d">
+                        <span class="cube-face cube-front"></span>
+                        <span class="cube-face cube-back"></span>
+                        <span class="cube-face cube-right"></span>
+                        <span class="cube-face cube-left"></span>
+                        <span class="cube-face cube-top"></span>
+                        <span class="cube-face cube-bottom"></span>
+                      </div>
                     </div>
                   </div>
                   <div class="mock-footer-strip">
@@ -620,6 +652,7 @@
                 <button type="button" class="mock-tab-btn active" data-mock-view="overview" aria-pressed="true">Overview</button>
                 <button type="button" class="mock-tab-btn" data-mock-view="metrics" aria-pressed="false">Architecture</button>
                 <button type="button" class="mock-tab-btn" data-mock-view="tech" aria-pressed="false">Stack</button>
+                <button type="button" class="mock-tab-btn" id="cadlab3dBtn" aria-pressed="false">3D Tilt</button>
               </div>
             </div>
 
@@ -661,10 +694,19 @@
           </div>
         </article>
 
-        <!-- Distinct Attribution Groups -->
+        <!-- Distinct Attribution Groups with Interactive Filter -->
+        <div class="filter-bar reveal" data-filter-bar data-filter-target=".portfolio-filter-group" data-filter-status="portfolioFilterStatus">
+          <div class="filter-pills" role="group" aria-label="Filter projects by attribution">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Additional Work</button>
+            <button type="button" class="filter-pill" data-filter="institutional" aria-pressed="false">Institutional Experience</button>
+            <button type="button" class="filter-pill" data-filter="research" aria-pressed="false">Applied AI &amp; Research</button>
+          </div>
+          <span class="filter-status" id="portfolioFilterStatus" aria-live="polite">Showing 2 of 2</span>
+        </div>
+
         <div class="portfolio-groups reveal">
           <!-- Group A: Founder Professional / Institutional Experience -->
-          <div>
+          <div class="portfolio-filter-group" data-category="institutional">
             <div class="portfolio-group-head">
               <div>
                 <span class="attribution-label attribution-experience">Founder Institutional Experience</span>
@@ -728,7 +770,7 @@
           </div>
 
           <!-- Group B: Independent Research & Applied AI Projects -->
-          <div>
+          <div class="portfolio-filter-group" data-category="research">
             <div class="portfolio-group-head">
               <div>
                 <span class="attribution-label attribution-research">Independent Research &amp; Open Source</span>
@@ -809,7 +851,7 @@
         </div>
 
         <div class="process-grid reveal">
-          <article class="process-card">
+          <article class="process-card depth-card is-active" data-phase="01">
             <div class="process-card-top">
               <span class="process-num">01</span>
               <span class="phase-duration">3&ndash;5 days</span>
@@ -822,7 +864,7 @@
             </ul>
           </article>
 
-          <article class="process-card">
+          <article class="process-card depth-card" data-phase="02">
             <div class="process-card-top">
               <span class="process-num">02</span>
               <span class="phase-duration">1&ndash;2 weeks</span>
@@ -835,7 +877,7 @@
             </ul>
           </article>
 
-          <article class="process-card">
+          <article class="process-card depth-card" data-phase="03">
             <div class="process-card-top">
               <span class="process-num">03</span>
               <span class="phase-duration">2&ndash;4 weeks</span>
@@ -848,7 +890,7 @@
             </ul>
           </article>
 
-          <article class="process-card">
+          <article class="process-card depth-card" data-phase="04">
             <div class="process-card-top">
               <span class="process-num">04</span>
               <span class="phase-duration">3&ndash;5 days</span>
@@ -860,6 +902,21 @@
               <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>30-day launch warranty</span></li>
             </ul>
           </article>
+        </div>
+
+        <div class="process-detail-panel reveal" id="processDetailPanel" aria-live="polite">
+          <div>
+            <strong>Client Input Needed</strong>
+            <p id="processPhaseInput">Business goals, existing tools, sample documents, and timeline constraints.</p>
+          </div>
+          <div>
+            <strong>Engineering Output</strong>
+            <p id="processPhaseOutput">Written scope specification, system diagram, and milestone schedule.</p>
+          </div>
+          <div>
+            <strong>Review Cadence</strong>
+            <p id="processPhaseCadence">Kickoff call followed by written proposal within 3&ndash;5 business days.</p>
+          </div>
         </div>
       </div>
     </section>
