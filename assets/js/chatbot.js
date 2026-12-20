@@ -138,6 +138,15 @@ export function initChatbot(userActivity, contactApi) {
     };
   }
 
+  aaChatbotWindow.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeChatWindow();
+  });
+  const fitKeyboard = () =>
+    document.documentElement.style.setProperty(
+      '--keyboard',
+      Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px'
+    );
+  window.visualViewport?.addEventListener('resize', fitKeyboard);
   function openChatWindow() {
     isChatOpen = true;
     aaChatbotWindow?.classList.add('open');
@@ -146,15 +155,19 @@ export function initChatbot(userActivity, contactApi) {
     botTrigger?.setAttribute('aria-expanded', 'true');
     botSpeechBubble?.classList.add('bubble-hidden');
     if (!userActivity?.hasInteractedWithBot) initChatConversation();
-    setTimeout(() => chatInput?.focus(), 300);
+    aaChatbotWindow.inert = false;
+    chatInput?.focus({ preventScroll: true });
   }
 
   function closeChatWindow() {
+    if (!isChatOpen) return;
     isChatOpen = false;
+    aaChatbotWindow.inert = true;
     aaChatbotWindow?.classList.remove('open');
     aaChatbotWindow?.setAttribute('aria-hidden', 'true');
     botTrigger?.classList.remove('chat-open');
     botTrigger?.setAttribute('aria-expanded', 'false');
+    botTrigger.focus({ preventScroll: true });
   }
 
   function parseAndAutofillForm(text) {
@@ -221,6 +234,7 @@ export function initChatbot(userActivity, contactApi) {
     if (entities.budget) {
       document.querySelectorAll('.budget-pill').forEach((p) => {
         p.classList.toggle('active', p.getAttribute('data-budget') === entities.budget);
+        p.setAttribute('aria-pressed', String(p.classList.contains('active')));
       });
       const bInput = document.getElementById('budgetInput');
       if (bInput) bInput.value = entities.budget;

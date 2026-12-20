@@ -33,25 +33,48 @@
   <link rel="alternate icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/style.css?v=3.9">
-  <link rel="stylesheet" href="/assets/subpage.css?v=1.2">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.min.css?v=5">
+  <link rel="stylesheet" href="/assets/subpage.min.css?v=5">
 
   <script src="/assets/theme.js"></script>
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Careers","url":"https://a2stacks.com/careers","description":"Interested in building software with A2Stacks? Meet the engineers, explore our work and introduce yourself."}</script>
 </head>
 <body class="dark-theme">
-  <header class="site-header" id="siteHeader">
-    <nav class="nav container" aria-label="Primary Navigation">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- shared header -->
+  <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main Navigation">
+      <!-- Brand Logo -->
       <a class="brand" href="/" aria-label="A2Stacks Technologies Home">
-        <div class="brand-logo-wrap">
-          <svg class="brand-svg" width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 38L8 30L24 22L40 30L24 38Z" stroke="#d4af37" stroke-width="2" fill="rgba(212, 175, 55, 0.12)" stroke-linejoin="round"/>
-            <path d="M24 28L8 20L24 12L40 20L24 28Z" stroke="#d4af37" stroke-width="2" fill="rgba(212, 175, 55, 0.2)" stroke-linejoin="round"/>
-            <path d="M24 18L12 12L24 6L36 12L24 18Z" stroke="#00f0ff" stroke-width="2.4" fill="rgba(0, 240, 255, 0.28)" stroke-linejoin="round"/>
-            <circle cx="24" cy="12" r="2.5" fill="#00f0ff"/>
+        <div class="brand-symbol">
+          <svg class="brand-svg-logo" width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="navGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff2cc" />
+                <stop offset="60%" stop-color="#fad961" />
+                <stop offset="100%" stop-color="#d4af37" />
+              </linearGradient>
+              <linearGradient id="navCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a5f3fc" />
+                <stop offset="60%" stop-color="#00f0ff" />
+                <stop offset="100%" stop-color="#0077ff" />
+              </linearGradient>
+            </defs>
+            <!-- Bottom Stack: Foundation & Data Infrastructure -->
+            <path class="stack-plate stack-plate-base" d="M24 38L8 30L24 22L40 30L24 38Z" stroke="url(#navGoldGrad)" stroke-width="2" fill="rgba(212, 175, 55, 0.1)" stroke-linejoin="round"/>
+            <!-- Mid Stack: Core ERP & Systems Architecture -->
+            <path class="stack-plate stack-plate-mid" d="M24 28L8 20L24 12L40 20L24 28Z" stroke="url(#navGoldGrad)" stroke-width="2" fill="rgba(212, 175, 55, 0.18)" stroke-linejoin="round"/>
+            <!-- Top Stack: AI Intelligence & Client Interfaces -->
+            <path class="stack-plate stack-plate-top" d="M24 18L12 12L24 6L36 12L24 18Z" stroke="url(#navCyanGrad)" stroke-width="2.4" fill="rgba(0, 240, 255, 0.28)" stroke-linejoin="round"/>
+            <!-- Central Node -->
+            <circle cx="24" cy="12" r="2.5" fill="#00f0ff">
+              <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+            </circle>
           </svg>
+          <span class="brand-halo"></span>
         </div>
         <div class="brand-copy">
           <strong class="brand-name"><span class="brand-accent">A<sup class="brand-sup">2</sup></span>Stacks</strong>
@@ -59,12 +82,13 @@
         </div>
       </a>
 
+      <!-- Desktop Nav Links -->
       <div class="nav-links" id="navLinks">
         <a href="/" class="nav-item">Home</a>
         <a href="/services" class="nav-item">Services</a>
         <a href="/case-studies" class="nav-item">Case Studies</a>
         <a href="/insights" class="nav-item">Insights</a>
-        <a href="/careers" class="nav-item" aria-current="page">Careers</a>
+        <a aria-current="page" href="/careers" class="nav-item">Careers</a>
         <div class="nav-cta-group">
           <a class="nav-cta button-luxury-outline" href="/#contact">
             <span>Start a Project</span>
@@ -73,27 +97,71 @@
         </div>
       </div>
 
-      <details class="subpage-menu">
-        <summary>Menu</summary>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/case-studies">Case Studies</a></li>
-          <li><a href="/insights">Insights</a></li>
-          <li><a href="/careers" aria-current="page">Careers</a></li>
-          <li><a href="/#contact">Start a Project</a></li>
-        </ul>
-      </details>
+      <!-- Quick Action Pill, Theme Switcher & Mobile Toggle -->
       <div class="nav-actions">
-        <a href="https://wa.me/917978991323?text=Hello%20a2stacks%20technologies%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="whatsapp-quick-btn" title="Chat on WhatsApp">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <!-- Luxury Light / Dark Mode Toggle Button -->
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle Theme (Light / Dark)">
+          <span class="theme-icon sun-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </span>
+          <span class="theme-icon moon-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <a href="https://wa.me/917978991323" target="_blank" rel="noopener" class="whatsapp-quick-btn" title="Chat on WhatsApp" aria-label="Direct WhatsApp Contact">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
           <span class="whatsapp-label">WhatsApp</span>
         </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </button>
       </div>
     </nav>
   </header>
 
-  <main>
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation" inert aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <span class="drawer-logo">A2Stacks <span>TECHNOLOGIES</span></span>
+        <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer-links">
+        <a href="/" class="drawer-item">Home</a>
+        <a href="/services" class="drawer-item">Services</a>
+        <a href="/case-studies" class="drawer-item">Case Studies</a>
+        <a href="/insights" class="drawer-item">Insights</a>
+        <a aria-current="page" href="/careers" class="drawer-item">Careers</a>
+        <a href="/#contact" class="drawer-item highlight">Start Project <span>↗</span></a>
+      </div>
+      <div class="drawer-theme-box">
+        <button class="drawer-theme-toggle" id="drawerThemeToggle" aria-label="Toggle visual theme">
+          <div class="drawer-theme-info">
+            <span class="drawer-theme-label">STUDIO APPEARANCE</span>
+            <span class="drawer-theme-state" id="drawerThemeState">Dark Obsidian</span>
+          </div>
+          <span class="drawer-theme-pill">
+            <span class="theme-pill-icon" id="drawerThemeIcon">☀️</span>
+            <span class="theme-pill-action">Switch Mode</span>
+          </span>
+        </button>
+      </div>
+      <div class="drawer-footer">
+        <p class="drawer-contact-title">DIRECT CONTACT</p>
+        <a href="mailto:info@a2stacks.com" class="drawer-email">info@a2stacks.com</a>
+        <a href="tel:+917978991323" class="drawer-phone">+91 79789 91323</a>
+        <div class="drawer-location">Angul, Odisha · Bharatpur, Bhubaneswar, Odisha</div>
+      </div>
+    </div>
+  </div>
+  <noscript><nav class="fallback-links" aria-label="Pages"><a href="/">Home</a><a href="/services">Services</a><a href="/case-studies">Case studies</a><a href="/insights">Insights</a><a aria-current="page" href="/careers">Careers</a><a href="/#contact">Contact</a></nav></noscript>
+  <!-- end header -->
+  <main id="main-content" tabindex="-1">
     <section class="subpage-hero"><div class="container">
       <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Careers</nav>
       <h1 class="subpage-title">Careers</h1>
@@ -105,10 +173,34 @@
     </div></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <!-- shared footer -->
+  <footer class="footer">
+    <div class="container footer-top">
       <div class="footer-brand-col">
-        <a href="/" class="brand footer-brand">
+        <a class="brand" href="/">
+          <div class="brand-symbol">
+            <svg class="brand-svg-logo" width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="footGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff2cc" />
+                  <stop offset="60%" stop-color="#fad961" />
+                  <stop offset="100%" stop-color="#d4af37" />
+                </linearGradient>
+                <linearGradient id="footCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a5f3fc" />
+                  <stop offset="60%" stop-color="#00f0ff" />
+                  <stop offset="100%" stop-color="#0077ff" />
+                </linearGradient>
+              </defs>
+              <path class="stack-plate stack-plate-base" d="M24 38L8 30L24 22L40 30L24 38Z" stroke="url(#footGoldGrad)" stroke-width="2" fill="rgba(212, 175, 55, 0.1)" stroke-linejoin="round"/>
+              <path class="stack-plate stack-plate-mid" d="M24 28L8 20L24 12L40 20L24 28Z" stroke="url(#footGoldGrad)" stroke-width="2" fill="rgba(212, 175, 55, 0.18)" stroke-linejoin="round"/>
+              <path class="stack-plate stack-plate-top" d="M24 18L12 12L24 6L36 12L24 18Z" stroke="url(#footCyanGrad)" stroke-width="2.4" fill="rgba(0, 240, 255, 0.28)" stroke-linejoin="round"/>
+              <circle cx="24" cy="12" r="2.5" fill="#00f0ff">
+                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+              </circle>
+            </svg>
+            <span class="brand-halo"></span>
+          </div>
           <div class="brand-copy">
             <strong class="brand-name"><span class="brand-accent">A<sup class="brand-sup">2</sup></span>Stacks</strong>
             <small class="brand-tagline">TECHNOLOGIES</small>
@@ -116,50 +208,78 @@
         </a>
         <p class="footer-motto">Turning Ideas Into Technology.</p>
         <p class="footer-bio">
-          Independent senior engineering studio dedicated to AI systems, custom software, and high-performance web architecture.
+          Independent senior engineering studio dedicated to craftsmanship, high performance, and enduring digital value.
         </p>
+        <div class="footer-socials" aria-label="A2Stacks Technologies Official Social Profiles">
+          <a href="https://www.linkedin.com/company/a2stacks-technologies/" target="_blank" rel="me noopener noreferrer" class="footer-social-link" aria-label="A2Stacks Technologies on LinkedIn" title="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/a2stacks/" target="_blank" rel="me noopener noreferrer" class="footer-social-link" aria-label="A2Stacks Technologies on Instagram" title="Instagram (@a2stacks)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://x.com/a2stackstech" target="_blank" rel="me noopener noreferrer" class="footer-social-link" aria-label="A2Stacks Technologies on X (Twitter)" title="X (@a2stackstech)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://github.com/a2stacks" target="_blank" rel="me noopener noreferrer" class="footer-social-link" aria-label="A2Stacks Technologies on GitHub" title="GitHub (@a2stacks)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="footer-links-col">
-        <span class="col-title">DEDICATED SERVICES</span>
+        <span class="col-title">NAVIGATION</span>
+        <a href="/#about">About Studio</a>
+        <a href="/#services">Our Capabilities</a>
+        <a href="/case-studies">Case Studies</a>
+        <a href="/insights">Engineering Insights</a>
+        <a href="/#process">Process</a>
+        <a href="/careers">Careers</a>
+        <a href="/services">Services</a>
+        <a href="/#engineers">Engineers</a>
+        <a href="/#faq">FAQ</a>
+      </div>
+
+      <div class="footer-links-col">
+        <span class="col-title">CORE SERVICES</span>
         <a href="/ai-development">AI Development</a>
-        <a href="/ai-agents">AI Agent Systems</a>
-        <a href="/web-development">Web Applications</a>
+        <a href="/ai-agents">AI Agent Services</a>
+        <a href="/web-development">Custom Web Apps</a>
         <a href="/enterprise-software">Enterprise Software</a>
         <a href="/automation">Workflow Automation</a>
-        <a href="/mobile-app-development">Android Apps</a>
-      </div>
-
-      <div class="footer-links-col">
-        <span class="col-title">PROOF &amp; RESOURCES</span>
-        <a href="/case-studies">Engineering Case Studies</a>
-        <a href="/insights">Architecture Insights</a>
-        <a href="/#engineers">Meet the Engineers</a>
-        <a href="/#faq">Frequently Asked Questions</a>
-        <a href="/#contact">Initiate a Project</a>
+        <a href="/mobile-app-development">Android Applications</a>
       </div>
 
       <div class="footer-contact-col">
-        <span class="col-title">OPERATIONAL HUBS</span>
+        <span class="col-title">CONTACT</span>
+        <a href="mailto:info@a2stacks.com">info@a2stacks.com</a>
+        <a href="mailto:inquiry@a2stacks.com">inquiry@a2stacks.com</a>
+        <a href="mailto:career@a2stacks.com">career@a2stacks.com</a>
+        <a href="tel:+917978991323">+91 79789 91323</a>
         <p class="hub-address">
           Angul, Odisha<br>
           Bharatpur, Bhubaneswar, Odisha
         </p>
-        <p class="hub-address" style="margin-top: 10px;">
-          <a href="mailto:info@a2stacks.com" style="color: var(--gold-primary); text-decoration: none;">info@a2stacks.com</a><br>
-          <a href="tel:+917978991323" style="color: var(--text-secondary); text-decoration: none;">+91 79789 91323</a>
-        </p>
+        <div class="hub-time">
+          <span class="pulse-emerald"></span>
+          <span>CURRENT IST: <strong id="istClock">--:-- IST</strong></span>
+        </div>
+        <a href="/" class="back-to-top-btn" id="backToTop" aria-label="Back to top">
+          <span>BACK TO TOP</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </a>
       </div>
     </div>
 
     <div class="container footer-bottom">
       <div class="copyright-text">
-        &copy; 2026 A2Stacks Technologies. All rights reserved. Senior engineering practice.
+        &copy; <span id="currentYear">2026</span> A2Stacks Technologies. All rights reserved.
       </div>
       <div class="footer-signature">
-        DESIGNED WITH INTENTION · ENGINEERED WITH PRECISION
+        <a href="/privacy-policy" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a> · <a href="/terms" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
       </div>
     </div>
   </footer>
+  <!-- end footer -->
+  <script type="module" src="/assets/js/subpage.js"></script>
 </body>
 </html>

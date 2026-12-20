@@ -20,9 +20,10 @@ jobs:
           node-version: 24
 
       - run: npm ci
-      - name: Build CSS bundles
+      - name: Generate static layout and CSS
         run: npm run build
 
+      - run: git diff --exit-code -- "*.html" "assets/*.min.css"
       - run: npm run lint
       - run: npm run format:check
       - name: Run unit tests
@@ -74,9 +75,9 @@ jobs:
           npm ci
           npx playwright install chromium --with-deps
 
-      - name: Run Playwright E2E suite against local static server
+      - name: Run Playwright E2E and axe accessibility suite against local static server
         run: |
-          node scripts/build-errors.mjs
+          npm run build
           python3 -m http.server 4173 >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 2

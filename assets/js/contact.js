@@ -68,6 +68,13 @@ export function initContact() {
     });
   });
 
+  function clearFieldError(field) {
+    if (!field?.id) return;
+    field.removeAttribute('aria-invalid');
+    document.getElementById(field.id + '-error')?.remove();
+    field.removeAttribute('aria-errormessage');
+  }
+  contactForm?.addEventListener('input', (e) => clearFieldError(e.target));
   // Budget pills
   const budgetPills = document.querySelectorAll('.budget-pill');
   const budgetInput = document.getElementById('budgetInput');
@@ -75,6 +82,7 @@ export function initContact() {
     pill.addEventListener('click', function () {
       budgetPills.forEach((p) => p.classList.remove('active'));
       this.classList.add('active');
+      budgetPills.forEach((p) => p.setAttribute('aria-pressed', String(p === this)));
       if (budgetInput) budgetInput.value = this.getAttribute('data-budget') || 'Starter / MVP';
     });
   });
@@ -247,7 +255,7 @@ export function initContact() {
       widget = window.turnstile.render('#verification', {
         sitekey: siteKey,
         action: 'inquiry',
-        size: 'flexible',
+        size: document.getElementById('verification').clientWidth < 310 ? 'compact' : 'flexible',
         callback: (value) => {
           token = value;
         },
@@ -296,7 +304,18 @@ export function initContact() {
     if (validationError) {
       setFormStatus('error', 'Check Your Details', validationError.error, buildMailtoFallback(data));
       showToast(validationError.error, '⚠');
-      if (validationError.field) document.getElementById(validationError.field)?.focus();
+      const field = document.getElementById(validationError.field);
+      if (field) {
+        clearFieldError(field);
+        const note = document.createElement('span');
+        note.id = field.id + '-error';
+        note.className = 'field-error';
+        note.textContent = validationError.error;
+        field.after(note);
+        field.setAttribute('aria-errormessage', note.id);
+        field.setAttribute('aria-invalid', 'true');
+        field.focus();
+      }
       return;
     }
 
@@ -309,6 +328,7 @@ export function initContact() {
     const snapshot = JSON.stringify(data);
     const draft = buildMailtoFallback(data);
     busy = true;
+    contactForm.setAttribute('aria-busy', 'true');
     submitBtn.disabled = true;
     retrySubmitBtn.disabled = true;
     let attempted = false;
@@ -344,7 +364,10 @@ export function initContact() {
         pending = null;
         if (JSON.stringify(getFormData()) === snapshot) {
           contactForm.reset();
-          budgetPills.forEach((p, i) => p.classList.toggle('active', i === 0));
+          budgetPills.forEach((p, i) => {
+            p.classList.toggle('active', i === 0);
+            p.setAttribute('aria-pressed', String(i === 0));
+          });
           budgetInput.value = 'Starter / MVP';
         }
         if (contactDraft) contactDraft.hidden = true;
@@ -378,6 +401,7 @@ export function initContact() {
     } finally {
       if (attempted) resetVerification();
       busy = false;
+      contactForm.setAttribute('aria-busy', 'false');
       submitBtn.disabled = false;
       retrySubmitBtn.disabled = false;
       setDispatchChannel(dispatchChannelInput.value);

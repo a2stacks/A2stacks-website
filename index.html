@@ -63,10 +63,10 @@
   <!-- Google Fonts: Luxury Typography Palette -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/style.min.css?v=4.0">
-  <link rel="stylesheet" href="assets/subpage.min.css?v=1.4">
+  <link rel="stylesheet" href="/assets/style.min.css?v=5">
+  <link rel="stylesheet" href="/assets/subpage.min.css?v=5">
 
   <script src="/assets/theme.js"></script>
 
@@ -252,38 +252,8 @@
 </head>
 <body class="dark-theme">
   <a href="#main-content" class="skip-link">Skip to main content</a>
-
-  <!-- Interactive Background Canvas (Constellation & Luxury Glow Mesh) -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-
-  <!-- Custom Luxury Cursor -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="cursor-dot"></div>
-    <div class="cursor-ring"></div>
-  </div>
-
-  <!-- Scroll Progress Indicator -->
+  <!-- shared header -->
   <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
-
-  <!-- Status / Announcement Ribbon -->
-  <aside class="announcement-bar" role="complementary" aria-label="Studio status">
-    <div class="container announcement-inner">
-      <div class="status-indicator">
-        <span class="status-pulse"></span>
-        <span class="status-text">INDEPENDENT DIGITAL STUDIO</span>
-      </div>
-      <div class="announcement-message">
-        <span>Available for Select Q1/Q2 Projects</span>
-        <span class="announcement-sep">✦</span>
-        <span class="highlight-gold">Direct Senior Engineer Collaboration</span>
-        <span class="announcement-sep">✦</span>
-        <span>Odisha, India · Global Delivery</span>
-      </div>
-      <a href="#contact" class="announcement-link">Book Consultation <span>→</span></a>
-    </div>
-  </aside>
-
-  <!-- Master Site Header -->
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Main Navigation">
       <!-- Brand Logo -->
@@ -323,7 +293,7 @@
 
       <!-- Desktop Nav Links -->
       <div class="nav-links" id="navLinks">
-        <a href="/" class="nav-item" aria-current="page">Home</a>
+        <a aria-current="page" href="/" class="nav-item">Home</a>
         <a href="/services" class="nav-item">Services</a>
         <a href="/case-studies" class="nav-item">Case Studies</a>
         <a href="/insights" class="nav-item">Insights</a>
@@ -363,7 +333,7 @@
   </header>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation" inert aria-hidden="true">
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <div class="drawer-panel">
       <div class="drawer-header">
@@ -371,12 +341,12 @@
         <button class="drawer-close" id="drawerClose" aria-label="Close menu">&times;</button>
       </div>
       <div class="drawer-links">
-        <a href="/" class="drawer-item" aria-current="page">Home</a>
+        <a aria-current="page" href="/" class="drawer-item">Home</a>
         <a href="/services" class="drawer-item">Services</a>
         <a href="/case-studies" class="drawer-item">Case Studies</a>
         <a href="/insights" class="drawer-item">Insights</a>
         <a href="/careers" class="drawer-item">Careers</a>
-        <a href="#contact" class="drawer-item highlight"><span class="item-num">07</span> Start Project <span>↗</span></a>
+        <a href="#contact" class="drawer-item highlight">Start Project <span>↗</span></a>
       </div>
       <div class="drawer-theme-box">
         <button class="drawer-theme-toggle" id="drawerThemeToggle" aria-label="Toggle visual theme">
@@ -398,32 +368,20 @@
       </div>
     </div>
   </div>
-
-  <main id="main-content">
+  <noscript><nav class="fallback-links" aria-label="Pages"><a aria-current="page" href="/">Home</a><a href="/services">Services</a><a href="/case-studies">Case studies</a><a href="/insights">Insights</a><a href="/careers">Careers</a><a href="/#contact">Contact</a></nav></noscript>
+  <!-- end header -->
+  <main id="main-content" tabindex="-1">
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
-      <div class="hero-ambient-orb orb-gold"></div>
-      <div class="hero-ambient-orb orb-sapphire"></div>
-      <div class="hero-grid-overlay"></div>
-
       <div class="container hero-inner">
         <!-- Hero Text Column -->
         <div class="hero-content">
-          <div class="hero-eyebrow">
-            <span class="eyebrow-badge">CUSTOM SOFTWARE, AI &amp; WEB ENGINEERING</span>
-            <span class="eyebrow-line"></span>
-            <span class="eyebrow-caption">DIRECT SENIOR ENGINEERS</span>
-          </div>
-
+          <p class="studio-label">Software engineering studio &nbsp; / &nbsp; Odisha, India</p>
           <h1 class="hero-title">
-            Software built to<br>
-            <span class="serif-italic luxury-gold-text">grow</span> your<br>
-            business.
-          </h1>
+            Software built to <em class="luxury-gold-text">grow your business.</em></h1>
 
           <p class="hero-lead">
-            We help businesses launch fast websites, custom CRM/ERP portals, AI workflow automation, and Android apps—built directly by senior engineers with clear milestones and 100% code ownership.
-          </p>
+            Work directly with senior engineers to build websites, CRM and ERP systems, AI workflows and Android apps. You own the code.</p>
 
           <div class="hero-actions">
             <a class="button button-gold magnetic-btn" href="#contact" data-track-cta="hero_consultation">
@@ -452,187 +410,19 @@
           </div>
         </div>
 
-        <!-- Hero 3D Interactive Console & Holographic Showcase -->
-        <div class="hero-art-col">
-          <div class="tech-orbit orbit-outer"></div>
-          <div class="tech-orbit orbit-inner"></div>
-
-          <!-- 3D Interactive Tilt Console -->
-          <div class="tech-console tilt-card" id="heroConsole" data-tilt>
-            <!-- Console Window Bar -->
-            <div class="console-head">
-              <div class="console-lights">
-                <span class="light red"></span>
-                <span class="light yellow"></span>
-                <span class="light green"></span>
-              </div>
-              <div class="console-tabs" id="consoleTabs">
-                <button class="console-tab active" data-file="architecture">system.ts</button>
-                <button class="console-tab" data-file="ai_agent">ai_agent.py</button>
-                <button class="console-tab" data-file="metrics">metrics.json</button>
-              </div>
-              <div class="console-status">
-                <span class="live-dot"></span>
-                <span class="status-code">PROD_ONLINE</span>
-              </div>
-            </div>
-
-            <!-- Console Code Body -->
-            <div class="console-body">
-              <div class="code-editor-lines" id="consoleCode">
-                <!-- Dynamically injected terminal typing effect -->
-              </div>
-            </div>
-
-            <!-- Console HUD Footer -->
-            <div class="console-footer">
-              <div class="hud-item">
-                <span class="hud-label">STACK:</span>
-                <span class="hud-value">FULL-STACK & AI</span>
-              </div>
-              <div class="hud-item">
-                <span class="hud-label">LATENCY:</span>
-                <span class="hud-value text-gold">12ms // OPTIMIZED</span>
-              </div>
-              <div class="hud-item">
-                <span class="hud-label">STUDIO:</span>
-                <span class="hud-value text-cyan">A2STACKS_CORE ✦</span>
-              </div>
-            </div>
-
-            <!-- Console Corner Accents -->
-            <span class="bracket bracket-tl"></span>
-            <span class="bracket bracket-tr"></span>
-            <span class="bracket bracket-bl"></span>
-            <span class="bracket bracket-br"></span>
+        <div class="flow-demo" role="group" aria-label="Example system architecture">
+          <div class="flow-title"><span>Architecture demo</span><span aria-hidden="true">A² / 01</span></div>
+          <div class="flow-switch">
+            <button type="button" aria-pressed="true">Website</button>
+            <button type="button" aria-pressed="false">AI agent</button>
+            <button type="button" aria-pressed="false">CRM</button>
           </div>
-
-          <!-- Floating Ambient Tech Chips -->
-          <div class="floating-badge badge-top-right">
-            <div class="badge-icon">✦</div>
-            <div class="badge-content">
-              <strong>AI & Automation</strong>
-              <small>Gemini · Custom Agents · Workflows</small>
-            </div>
-          </div>
-
-          <div class="floating-badge badge-bottom-left">
-            <div class="badge-icon">⚡</div>
-            <div class="badge-content">
-              <strong>99+ Performance Index</strong>
-              <small>Sub-second Latency Architectures</small>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Hero Bottom Luxury Stats Console -->
-      <div class="hero-stats-wrapper">
-        <div class="container">
-          <div class="hero-stats-console spotlight-card" id="statsConsole">
-            <div class="console-glow-accent"></div>
-
-            <!-- Stat Module 1 -->
-            <div class="stat-card">
-              <div class="stat-top-meta">
-                <div class="stat-icon-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <span class="stat-tag">SENIOR TALENT</span>
-              </div>
-              <div class="stat-value-group">
-                <span class="stat-number" data-target="100">100</span>
-                <span class="stat-unit">%</span>
-              </div>
-              <h4 class="stat-title">Direct Senior Engineering</h4>
-              <p class="stat-caption">Direct execution by Asutosh &amp; Ananta. Zero interns.</p>
-            </div>
-
-            <div class="stat-divider-needle"></div>
-
-            <!-- Stat Module 2 -->
-            <div class="stat-card">
-              <div class="stat-top-meta">
-                <div class="stat-icon-badge cyan-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                </div>
-                <span class="stat-tag">HIGH RELIABILITY</span>
-              </div>
-              <div class="stat-value-group">
-                <span class="stat-number" data-target="99.9">99.9</span>
-                <span class="stat-unit">%</span>
-              </div>
-              <h4 class="stat-title">Uptime &amp; SLA Focus</h4>
-              <p class="stat-caption">Sub-second latency &amp; enterprise-grade cloud architecture.</p>
-            </div>
-
-            <div class="stat-divider-needle"></div>
-
-            <!-- Stat Module 3 -->
-            <div class="stat-card">
-              <div class="stat-top-meta">
-                <div class="stat-icon-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                </div>
-                <span class="stat-tag">FULL SPECTRUM</span>
-              </div>
-              <div class="stat-value-group">
-                <span class="stat-number" data-target="8" data-pad="true">08</span>
-                <span class="stat-unit">+</span>
-              </div>
-              <h4 class="stat-title">Core Digital Disciplines</h4>
-              <p class="stat-caption">Web, Custom CRM, AI Agents, Mobile &amp; Business Software.</p>
-            </div>
-
-            <div class="stat-divider-needle"></div>
-
-            <!-- Stat Module 4 -->
-            <div class="stat-card">
-              <div class="stat-top-meta">
-                <div class="stat-icon-badge emerald-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                </div>
-                <span class="stat-tag">ALWAYS ON</span>
-              </div>
-              <div class="stat-value-group">
-                <span class="stat-number" data-target="24">24</span>
-                <span class="stat-unit">/7</span>
-              </div>
-              <h4 class="stat-title">Direct Channel Access</h4>
-              <p class="stat-caption">Instant WhatsApp &amp; private client communications.</p>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TECH MARQUEE (Infinite Luxury Ticker) -->
-    <section class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track">
-        <div class="marquee-content">
-          <span class="mq-item"><i class="mq-dot"></i>REACT / NEXT.JS</span>
-          <span class="mq-item"><i class="mq-dot"></i>TYPESCRIPT</span>
-          <span class="mq-item"><i class="mq-dot"></i>PYTHON & AI AGENTS</span>
-          <span class="mq-item"><i class="mq-dot"></i>CUSTOM ENTERPRISE CRM</span>
-          <span class="mq-item"><i class="mq-dot"></i>SUPABASE & POSTGRES</span>
-          <span class="mq-item"><i class="mq-dot"></i>NODE.JS ARCHITECTURE</span>
-          <span class="mq-item"><i class="mq-dot"></i>NATIVE ANDROID DEV</span>
-          <span class="mq-item"><i class="mq-dot"></i>REST & GRAPHQL APIS</span>
-          <span class="mq-item"><i class="mq-dot"></i>HIGH-CONVERSION UI/UX</span>
-        </div>
-        <!-- Duplicate for continuous loop -->
-        <div class="marquee-content" aria-hidden="true">
-          <span class="mq-item"><i class="mq-dot"></i>REACT / NEXT.JS</span>
-          <span class="mq-item"><i class="mq-dot"></i>TYPESCRIPT</span>
-          <span class="mq-item"><i class="mq-dot"></i>PYTHON & AI AGENTS</span>
-          <span class="mq-item"><i class="mq-dot"></i>CUSTOM ENTERPRISE CRM</span>
-          <span class="mq-item"><i class="mq-dot"></i>SUPABASE & POSTGRES</span>
-          <span class="mq-item"><i class="mq-dot"></i>NODE.JS ARCHITECTURE</span>
-          <span class="mq-item"><i class="mq-dot"></i>NATIVE ANDROID DEV</span>
-          <span class="mq-item"><i class="mq-dot"></i>REST & GRAPHQL APIS</span>
-          <span class="mq-item"><i class="mq-dot"></i>HIGH-CONVERSION UI/UX</span>
+          <ol aria-live="polite" aria-atomic="true">
+            <li><strong>Project brief</strong><span>Collect a visitor’s requirements</span></li>
+            <li><strong>Secure API</strong><span>Verify the request and filter spam</span></li>
+            <li><strong>Database</strong><span>Save the brief and queue an email</span></li>
+          </ol>
+          <a href="#work">Explore our work &rarr;</a>
         </div>
       </div>
     </section>
@@ -640,7 +430,7 @@
     <!-- ABOUT SECTION -->
     <section class="section intro-section" id="about">
       <div class="container">
-        <div class="section-badge reveal">01 // THE STUDIO PHILOSOPHY</div>
+        <div class="section-badge reveal">Our studio</div>
 
         <div class="intro-main-grid">
           <div class="intro-headline reveal">
@@ -718,7 +508,7 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">02 // CAPABILITIES &amp; EXPERTISE</div>
+            <div class="section-badge">CAPABILITIES &amp; EXPERTISE</div>
             <h2 class="section-title">
               Digital solutions,<br>
               <em class="luxury-gold-text">crafted with purpose.</em>
@@ -731,7 +521,7 @@
 
         <div class="subpage-grid-2">
           <article class="subpage-card">
-            <span class="subpage-card-num">01 // WEB APPLICATIONS</span>
+            <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Web applications</span>
             <h3><a href="/web-development">Websites &amp; Custom Web Apps</a></h3>
             <p>Fast, mobile-ready corporate websites, client portals, and API-driven web applications built for search visibility and lead conversion.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
@@ -740,7 +530,7 @@
             </div>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">02 // ENTERPRISE &amp; CRM</span>
+            <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>ENTERPRISE &amp; CRM</span>
             <h3><a href="/enterprise-software">Custom CRM, ERP &amp; Internal Tools</a></h3>
             <p>Tailored CRM pipelines, staff management portals, and operational dashboards without recurring per-seat SaaS subscription fees.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
@@ -749,17 +539,18 @@
             </div>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">03 // AI &amp; AUTOMATION</span>
+            <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>AI &amp; AUTOMATION</span>
             <h3><a href="/ai-development">AI Agents &amp; Workflow Automation</a></h3>
             <p>Domain-trained AI assistants, RAG document search, predictive analytics, and automated business workflows across web and WhatsApp.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="/ai-development" class="service-detail-link">Applied AI &rarr;</a>
               <a href="/ai-agents" class="service-detail-link">AI Agents &rarr;</a>
               <a href="/automation" class="service-detail-link">Automation &rarr;</a>
+              <a href="#contact" class="service-detail-link" data-select-service="AI chatbot">Request Quote &rarr;</a>
             </div>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">04 // MOBILE APPS</span>
+            <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>MOBILE APPS</span>
             <h3><a href="/mobile-app-development">Android Mobile Applications</a></h3>
             <p>Reliable native Android apps with responsive touch interfaces, background sync, offline resilience, and Play Store deployment.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
@@ -777,7 +568,7 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">03 // SELECTED CASE STUDIES</div>
+            <div class="section-badge">SELECTED CASE STUDIES</div>
             <h2 class="section-title">
               Engineered to perform,<br>
               <em class="luxury-gold-text">designed to lead.</em>
@@ -826,7 +617,7 @@
                   <div class="mock-hero-layout">
                     <div class="mock-hero-text">
                       <div class="mock-kicker">ENGINEERING &amp; DIGITAL DESIGN</div>
-                      <h4 class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></h4>
+                      <div class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></div>
                       <p class="mock-copy">State-of-the-art computational modeling, design optimization, and digital engineering services.</p>
                       <div class="mock-btn-row">
                         <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mock-btn gold" style="text-decoration:none;">Visit cadlab.co.in ↗</a>
@@ -850,9 +641,9 @@
               <!-- Interactive Mockup Controls -->
               <div class="mockup-tabs-bar">
                 <span class="tabs-label">INSPECT ARCHITECTURE:</span>
-                <button class="mock-tab-btn active" data-mock-view="overview">Blueprint</button>
-                <button class="mock-tab-btn" data-mock-view="metrics">Architecture Highlights</button>
-                <button class="mock-tab-btn" data-mock-view="tech">Stack Breakdown</button>
+                <button aria-pressed="true" class="mock-tab-btn active" data-mock-view="overview">Blueprint</button>
+                <button aria-pressed="false" class="mock-tab-btn" data-mock-view="metrics">Architecture Highlights</button>
+                <button aria-pressed="false" class="mock-tab-btn" data-mock-view="tech">Stack Breakdown</button>
                 <a class="mock-tab-btn" href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🌐 Open Live Site ↗</a>
               </div>
             </div>
@@ -910,7 +701,7 @@
         <div class="pipeline-section reveal">
           <div class="pipeline-main-header">
             <span class="pipeline-kicker">TECHNICAL LEADERSHIP // PRODUCTION DEPLOYMENTS</span>
-            <h4>Battle-Tested Deployments Engineered by Our Leadership</h4>
+            <h4>Independent work by our founders</h4>
             <p class="pipeline-lead-text">Direct proof of engineering excellence. Explore live institutional platforms, enterprise ERP systems, Play Store mobile applications, and applied AI research engineered independently by our senior engineering leads.</p>
           </div>
 
@@ -1134,7 +925,7 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">04 // THE EXECUTION BLUEPRINT</div>
+            <div class="section-badge">THE EXECUTION BLUEPRINT</div>
             <h2 class="section-title">
               Methodical process.<br>
               <em class="luxury-gold-text">Flawless delivery.</em>
@@ -1344,7 +1135,7 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">05 // TECHNICAL LEADERSHIP</div>
+            <div class="section-badge">TECHNICAL LEADERSHIP</div>
             <h2 class="section-title">
               Meet the<br>
               <em class="luxury-gold-text">engineers building your software.</em>
@@ -1519,7 +1310,7 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">06 // FREQUENTLY CLARIFIED</div>
+            <div class="section-badge">FREQUENTLY CLARIFIED</div>
             <h2 class="section-title">
               Clear answers for<br>
               <em class="luxury-gold-text">informed decisions.</em>
@@ -1605,7 +1396,7 @@
         <div class="contact-grid">
           <!-- Left Column: Contact Narrative & Direct Channels -->
           <div class="contact-narrative reveal">
-            <div class="section-badge">07 // INITIATE COLLABORATION</div>
+            <div class="section-badge">INITIATE COLLABORATION</div>
             <h2 class="section-title">
               Your next idea<br>
               deserves a<br>
@@ -1728,12 +1519,12 @@
 
                 <!-- Budget Tier Selector -->
                 <div class="form-group">
-                  <label>ESTIMATED SCOPE / BUDGET TIER</label>
-                  <div class="budget-pills-row" id="budgetPills">
-                    <button type="button" class="budget-pill active" data-budget="Starter / MVP">Starter / MVP</button>
-                    <button type="button" class="budget-pill" data-budget="Growth / Custom">Growth / Custom</button>
-                    <button type="button" class="budget-pill" data-budget="Enterprise Scale">Enterprise Scale</button>
-                    <button type="button" class="budget-pill" data-budget="Flexible / TBD">Flexible</button>
+                  <span class="choice-label" id="budgetPills-label">Estimated budget</span>
+                  <div class="budget-pills-row" id="budgetPills" role="group" aria-labelledby="budgetPills-label">
+                    <button type="button" aria-pressed="true" class="budget-pill active" data-budget="Starter / MVP">Starter / MVP</button>
+                    <button type="button" aria-pressed="false" class="budget-pill" data-budget="Growth / Custom">Growth / Custom</button>
+                    <button type="button" aria-pressed="false" class="budget-pill" data-budget="Enterprise Scale">Enterprise Scale</button>
+                    <button type="button" aria-pressed="false" class="budget-pill" data-budget="Flexible / TBD">Flexible</button>
                   </div>
                   <input type="hidden" name="budget" id="budgetInput" value="Starter / MVP">
                 </div>
@@ -1748,8 +1539,8 @@
 
                 <!-- Transmission Channel Toggle -->
                 <div class="form-group dispatch-selector-group">
-                  <label>SEND PROPOSAL / INQUIRY VIA</label>
-                  <div class="dispatch-toggle-wrap" id="dispatchToggleWrap">
+                  <span class="choice-label" id="dispatchToggleWrap-label">Contact method</span>
+                  <div class="dispatch-toggle-wrap" id="dispatchToggleWrap" role="group" aria-labelledby="dispatchToggleWrap-label">
                     <button type="button" class="dispatch-choice-btn active" data-channel="email" id="chooseEmailBtn" aria-pressed="true">
                       <span class="dispatch-radio-dot"></span>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1765,6 +1556,7 @@
                 </div>
 
                 <div id="verification" aria-label="Security verification" role="group"></div>
+                <p class="privacy-note">See how we use your details in our <a href="/privacy-policy" target="_blank" rel="noopener">privacy policy</a>.</p>
                 <div class="form-submit-row">
                   <button type="submit" class="button button-gold form-submit-btn" id="submitBtn">
                     <span id="submitBtnText">Send Project Inquiry</span>
@@ -1773,7 +1565,7 @@
 
                   <button type="button" class="button button-whatsapp" id="whatsappSubmitBtn" formnovalidate title="Chat directly with engineers on WhatsApp (no form required)">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                    <span>Instant WhatsApp</span>
+                    <span>WhatsApp</span>
                   </button>
                 </div>
 
@@ -1813,7 +1605,7 @@
   <aside class="mobile-quick-dock" id="mobileQuickDock" aria-label="Mobile Quick Actions">
     <a href="https://wa.me/917978991323?text=Hello%20a2stacks%20technologies,%20I%20would%20like%20to%20discuss%20a%20project%20with%20your%20engineers." target="_blank" rel="noopener" class="mobile-dock-btn mobile-dock-wa">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-      <span>Instant WhatsApp</span>
+      <span>WhatsApp</span>
     </a>
     <a href="#contact" class="mobile-dock-btn mobile-dock-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -1822,6 +1614,7 @@
   </aside>
 
   <!-- MASTER FOOTER -->
+  <!-- shared footer -->
   <footer class="footer">
     <div class="container footer-top">
       <div class="footer-brand-col">
@@ -1880,7 +1673,9 @@
         <a href="#services">Our Capabilities</a>
         <a href="/case-studies">Case Studies</a>
         <a href="/insights">Engineering Insights</a>
-        <a href="#process">Blueprint</a>
+        <a href="#process">Process</a>
+        <a href="/careers">Careers</a>
+        <a href="/services">Services</a>
         <a href="#engineers">Engineers</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -1896,7 +1691,11 @@
       </div>
 
       <div class="footer-contact-col">
-        <span class="col-title">OPERATIONAL HUBS</span>
+        <span class="col-title">CONTACT</span>
+        <a href="mailto:info@a2stacks.com">info@a2stacks.com</a>
+        <a href="mailto:inquiry@a2stacks.com">inquiry@a2stacks.com</a>
+        <a href="mailto:career@a2stacks.com">career@a2stacks.com</a>
+        <a href="tel:+917978991323">+91 79789 91323</a>
         <p class="hub-address">
           Angul, Odisha<br>
           Bharatpur, Bhubaneswar, Odisha
@@ -1905,7 +1704,7 @@
           <span class="pulse-emerald"></span>
           <span>CURRENT IST: <strong id="istClock">--:-- IST</strong></span>
         </div>
-        <a href="#top" class="back-to-top-btn" id="backToTop" aria-label="Return to top of page">
+        <a href="#top" class="back-to-top-btn" id="backToTop" aria-label="Back to top">
           <span>BACK TO TOP</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
         </a>
@@ -1914,13 +1713,14 @@
 
     <div class="container footer-bottom">
       <div class="copyright-text">
-        &copy; <span id="currentYear"></span> A2Stacks Technologies. All rights reserved. Senior engineering practice.
+        &copy; <span id="currentYear">2026</span> A2Stacks Technologies. All rights reserved.
       </div>
       <div class="footer-signature">
         <a href="/privacy-policy" style="color: var(--text-secondary); text-decoration: none;">Privacy Policy</a> · <a href="/terms" style="color: var(--text-secondary); text-decoration: none;">Terms of Service</a>
       </div>
     </div>
   </footer>
+  <!-- end footer -->
 
   <!-- Floating Companion Dock (Bot Mascot & WhatsApp) -->
   <div class="bot-companion-dock" id="botDock">
@@ -1940,7 +1740,7 @@
     <!-- Companion Actions Row -->
     <div class="dock-actions-row">
       <!-- Animated Cyber Mascot Avatar Trigger Button -->
-      <button class="bot-avatar-trigger" id="botTrigger" aria-label="Open A2Stacks AI Assistant Chatbot" aria-expanded="false" aria-controls="aaChatbotWindow">
+      <button class="bot-avatar-trigger" id="botTrigger" aria-label="Open A2Stacks guided assistant" aria-expanded="false" aria-controls="aaChatbotWindow">
         <div class="bot-mascot" id="botMascot">
           <!-- Animated SVG Cyber Mascot -->
           <svg class="mascot-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2007,7 +1807,7 @@
   </div>
 
   <!-- Full Luxury Interactive Chatbot Window -->
-  <div class="aa-chatbot-window" id="aaChatbotWindow" aria-hidden="true" role="dialog" aria-label="A2Stacks Digital Studio Assistant">
+  <div class="aa-chatbot-window" id="aaChatbotWindow" inert aria-hidden="true" role="dialog" aria-label="A2Stacks Digital Studio Assistant">
     <!-- Chatbot Window Header -->
     <div class="chatbot-header">
       <div class="chatbot-header-left">
@@ -2021,8 +1821,8 @@
           <span class="avatar-online-dot"></span>
         </div>
         <div class="chatbot-title-meta">
-          <strong>A2Stacks GUIDED ASSISTANT</strong>
-          <small><span class="pulse-live"></span> LEADERSHIP KNOWLEDGE CORE · ONLINE</small>
+          <strong>Guided assistant</strong>
+          <small><span class="pulse-live"></span> Rule-based guide</small>
         </div>
       </div>
       <div class="chatbot-controls">
@@ -2036,7 +1836,7 @@
     </div>
 
     <!-- Chat Messages Scroll Area -->
-    <div class="chatbot-messages" id="chatMessages">
+    <div class="chatbot-messages" id="chatMessages" role="log" aria-label="Conversation">
       <!-- Injected dynamically by script -->
     </div>
 
@@ -2055,7 +1855,7 @@
 
     <!-- Chatbot Input Form -->
     <form class="chatbot-input-bar" id="chatForm">
-      <input type="text" id="chatInput" placeholder="Ask about services, pricing, CADLAB, engineers..." autocomplete="off" required>
+      <input type="text" id="chatInput" aria-label="Message the guided assistant" placeholder="Ask about services, pricing, CADLAB, engineers..." autocomplete="off" required>
       <button type="submit" class="chat-send-btn" id="chatSendBtn" aria-label="Send query">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
       </button>

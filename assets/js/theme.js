@@ -31,27 +31,9 @@ export function initTheme() {
     }
   }
 
-  function toggleTheme() {
-    const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const nextTheme = isCurrentlyLight ? 'dark' : 'light';
-    localStorage.setItem('a2stacks_theme', nextTheme);
-    localStorage.setItem('aa_theme', nextTheme);
-    updateThemeUI(nextTheme);
-  }
-
-  const savedTheme = localStorage.getItem('a2stacks_theme') || localStorage.getItem('aa_theme');
-  const osPrefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-  const initialTheme = savedTheme || (osPrefersLight ? 'light' : 'dark');
-  updateThemeUI(initialTheme);
-
-  themeToggle?.addEventListener('click', toggleTheme);
-  drawerThemeToggle?.addEventListener('click', toggleTheme);
-
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('a2stacks_theme') && !localStorage.getItem('aa_theme')) {
-        updateThemeUI(e.matches ? 'light' : 'dark');
-      }
-    });
-  }
+  const sync = () => updateThemeUI(document.documentElement.dataset.theme);
+  document.addEventListener('a2stacks-theme-change', sync);
+  sync();
+  for (const button of [themeToggle, drawerThemeToggle])
+    button?.addEventListener('click', () => window.a2stacksTheme.toggle());
 }
