@@ -136,6 +136,7 @@
   .dispatch-toggle-wrap,
   .metrics-grid,
   .principles-strip,
+  .hero-focus-grid,
   .footer-top {
     grid-template-columns: 1fr;
   }
