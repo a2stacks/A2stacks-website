@@ -21,7 +21,7 @@ export function formatSafeBotText(rawText) {
   safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   safe = safe.replace(
     /\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:#00f0ff;text-decoration:underline;">$1</a>'
+    '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">$1</a>'
   );
   safe = safe.replace(/\n/g, '<br>');
   return safe;

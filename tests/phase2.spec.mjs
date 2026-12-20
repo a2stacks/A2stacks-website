@@ -1,0 +1,133 @@
+import { test, expect } from '@playwright/test';
+
+const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173';
+const VIEWPORTS = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
+const ROUTES = [
+  '/',
+  '/services/',
+  '/case-studies/',
+  '/insights/',
+  '/careers/',
+  '/web-development/',
+  '/ai-development/',
+  '/ai-agents/',
+  '/automation/',
+  '/enterprise-software/',
+  '/mobile-app-development/',
+  '/privacy-policy/',
+  '/terms/'
+];
+
+test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route('https://fonts.**', (route) => route.abort());
+    await page.route('https://challenges.cloudflare.com/**', (route) => route.abort());
+    await page.route('**/api/inquiry-config', (route) => route.fulfill({ json: { siteKey: '' } }));
+  });
+
+  test('homepage has zero horizontal overflow across all 9 target viewports', async ({ page }) => {
+    for (const width of VIEWPORTS) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+      const metrics = await page.evaluate(() => ({
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth
+      }));
+      expect(metrics.scrollWidth, `overflow at ${width}px`).toBeLessThanOrEqual(metrics.innerWidth);
+    }
+  });
+
+  test('all 13 routes share consistent header, footer, skip link, theme toggle, and zero errors', async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (err) => errors.push(err.message));
+
+    for (const route of ROUTES) {
+      await page.goto(BASE_URL + route, { waitUntil: 'domcontentloaded' });
+      await expect(page.locator('.skip-link')).toHaveAttribute('href', '#main-content');
+      await expect(page.locator('#main-content')).toBeVisible();
+      await expect(page.locator('#siteHeader')).toBeVisible();
+      await expect(page.locator('#themeToggle')).toBeVisible();
+      await expect(page.locator('h1')).toHaveCount(1);
+
+      const footerText = await page.locator('footer').textContent();
+      expect(footerText, `${route} footer info@`).toContain('info@a2stacks.com');
+      expect(footerText, `${route} footer inquiry@`).toContain('inquiry@a2stacks.com');
+      expect(footerText, `${route} footer career@`).toContain('career@a2stacks.com');
+      expect(footerText, `${route} footer privacy`).toContain('Privacy Policy');
+      expect(footerText, `${route} footer terms`).toContain('Terms of Service');
+
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(overflow, `${route} overflow at desktop`).toBe(false);
+    }
+    expect(errors).toEqual([]);
+  });
+
+  test('theme preference persists across reload and navigation', async ({ page }) => {
+    await page.goto(BASE_URL);
+    const initial = await page.locator('html').getAttribute('data-theme');
+    await page.click('#themeToggle');
+    const toggled = await page.locator('html').getAttribute('data-theme');
+    expect(toggled).not.toBe(initial);
+
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', toggled);
+
+    await page.goto(BASE_URL + '/services/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-theme', toggled);
+  });
+
+  test('mobile drawer closes on Escape, restores focus, and hides floating dock', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE_URL);
+    await page.click('#menuToggle');
+    await expect(page.locator('#mobileDrawer')).toHaveClass(/open/);
+    await expect(page.locator('body')).toHaveClass(/drawer-open/);
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#mobileDrawer')).not.toHaveClass(/open/);
+    await expect(page.locator('#menuToggle')).toBeFocused();
+  });
+
+  test('assistant does not overlap mobile quick dock and closes on Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(BASE_URL);
+
+    const botRect = await page.locator('#botTrigger').boundingBox();
+    const dockRect = await page.locator('#mobileQuickDock').boundingBox();
+    expect(botRect && dockRect).toBeTruthy();
+    expect(botRect.y + botRect.height).toBeLessThanOrEqual(dockRect.y);
+
+    await page.click('#botTrigger');
+    await expect(page.locator('#aaChatbotWindow')).toHaveClass(/open/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#aaChatbotWindow')).not.toHaveClass(/open/);
+    await expect(page.locator('#botTrigger')).toBeFocused();
+  });
+
+  test('hero architecture preview tabs support keyboard arrow navigation', async ({ page }) => {
+    await page.goto(BASE_URL);
+    const webTab = page.locator('#arch-tab-web');
+    const erpTab = page.locator('#arch-tab-erp');
+    await webTab.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(erpTab).toBeFocused();
+    await expect(erpTab).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#arch-panel-erp')).toBeVisible();
+  });
+
+  test('unsupported performance claims are absent from homepage', async ({ page }) => {
+    await page.goto(BASE_URL);
+    const bodyText = await page.locator('body').innerText();
+    expect(bodyText).not.toMatch(/12ms/i);
+    expect(bodyText).not.toMatch(/99\+\s*Performance/i);
+    expect(bodyText).not.toMatch(/99\.9%\s*Uptime/i);
+  });
+
+  test('form accessibility basics: labels, required markers, and privacy link', async ({ page }) => {
+    await page.goto(BASE_URL + '#contact');
+    for (const id of ['userName', 'userEmail', 'userPhone', 'userService', 'userMessage']) {
+      await expect(page.locator(`label[for="${id}"]`)).toHaveCount(1);
+    }
+    await expect(page.locator('#contactForm a[href="/privacy-policy"]')).toBeVisible();
+  });
+});

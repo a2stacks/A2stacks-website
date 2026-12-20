@@ -144,17 +144,21 @@ export function initChatbot(userActivity, contactApi) {
     aaChatbotWindow?.setAttribute('aria-hidden', 'false');
     botTrigger?.classList.add('chat-open');
     botTrigger?.setAttribute('aria-expanded', 'true');
+    botTrigger?.setAttribute('aria-label', 'Close A2Stacks Guided Assistant');
     botSpeechBubble?.classList.add('bubble-hidden');
     if (!userActivity?.hasInteractedWithBot) initChatConversation();
-    setTimeout(() => chatInput?.focus(), 300);
+    setTimeout(() => chatInput?.focus(), 120);
   }
 
-  function closeChatWindow() {
+  function closeChatWindow(restoreFocus = false) {
+    if (!isChatOpen) return;
     isChatOpen = false;
     aaChatbotWindow?.classList.remove('open');
     aaChatbotWindow?.setAttribute('aria-hidden', 'true');
     botTrigger?.classList.remove('chat-open');
     botTrigger?.setAttribute('aria-expanded', 'false');
+    botTrigger?.setAttribute('aria-label', 'Open A2Stacks Guided Assistant');
+    if (restoreFocus) botTrigger?.focus();
   }
 
   function parseAndAutofillForm(text) {
@@ -233,29 +237,44 @@ export function initChatbot(userActivity, contactApi) {
   function handleActionClick(actionType, value) {
     if (actionType === 'scroll' && value) {
       const target = document.querySelector(value);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-      if (window.innerWidth <= 520) closeChatWindow();
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        if (window.innerWidth <= 768) closeChatWindow(false);
+      } else {
+        window.location.href = `/${value}`;
+      }
     } else if (actionType === 'view_form') {
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      if (window.innerWidth <= 520) closeChatWindow();
+      const contactEl = document.getElementById('contact');
+      if (contactEl) {
+        contactEl.scrollIntoView({ behavior: 'smooth' });
+        if (window.innerWidth <= 768) closeChatWindow(false);
+      } else {
+        window.location.href = '/#contact';
+      }
     } else if (actionType === 'transmit_whatsapp') {
       contactApi?.sendViaWhatsApp(contactApi.getFormData());
       appendMessage('bot', '📲 **Opening WhatsApp!** Your structured project brief is ready.');
     } else if (actionType === 'transmit_email') {
-      contactApi?.sendViaEmail(contactApi.getFormData());
-      appendMessage('bot', `✉️ **Submitting Inquiry!** Checking delivery to **${CONTACT_EMAIL}**.`);
+      if (document.getElementById('contactForm')) {
+        contactApi?.sendViaEmail(contactApi.getFormData());
+        appendMessage('bot', `✉️ **Submitting Inquiry!** Checking delivery to **${CONTACT_EMAIL}**.`);
+      } else {
+        window.location.href = '/#contact';
+      }
     } else if (actionType === 'service' && value) {
       const serviceSelect = document.getElementById('userService');
       if (serviceSelect) {
         serviceSelect.value = value;
-        serviceSelect.style.borderColor = 'var(--gold-primary)';
+        serviceSelect.style.borderColor = 'var(--accent-gold)';
         setTimeout(() => {
           serviceSelect.style.borderColor = '';
         }, 2500);
+        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+        showToast(`Selected "${value}" in Project Form!`, '⚡');
+        if (window.innerWidth <= 768) closeChatWindow(false);
+      } else {
+        window.location.href = `/?service=${encodeURIComponent(value)}#contact`;
       }
-      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-      showToast(`Selected "${value}" in Project Form!`, '⚡');
-      if (window.innerWidth <= 520) closeChatWindow();
     } else if (actionType === 'whatsapp') {
       const msg = encodeURIComponent(
         'Hello a2stacks technologies, I was chatting with your assistant and would like to discuss a project.'
@@ -370,6 +389,7 @@ export function initChatbot(userActivity, contactApi) {
     chatMessages.innerHTML = '';
     const greeting = getContextualGreeting();
     appendMessage('bot', greeting.text, greeting.actions);
+    chatMessages.scrollTop = 0;
   }
 
   bubbleCloseBtn?.addEventListener('click', (e) => {
@@ -378,8 +398,14 @@ export function initChatbot(userActivity, contactApi) {
     botSpeechBubble?.classList.add('bubble-hidden');
   });
   botSpeechBubble?.addEventListener('click', openChatWindow);
-  botTrigger?.addEventListener('click', () => (isChatOpen ? closeChatWindow() : openChatWindow()));
-  chatCloseBtn?.addEventListener('click', closeChatWindow);
+  botTrigger?.addEventListener('click', () => (isChatOpen ? closeChatWindow(true) : openChatWindow()));
+  chatCloseBtn?.addEventListener('click', () => closeChatWindow(true));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isChatOpen) {
+      e.preventDefault();
+      closeChatWindow(true);
+    }
+  });
   chatForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     handleUserSubmit();

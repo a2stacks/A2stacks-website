@@ -1,0 +1,57 @@
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
+<header class="site-header" id="siteHeader">
+  <nav class="nav container" aria-label="Primary Navigation">
+    <a class="brand" href="{{HOME_HREF}}" aria-label="A2Stacks Technologies Home">
+      <svg class="brand-svg-logo" width="36" height="36" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="navGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f5dfb0" />
+            <stop offset="100%" stop-color="#c99d3d" />
+          </linearGradient>
+          <linearGradient id="navCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9be0f7" />
+            <stop offset="100%" stop-color="#2ea8d6" />
+          </linearGradient>
+        </defs>
+        <path d="M24 38L8 30L24 22L40 30L24 38Z" stroke="url(#navGoldGrad)" stroke-width="2" fill="rgba(229, 193, 108, 0.12)" stroke-linejoin="round"/>
+        <path d="M24 28L8 20L24 12L40 20L24 28Z" stroke="url(#navGoldGrad)" stroke-width="2" fill="rgba(229, 193, 108, 0.2)" stroke-linejoin="round"/>
+        <path d="M24 18L12 12L24 6L36 12L24 18Z" stroke="url(#navCyanGrad)" stroke-width="2.4" fill="rgba(94, 194, 230, 0.28)" stroke-linejoin="round"/>
+        <circle cx="24" cy="12" r="2.4" fill="#5ec2e6"/>
+      </svg>
+      <span class="brand-copy">
+        <strong class="brand-name"><span class="brand-accent">A<sup class="brand-sup">2</sup></span>Stacks</strong>
+        <small class="brand-tagline">TECHNOLOGIES</small>
+      </span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="/" class="nav-item{{ACTIVE_HOME}}"{{CURRENT_HOME}}>Home</a>
+      <a href="/services" class="nav-item{{ACTIVE_SERVICES}}"{{CURRENT_SERVICES}}>Services</a>
+      <a href="/case-studies" class="nav-item{{ACTIVE_CASES}}"{{CURRENT_CASES}}>Case Studies</a>
+      <a href="/insights" class="nav-item{{ACTIVE_INSIGHTS}}"{{CURRENT_INSIGHTS}}>Insights</a>
+      <a href="/careers" class="nav-item{{ACTIVE_CAREERS}}"{{CURRENT_CAREERS}}>Careers</a>
+    </div>
+
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Switch to Light Theme" title="Toggle Light or Dark Theme">
+        <span class="sun-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </span>
+        <span class="moon-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
+
+      <a class="nav-cta-header" href="{{CONTACT_HREF}}">
+        <span>Start a Project</span>
+      </a>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+        <span class="bar bar-1"></span>
+        <span class="bar bar-2"></span>
+        <span class="bar bar-3"></span>
+      </button>
+    </div>
+  </nav>
+</header>
