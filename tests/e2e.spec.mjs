@@ -43,10 +43,11 @@ test.describe('A2Stacks Website Critical User Journeys', () => {
     await expect(firstTrigger).toHaveAttribute('aria-expanded', 'true');
   });
 
-  test('CADLAB preview tabs switch without errors', async ({ page }) => {
+  test('CADLAB preview loads the project screenshot', async ({ page }) => {
     await page.goto(BASE_URL);
-    await page.click('[data-mock-view="metrics"]');
-    await expect(page.locator('#cadlabMockup')).toContainText('Semantic HTML5');
+    const image = page.locator('.cadlab-capture img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBe(1280);
   });
 
   test('mobile viewport (390px) has no horizontal overflow', async ({ page }) => {

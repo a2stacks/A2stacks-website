@@ -17,3 +17,5 @@ const chatbotApi = initChatbot(userActivity, contactApi);
 initNavigation(userActivity, (sectionId) => {
   chatbotApi.updateSpeechBubble(sectionId);
 });
+
+import './experience.js';

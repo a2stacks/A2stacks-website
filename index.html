@@ -64,7 +64,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
-  
+
   <link rel="stylesheet" href="/assets/style.min.css?v=5">
   <link rel="stylesheet" href="/assets/subpage.min.css?v=5">
 
@@ -373,10 +373,16 @@
   <main id="main-content" tabindex="-1">
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
+      <div class="signal-field" aria-hidden="true">
+        <svg viewBox="0 0 1440 720" preserveAspectRatio="none" fill="none" stroke="currentColor">
+          <defs><path id="wave-line" d="M-60 590 C350 420 470 890 860 420 S1300 20 1510 270"/></defs>
+          <g><use href="#wave-line" transform="translate(0 -96)"/><use href="#wave-line" transform="translate(0 -80)"/><use href="#wave-line" transform="translate(0 -64)"/><use href="#wave-line" transform="translate(0 -48)"/><use href="#wave-line" transform="translate(0 -32)"/><use href="#wave-line" transform="translate(0 -16)"/><use href="#wave-line" transform="translate(0 0)"/><use href="#wave-line" transform="translate(0 16)"/><use href="#wave-line" transform="translate(0 32)"/><use href="#wave-line" transform="translate(0 48)"/><use href="#wave-line" transform="translate(0 64)"/><use href="#wave-line" transform="translate(0 80)"/><use href="#wave-line" transform="translate(0 96)"/></g>
+        </svg>
+      </div>
       <div class="container hero-inner">
         <!-- Hero Text Column -->
         <div class="hero-content">
-          <p class="studio-label">Software engineering studio &nbsp; / &nbsp; Odisha, India</p>
+          <p class="studio-label">Software engineering studio</p>
           <h1 class="hero-title">
             Software built to <em class="luxury-gold-text">grow your business.</em></h1>
 
@@ -404,13 +410,23 @@
               </span>
             </div>
             <div class="proof-text">
-              <strong>Direct Senior Engineer Engagement</strong>
-              <span>No account managers. Zero middlemen. Personal attention from blueprint to scale.</span>
+              <strong>Asutosh Sahu &amp; Ananta Kishore Swain</strong>
+              <span>Your engineering team in Odisha, India</span>
             </div>
           </div>
         </div>
 
         <div class="flow-demo" role="group" aria-label="Example system architecture">
+          <div class="model-stage">
+            <svg class="still" aria-hidden="true" viewBox="0 0 640 492" fill="#101f32" stroke="#e5c16c" stroke-width="2">
+              <path d="M320 238 535 340 320 442 105 340Z"/>
+              <path stroke="#55dfea" d="M320 144 535 246 320 348 105 246Z"/>
+              <path d="M320 50 535 152 320 254 105 152Z"/>
+              <text x="320" y="175" text-anchor="middle" fill="#e5c16c" font-size="64">A²</text>
+            </svg>
+            <canvas id="assembly" width="640" height="492" aria-hidden="true"></canvas>
+            <button type="button" hidden class="pause-scene">Pause motion</button>
+          </div>
           <div class="flow-title"><span>Architecture demo</span><span aria-hidden="true">A² / 01</span></div>
           <div class="flow-switch">
             <button type="button" aria-pressed="true">Website</button>
@@ -422,7 +438,7 @@
             <li><strong>Secure API</strong><span>Verify the request and filter spam</span></li>
             <li><strong>Database</strong><span>Save the brief and queue an email</span></li>
           </ol>
-          <a href="#work">Explore our work &rarr;</a>
+
         </div>
       </div>
     </section>
@@ -434,14 +450,8 @@
 
         <div class="intro-main-grid">
           <div class="intro-headline reveal">
-            <h2>
-              A focused team.<br>
-              <em class="luxury-gold-text">Uncompromising</em><br>
-              craftsmanship.
-            </h2>
-            <p class="large-lead">
-              A2Stacks Technologies was forged on a straightforward conviction: exceptional software doesn’t come from bloated agencies and detached managers. It is born when ambitious business leaders work directly with senior architects and engineers.
-            </p>
+            <h2 class="section-title">Your engineering team</h2>
+            <p class="large-lead">Work directly with the engineers who design, build and ship your software.</p>
             <div class="intro-cta-wrap">
               <a class="under-link" href="#engineers">
                 <span>Meet the Engineers</span>
@@ -458,9 +468,9 @@
                 <div class="pillar-icon">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                 </div>
-                <h3>Architectural Rigor</h3>
+                <h3>Maintainable software</h3>
               </div>
-              <p>We write clean, modular, and maintainable code built to endure. Every database query, state transition, and layout is tuned for speed, reliability, and security.</p>
+              <p>Modular code your team can maintain.</p>
             </div>
 
             <!-- Luxury Feature Card 2 -->
@@ -472,7 +482,7 @@
                 </div>
                 <h3>Intelligent Automation</h3>
               </div>
-              <p>We infuse modern intelligence into daily operations. From autonomous AI support agents to smart predictive dashboards, we give your business an automated technological edge.</p>
+              <p>Connect your tools and automate routine tasks.</p>
             </div>
 
             <!-- Luxury Feature Card 3 -->
@@ -482,25 +492,15 @@
                 <div class="pillar-icon">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
                 </div>
-                <h3>Velocity &amp; Accountability</h3>
+                <h3>Weekly demos</h3>
               </div>
-              <p>Direct lines of communication, weekly demonstrable milestones, and rapid iteration cycles. You remain in complete control with 100% intellectual property ownership.</p>
+              <p>Review working software at weekly milestones.</p>
             </div>
           </div>
         </div>
 
         <!-- Studio Quote Banner -->
-        <div class="quote-banner reveal">
-          <div class="quote-symbol">“</div>
-          <blockquote class="quote-text">
-            Great technology should feel effortless to the user while quietly executing immense computational power beneath the surface.
-          </blockquote>
-          <div class="quote-author">
-            <strong>ASUTOSH SAHU &amp; ANANTA KISHORE SWAIN</strong>
-            <small>ENGINEERING LEADERSHIP · A2STACKS TECHNOLOGIES</small>
-          </div>
-        </div>
-      </div>
+              </div>
     </section>
 
     <!-- SERVICES SECTION -->
@@ -508,40 +508,35 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">CAPABILITIES &amp; EXPERTISE</div>
-            <h2 class="section-title">
-              Digital solutions,<br>
-              <em class="luxury-gold-text">crafted with purpose.</em>
-            </h2>
+
+            <h2 class="section-title">What we build</h2>
           </div>
-          <p class="section-subtitle">
-            From high-conversion web architectures to bespoke enterprise platforms and AI automation, our engineering practice serves ambitious businesses across Bhubaneswar, Angul, Odisha, India, and worldwide.
-          </p>
+
         </div>
 
         <div class="subpage-grid-2">
-          <article class="subpage-card">
+          <article data-category="web" class="subpage-card">
             <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Web applications</span>
             <h3><a href="/web-development">Websites &amp; Custom Web Apps</a></h3>
-            <p>Fast, mobile-ready corporate websites, client portals, and API-driven web applications built for search visibility and lead conversion.</p>
+            <p>Websites, client portals and custom web apps.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="/web-development" class="service-detail-link">Explore Web Engineering &rarr;</a>
               <a href="#contact" class="service-detail-link" data-select-service="Website design & development">Request Quote &rarr;</a>
             </div>
           </article>
-          <article class="subpage-card">
+          <article data-category="business" class="subpage-card">
             <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>ENTERPRISE &amp; CRM</span>
             <h3><a href="/enterprise-software">Custom CRM, ERP &amp; Internal Tools</a></h3>
-            <p>Tailored CRM pipelines, staff management portals, and operational dashboards without recurring per-seat SaaS subscription fees.</p>
+            <p>Manage leads, approvals and daily operations.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="/enterprise-software" class="service-detail-link">Explore Enterprise Systems &rarr;</a>
               <a href="#contact" class="service-detail-link" data-select-service="Custom CRM system">Request Quote &rarr;</a>
             </div>
           </article>
-          <article class="subpage-card">
+          <article data-category="ai" class="subpage-card">
             <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>AI &amp; AUTOMATION</span>
             <h3><a href="/ai-development">AI Agents &amp; Workflow Automation</a></h3>
-            <p>Domain-trained AI assistants, RAG document search, predictive analytics, and automated business workflows across web and WhatsApp.</p>
+            <p>Connect your data to assistants and workflows.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="/ai-development" class="service-detail-link">Applied AI &rarr;</a>
               <a href="/ai-agents" class="service-detail-link">AI Agents &rarr;</a>
@@ -549,10 +544,10 @@
               <a href="#contact" class="service-detail-link" data-select-service="AI chatbot">Request Quote &rarr;</a>
             </div>
           </article>
-          <article class="subpage-card">
+          <article data-category="mobile" class="subpage-card">
             <span class="capability-label subpage-card-num"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>MOBILE APPS</span>
             <h3><a href="/mobile-app-development">Android Mobile Applications</a></h3>
-            <p>Reliable native Android apps with responsive touch interfaces, background sync, offline resilience, and Play Store deployment.</p>
+            <p>Android apps for your team or customers.</p>
             <div style="margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap;">
               <a href="/mobile-app-development" class="service-detail-link">Explore Android Apps &rarr;</a>
               <a href="#contact" class="service-detail-link" data-select-service="Android application">Request Quote &rarr;</a>
@@ -568,123 +563,19 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">SELECTED CASE STUDIES</div>
-            <h2 class="section-title">
-              Engineered to perform,<br>
-              <em class="luxury-gold-text">designed to lead.</em>
-            </h2>
+
+            <h2 class="section-title">Selected work</h2>
           </div>
-          <p class="section-subtitle">
-            A showcase of digital products that combine elegant aesthetics with robust engineering standards.
-          </p>
+
         </div>
 
         <!-- Featured Project: CADLAB -->
         <article class="project-showcase reveal">
           <div class="project-showcase-grid">
             <!-- Project Visual & Interactive Mockup -->
-            <div class="project-media-wrapper">
-              <div class="mockup-frame">
-                <!-- Browser Header Bar -->
-                <div class="mockup-browser-bar">
-                  <div class="mockup-dots">
-                    <span></span><span></span><span></span>
-                  </div>
-                  <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mockup-url-bar" title="Open cadlab.co.in in new tab">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>https://cadlab.co.in</span>
-                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:0.6;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
-                  </a>
-                  <div class="mockup-bar-actions">
-                    <button type="button" class="mock-reload-btn" id="reloadMockupBtn" title="Reload Live CADLAB Site" aria-label="Reload live site">
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                    </button>
-                    <div class="mockup-badge">LIVE PLATFORM</div>
-                  </div>
-                </div>
-
-                <!-- Interactive Mockup Screen Canvas -->
-                <div class="mockup-screen" id="cadlabMockup">
-                  <div class="mock-inner-nav">
-                    <span class="mock-logo">CADLAB<span>.co.in</span></span>
-                    <div class="mock-nav-links">
-                      <span>HOME</span>
-                      <span>CAPABILITIES</span>
-                      <span>ABOUT</span>
-                      <span class="mock-cta">CONSULT</span>
-                    </div>
-                  </div>
-                  <div class="mock-hero-layout">
-                    <div class="mock-hero-text">
-                      <div class="mock-kicker">ENGINEERING &amp; DIGITAL DESIGN</div>
-                      <div class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></div>
-                      <p class="mock-copy">State-of-the-art computational modeling, design optimization, and digital engineering services.</p>
-                      <div class="mock-btn-row">
-                        <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mock-btn gold" style="text-decoration:none;">Visit cadlab.co.in ↗</a>
-                        <a href="/case-studies#cadlab" class="mock-btn outline" style="text-decoration:none;">Read Case Study</a>
-                      </div>
-                    </div>
-                    <div class="mock-hero-graphic">
-                      <div class="wireframe-cube"></div>
-                      <div class="pulse-node-1"></div>
-                      <div class="pulse-node-2"></div>
-                    </div>
-                  </div>
-                  <div class="mock-footer-strip">
-                    <span>STATUS: LIVE PRODUCTION</span>
-                    <span>ARCHITECTURE: RESPONSIVE</span>
-                    <span>CLIENT: CADLAB.CO.IN</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Interactive Mockup Controls -->
-              <div class="mockup-tabs-bar">
-                <span class="tabs-label">INSPECT ARCHITECTURE:</span>
-                <button aria-pressed="true" class="mock-tab-btn active" data-mock-view="overview">Blueprint</button>
-                <button aria-pressed="false" class="mock-tab-btn" data-mock-view="metrics">Architecture Highlights</button>
-                <button aria-pressed="false" class="mock-tab-btn" data-mock-view="tech">Stack Breakdown</button>
-                <a class="mock-tab-btn" href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">🌐 Open Live Site ↗</a>
-              </div>
-            </div>
-
-            <!-- Project Details & Narrative Column -->
+            <a class="cadlab-capture" href="https://cadlab.co.in/" target="_blank" rel="noopener"><img src="assets/photos/cadlab-home.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="CADLAB’s geospatial engineering homepage"><span>Explore cadlab.co.in ↗</span></a>
             <div class="project-info-wrapper">
-              <div class="project-meta-pills">
-                <span class="pill-featured">★ FEATURED CLIENT PROJECT</span>
-                <span class="pill-year">2026 – PRESENT</span>
-              </div>
-
-              <h3 class="project-heading">CADLAB</h3>
-              <p class="project-role-lead">Comprehensive Web Architecture &amp; Brand Digital Presence</p>
-
-              <p class="project-description">
-                A completed, fully bespoke digital presence engineered for <strong>CADLAB</strong> (cadlab.co.in). The solution was crafted from the ground up to establish market authority, communicate sophisticated technical engineering capabilities, and convert visitor curiosity into corporate project commissions.
-              </p>
-
-              <div class="metrics-grid">
-                <div class="metric-box">
-                  <span class="metric-val text-gold">Fast-Load</span>
-                  <span class="metric-desc">Lean Static Architecture</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-val text-cyan">Responsive</span>
-                  <span class="metric-desc">Mobile &amp; Desktop Ready</span>
-                </div>
-                <div class="metric-box">
-                  <span class="metric-val text-emerald">Semantic</span>
-                  <span class="metric-desc">Search-Ready Structure</span>
-                </div>
-              </div>
-
-              <div class="project-tags">
-                <span class="tag">Bespoke Frontend</span>
-                <span class="tag">Responsive Architecture</span>
-                <span class="tag">Performance Tuning</span>
-                <span class="tag">Corporate Branding</span>
-              </div>
-
-              <div class="project-actions">
+              <h3 class="project-heading">CADLAB</h3><p class="project-description">A website for CADLAB’s geospatial consulting, engineering services and training programs.</p><div class="project-actions">
                 <a class="button button-gold" href="https://cadlab.co.in" target="_blank" rel="noopener">
                   <span>Visit CADLAB Live</span>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -697,224 +588,32 @@
           </div>
         </article>
 
-        <!-- Proven Deployments & Leadership Solutions Grid -->
-        <div class="pipeline-section reveal">
-          <div class="pipeline-main-header">
-            <span class="pipeline-kicker">TECHNICAL LEADERSHIP // PRODUCTION DEPLOYMENTS</span>
-            <h4>Independent work by our founders</h4>
-            <p class="pipeline-lead-text">Direct proof of engineering excellence. Explore live institutional platforms, enterprise ERP systems, Play Store mobile applications, and applied AI research engineered independently by our senior engineering leads.</p>
+        <div class="work-index">
+          <div>
+            <p class="studio-label">Independent work</p>
+            <h3>Built by our founders</h3>
           </div>
-
-          <!-- =================================================================
-               TRACK 01: ENGINEERED BY ASUTOSH SAHU
-               ================================================================= -->
-          <div class="founder-track-block engineer-track-block">
-            <div class="track-header">
-              <div class="track-header-left">
-                <span class="track-number">TRACK 01 // LEAD SOFTWARE ARCHITECT &amp; HEAD OF ENGINEERING DEPT</span>
-                <h5 class="track-title">Engineered by Asutosh Sahu</h5>
-                <p class="track-focus">Institutional Web Platforms • Distributed Systems • Native Android Apps</p>
-              </div>
-              <div class="track-header-right">
-                <a href="https://github.com/Asutosh-0/" target="_blank" rel="noopener noreferrer" class="track-engineer-pill" title="View Asutosh Sahu on GitHub">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-                  <span>GitHub: @Asutosh-0</span>
-                  <span class="link-arrow">↗</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="pipeline-grid track-grid">
-              <!-- Asutosh Card 1: CTC Official Website -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-sapphire">● LIVE WEB PLATFORM</span>
-                  <span class="pipeline-author-tag">ASUTOSH SAHU</span>
-                </div>
-                <h5>Creative Techno College — Official Institutional Web Experience</h5>
-                <p>Complete institutional web platform engineered for Creative Techno College (CTC Angul). Features high-speed responsive delivery, comprehensive academic course directories, campus infrastructure showcases, faculty profiles, and direct admission inquiry channels.</p>
-                <div class="tag-cloud">
-                  <span class="tag">Institutional Web</span>
-                  <span class="tag">Responsive Architecture</span>
-                  <span class="tag">Campus Portal</span>
-                  <span class="tag">Performance Tuning</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <a href="https://creativecollege.in/" target="_blank" rel="noopener noreferrer" class="proven-action-link" title="Visit official Creative Techno College website">
-                    <span>Visit creativecollege.in</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Asutosh Card 2: Creative Student Zone Native Android App -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-emerald">▶ PLAY STORE APP</span>
-                  <span class="pipeline-author-tag">ASUTOSH SAHU</span>
-                </div>
-                <h5>Creative Student Zone — Native Android Application</h5>
-                <p>Published Android companion mobile application deployed on the Google Play Store for students of Creative Techno College. Powers real-time timetable synchronization, semester syllabus downloads, exam results, and instant campus push notices.</p>
-                <div class="tag-cloud">
-                  <span class="tag">Native Android</span>
-                  <span class="tag">Google Play Console</span>
-                  <span class="tag">Push Alerts</span>
-                  <span class="tag">Student Portal</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <span class="proven-store-badge">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.023 2.023 0 0 1-.61-.926V2.74c0-.348.223-.679.61-.926zM15.207 13.414l2.585-2.585-9.39-5.32 6.805 7.905zm0-2.828l-6.805 7.905 9.39-5.32-2.585-2.585zM19.345 11.53l2.84 1.61c.64.364.64.957 0 1.32l-2.84 1.61-2.072-2.27 2.072-2.27z"/></svg>
-                    <span>Published on Google Play</span>
-                  </span>
-                  <a href="https://creativecollege.in/" target="_blank" rel="noopener noreferrer" class="proven-action-link" title="Visit Creative Techno College">
-                    <span>creativecollege.in</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- =================================================================
-               TRACK 02: ENGINEERED BY ANANTA KISHORE SWAIN
-               ================================================================= -->
-          <div class="founder-track-block engineer-track-block">
-            <div class="track-header">
-              <div class="track-header-left">
-                <span class="track-number">TRACK 02 // LEAD AI &amp; SYSTEMS ENGINEER</span>
-                <h5 class="track-title">Engineered by Ananta Kishore Swain</h5>
-                <p class="track-focus">Autonomous AI Workflows • Institutional ERP Systems • Machine Learning Research</p>
-              </div>
-              <div class="track-header-right">
-                <a href="https://ananta-portfolio-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="track-engineer-pill highlight-gold" title="View Ananta's Applied AI &amp; Systems Architecture Portfolio">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                  <span>View Ananta's AI Portfolio</span>
-                  <span class="link-arrow">↗</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="pipeline-grid track-grid">
-              <!-- Ananta Card 1: NyayaVakil (Deployed Live AI) -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-emerald">● DEPLOYED PRODUCTION AI</span>
-                  <span class="pipeline-author-tag">ANANTA KISHORE SWAIN</span>
-                </div>
-                <h5>NyayaVakil (न्यायवकील) — Dual-Regime FIR Scrutiny &amp; Bail Co-Pilot</h5>
-                <p>Groundbreaking Applied AI legal co-pilot analyzing criminal FIRs across both the newly enacted Bharatiya Nyaya Sanhita (BNS) and IPC legal regimes. Performs automated penal code scrutiny, charge verification, and instant judicial bail eligibility calculation.</p>
-                <div class="tag-cloud">
-                  <span class="tag">Applied AI</span>
-                  <span class="tag">BNS &amp; IPC Dual Regime</span>
-                  <span class="tag">LLM Pipelines</span>
-                  <span class="tag">Vercel Production</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <a href="https://nyayavakil-legal-copilot.vercel.app/" target="_blank" rel="noopener noreferrer" class="proven-action-link" title="Launch NyayaVakil Live AI Platform">
-                    <span>Launch NyayaVakil Live</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                  <span class="proven-status-pill live-pill">
-                    <span class="live-pulse-dot"></span>
-                    <span>Live on Vercel</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Ananta Card 2: CTC SMS ERP -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-gold">● ENTERPRISE ERP</span>
-                  <span class="pipeline-author-tag">ANANTA KISHORE SWAIN</span>
-                </div>
-                <h5>Creative Techno College — Staff Management System (SMS)</h5>
-                <p>Dedicated internal enterprise operations portal custom-engineered for faculty and administrative operations at CTC Angul. Digitize daily faculty attendance logs, duty scheduling, academic rosters, and secure role-based administrative workflows.</p>
-                <div class="tag-cloud">
-                  <span class="tag">Institutional ERP</span>
-                  <span class="tag">Staff Management</span>
-                  <span class="tag">RBAC Security</span>
-                  <span class="tag">Administrative Portal</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <a href="https://creativecollege.in/SMS/index.html" target="_blank" rel="noopener noreferrer" class="proven-action-link" title="Requires authorized faculty credentials">
-                    <span>View Portal Gateway</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                  <span class="portal-auth-pill" title="Protected portal requiring authorized institutional login">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                    <span>Faculty Login Required</span>
-                  </span>
-                </div>
-              </div>
-
-              <!-- Ananta Card 3: AI Academic Success Tracker (GitHub ML) -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-cyan">★ GITHUB ML REPOSITORY</span>
-                  <span class="pipeline-author-tag">ANANTA KISHORE SWAIN</span>
-                </div>
-                <h5>AI Academic Success Tracker — Predictive Retention Platform</h5>
-                <p>Full-stack educational analytics platform utilizing an XGBoost machine learning model for high-accuracy student retention risk prediction, coupled with Google Gemini API for personalized academic action plans and SHAP explainability matrices.</p>
-                <div class="tag-cloud">
-                  <span class="tag">XGBoost ML</span>
-                  <span class="tag">Google Gemini API</span>
-                  <span class="tag">SHAP Explainability</span>
-                  <span class="tag">Full-Stack Python</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <a href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener noreferrer" class="proven-action-link" title="Inspect Academic Success Tracker on GitHub">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    <span>GitHub Repository</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                </div>
-              </div>
-
-              <!-- Ananta Card 4: NeuroTraceAI-Dev (GitHub Research) -->
-              <div class="pipeline-card spotlight-card">
-                <div class="pipeline-card-top">
-                  <span class="pipeline-status-badge badge-gold">✦ GITHUB RESEARCH REPO</span>
-                  <span class="pipeline-author-tag">ANANTA KISHORE SWAIN</span>
-                </div>
-                <h5>NeuroTraceAI-Dev — Deep Learning Neural Diagnostics</h5>
-                <p>Biomedical neural diagnostic research codebase exploring custom convolutional and recurrent neural network architectures for neurological diagnostics and electrophysiological trace interpretation, engineered in PyTorch.</p>
-                <div class="tag-cloud">
-                  <span class="tag">PyTorch Research</span>
-                  <span class="tag">Deep Learning</span>
-                  <span class="tag">Neural Diagnostics</span>
-                  <span class="tag">Biomedical ML</span>
-                </div>
-                <div class="pipeline-card-footer">
-                  <a href="https://github.com/ananta12-d/NeuroTraceAI-Dev" target="_blank" rel="noopener noreferrer" class="proven-action-link sub-link" title="Inspect NeuroTraceAI Research on GitHub">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    <span>GitHub Research</span>
-                    <span class="link-arrow">↗</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mobile Expand Projects Toggle -->
-          <div class="mobile-expand-wrap">
-            <button type="button" class="mobile-expand-btn" id="expandProjectsBtn" aria-expanded="false">
-              <span class="expand-btn-text">View Full Engineering Portfolio (6 Projects)</span>
-              <span class="expand-btn-icon">▾</span>
-            </button>
-          </div>
-
-          <div class="pipeline-cta">
-            <p>Want a mission-critical AI platform, custom enterprise ERP, or mobile app engineered for your business?</p>
-            <div class="pipeline-cta-links">
-              <a href="https://ananta-portfolio-beta.vercel.app/" target="_blank" rel="noopener noreferrer" class="under-link" style="margin-right: 18px;" title="View Ananta's AI, MLOps &amp; Backend Architecture Portfolio">
-                <span>View Ananta's AI Portfolio</span>
-                <span class="link-arrow">↗</span>
+          <div>
+            <a class="work-row" href="https://creativecollege.in/" target="_blank" rel="noopener">
+              <span>Campus website</span><strong>Creative Techno College</strong><small>Asutosh Sahu</small><b aria-hidden="true">↗</b>
+            </a>
+            <a class="work-row" href="https://nyayavakil-legal-copilot.vercel.app/" target="_blank" rel="noopener">
+              <span>Legal AI</span><strong>NyayaVakil</strong><small>Ananta Kishore Swain</small><b aria-hidden="true">↗</b>
+            </a>
+            <details>
+              <summary><span>Show 4 more projects</span><span>Show fewer projects</span></summary>
+              <div class="work-row"><span>Android app</span><strong>Creative Student Zone</strong><small>Asutosh Sahu</small></div>
+              <a class="work-row" href="https://creativecollege.in/SMS/index.html" target="_blank" rel="noopener">
+                <span>Staff login required</span><strong>College staff portal</strong><small>Ananta Kishore Swain</small><b aria-hidden="true">↗</b>
               </a>
-              <a href="#contact" class="under-link">
-                <span>Collaborate directly with our engineers</span>
-                <span class="link-arrow">↗</span>
+              <a class="work-row" href="https://github.com/ananta12-d/AI-Academic-Success-Tracker" target="_blank" rel="noopener">
+                <span>Education · GitHub</span><strong>AI Academic Success Tracker</strong><small>Ananta Kishore Swain</small><b aria-hidden="true">↗</b>
               </a>
-            </div>
+              <a class="work-row" href="https://github.com/ananta12-d/NeuroTraceAI-Dev" target="_blank" rel="noopener">
+                <span>Research · GitHub</span><strong>NeuroTraceAI</strong><small>Ananta Kishore Swain</small><b aria-hidden="true">↗</b>
+              </a>
+              <div class="work-profiles"><a href="https://github.com/Asutosh-0/">Asutosh’s GitHub ↗</a><a href="https://ananta-portfolio-beta.vercel.app/">Ananta’s portfolio ↗</a></div>
+            </details>
           </div>
         </div>
       </div>
@@ -925,209 +624,13 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">THE EXECUTION BLUEPRINT</div>
-            <h2 class="section-title">
-              Methodical process.<br>
-              <em class="luxury-gold-text">Flawless delivery.</em>
-            </h2>
+
+            <h2 class="section-title">From brief to launch</h2>
           </div>
-          <p class="section-subtitle">
-            We operate with surgical precision. Every step is transparent, milestone-driven, and designed to eliminate guesswork.
-          </p>
+
         </div>
 
-        <div class="process-pipeline-wrapper">
-          <!-- Desktop Pipeline Flow Status Ribbon -->
-          <div class="pipeline-track-ribbon" aria-hidden="true">
-            <div class="ribbon-node active">
-              <span class="ribbon-dot"></span>
-              <span class="ribbon-label">01 // AUDIT</span>
-            </div>
-            <div class="ribbon-connector"><span></span></div>
-            <div class="ribbon-node">
-              <span class="ribbon-dot"></span>
-              <span class="ribbon-label">02 // ARCHITECTURE</span>
-            </div>
-            <div class="ribbon-connector"><span></span></div>
-            <div class="ribbon-node">
-              <span class="ribbon-dot"></span>
-              <span class="ribbon-label">03 // CODE &amp; AI</span>
-            </div>
-            <div class="ribbon-connector"><span></span></div>
-            <div class="ribbon-node">
-              <span class="ribbon-dot"></span>
-              <span class="ribbon-label">04 // DEPLOY &amp; SCALE</span>
-            </div>
-          </div>
-
-          <div class="process-grid">
-            <!-- Phase 01 Card -->
-            <div class="process-card spotlight-card reveal">
-              <div class="card-glow-bar gold-bar"></div>
-              
-              <div class="process-card-header">
-                <div class="process-icon-box">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-                </div>
-                <div class="process-meta-tags">
-                  <span class="phase-code">PHASE 01 // AUDIT</span>
-                  <span class="phase-duration">EST: 3–5 DAYS</span>
-                </div>
-                <span class="process-giant-num">01</span>
-              </div>
-
-              <div class="process-card-body">
-                <h3 class="process-card-title">Deep Discovery &amp; Strategy Mapping</h3>
-                <p class="process-card-desc">
-                  We dissect your business models, user journeys, technical bottlenecks, and growth goals. We leave zero assumptions unchecked.
-                </p>
-
-                <div class="process-deliverables-box">
-                  <span class="deliverables-heading">CORE DELIVERABLES:</span>
-                  <ul class="process-deliverables-list">
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Architecture &amp; Scope Specification</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Technical Feasibility Audit</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Milestone Delivery Roadmap</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Phase 02 Card -->
-            <div class="process-card spotlight-card reveal">
-              <div class="card-glow-bar cyan-bar"></div>
-              
-              <div class="process-card-header">
-                <div class="process-icon-box cyan-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                </div>
-                <div class="process-meta-tags">
-                  <span class="phase-code cyan-code">PHASE 02 // VISUALS</span>
-                  <span class="phase-duration">EST: 1–2 WEEKS</span>
-                </div>
-                <span class="process-giant-num">02</span>
-              </div>
-
-              <div class="process-card-body">
-                <h3 class="process-card-title">Wireframing &amp; UX System Design</h3>
-                <p class="process-card-desc">
-                  We construct interactive visual prototypes, design token systems, and database schema diagrams before writing production code.
-                </p>
-
-                <div class="process-deliverables-box">
-                  <span class="deliverables-heading">CORE DELIVERABLES:</span>
-                  <ul class="process-deliverables-list">
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>High-Fidelity Interactive Prototype</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Design Tokens &amp; Component Palette</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>User Flow &amp; Responsive Layout Sign-off</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Phase 03 Card -->
-            <div class="process-card spotlight-card reveal">
-              <div class="card-glow-bar gold-bar"></div>
-              
-              <div class="process-card-header">
-                <div class="process-icon-box">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                </div>
-                <div class="process-meta-tags">
-                  <span class="phase-code">PHASE 03 // BUILD</span>
-                  <span class="phase-duration">EST: 2–4 WEEKS</span>
-                </div>
-                <span class="process-giant-num">03</span>
-              </div>
-
-              <div class="process-card-body">
-                <h3 class="process-card-title">Precision Engineering &amp; AI Integration</h3>
-                <p class="process-card-desc">
-                  We construct the solution using clean, modular code, database schemas, and AI endpoints. Continuous testing guarantees robust stability.
-                </p>
-
-                <div class="process-deliverables-box">
-                  <span class="deliverables-heading">CORE DELIVERABLES:</span>
-                  <ul class="process-deliverables-list">
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Full-Stack Modular Code Architecture</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>AI Model / API Microservices Sync</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Rigorous Cross-Device QA &amp; Speed Audits</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Phase 04 Card -->
-            <div class="process-card spotlight-card reveal">
-              <div class="card-glow-bar emerald-bar"></div>
-              
-              <div class="process-card-header">
-                <div class="process-icon-box emerald-icon">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
-                </div>
-                <div class="process-meta-tags">
-                  <span class="phase-code emerald-code">PHASE 04 // SCALE</span>
-                  <span class="phase-duration">EST: 3–5 DAYS</span>
-                </div>
-                <span class="process-giant-num">04</span>
-              </div>
-
-              <div class="process-card-body">
-                <h3 class="process-card-title">Cloud Deployment &amp; Warranty Handover</h3>
-                <p class="process-card-desc">
-                  We configure production hosting, automated DNS, SSL certificates, and security hardening, accompanied by full handover and ongoing support.
-                </p>
-
-                <div class="process-deliverables-box">
-                  <span class="deliverables-heading">CORE DELIVERABLES:</span>
-                  <ul class="process-deliverables-list">
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>High-Speed Global Edge CDN Deployment</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>100% Intellectual Property &amp; Code Handover</span>
-                    </li>
-                    <li>
-                      <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                      <span>Post-Launch Warranty &amp; Maintenance SLA</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        <ol class="delivery-path"><li><details><summary>Discovery</summary><p>Agree on users, scope and milestones.</p></details></li><li><details><summary>Design</summary><p>Review wireframes and try the core workflows.</p></details></li><li><details><summary>Build</summary><p>Test working features as the team delivers them.</p></details></li><li><details><summary>Launch</summary><p>Review the release and receive your code and deployment details.</p></details></li></ol></div></section>
 
     <!-- TECHNICAL LEADERSHIP & SENIOR ENGINEERS SECTION -->
     <section class="section founders-section engineers-section" id="engineers">
@@ -1135,31 +638,26 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">TECHNICAL LEADERSHIP</div>
-            <h2 class="section-title">
-              Meet the<br>
-              <em class="luxury-gold-text">engineers building your software.</em>
-            </h2>
+
+            <h2 class="section-title">Meet the founders</h2>
           </div>
-          <p class="section-subtitle">
-            Senior software architects and systems engineers. We personally design the databases, write the code, and ensure production success—zero middle management.
-          </p>
+
         </div>
 
         <div class="founders-grid">
           <!-- Leader 1: Asutosh Sahu -->
           <article class="founder-card tilt-card spotlight-card reveal" data-tilt>
             <div class="card-ambient-glow"></div>
-            
+
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
                 <img src="assets/photos/asutosh-thumbnail.webp" width="192" height="256" alt="Asutosh Sahu - Lead Software Architect &amp; Head of Engineering Dept" class="founder-photo" loading="lazy" decoding="async">
                 <span class="portrait-monogram emblem-gold">AS</span>
               </div>
               <div class="founder-title-meta">
-                <span class="founder-role-tag">LEAD SOFTWARE ARCHITECT &amp; HEAD OF ENGINEERING DEPT</span>
+                <span class="founder-role-tag">Software architecture</span>
                 <h3 class="founder-name">Asutosh Sahu</h3>
-                <span class="founder-location">ODISHA, INDIA · HEAD OF ENGINEERING</span>
+
               </div>
             </div>
 
@@ -1190,14 +688,9 @@
               </a>
             </div>
 
-            <p class="founder-bio">
-              Specializing in full-stack web architecture, distributed systems, enterprise software, and mission-critical application engineering. Passionate about designing resilient systems and turning complex operational puzzles into performant digital platforms.
-            </p>
+            <p class="founder-bio">Builds web platforms and enterprise applications.</p>
 
-            <div class="founder-quote">
-              <span class="fq-icon">“</span>
-              <p>We don’t believe in bloated code or empty buzzwords. Every architecture we design is measured by how reliably and efficiently it scales our client’s business.</p>
-            </div>
+
 
             <div class="founder-skills">
               <span class="skill-pill">Full-Stack Architecture</span>
@@ -1213,23 +706,23 @@
                   <span>Connect with Asutosh</span>
                 </a>
               </div>
-              <span class="founder-index">01 // ENG LEAD</span>
+
             </div>
           </article>
 
           <!-- Leader 2: Ananta Kishore Swain -->
           <article class="founder-card tilt-card spotlight-card reveal" data-tilt>
             <div class="card-ambient-glow"></div>
-            
+
             <div class="founder-card-header">
               <div class="founder-portrait-frame">
                 <img src="assets/photos/Ananta-thumbnail.webp" width="256" height="193" alt="Ananta Kishore Swain - Lead AI &amp; Systems Engineer" class="founder-photo" loading="lazy" decoding="async">
                 <span class="portrait-monogram emblem-sapphire">AK</span>
               </div>
               <div class="founder-title-meta">
-                <span class="founder-role-tag">LEAD AI &amp; SYSTEMS ENGINEER</span>
+                <span class="founder-role-tag">AI and systems engineering</span>
                 <h3 class="founder-name">Ananta Kishore Swain</h3>
-                <span class="founder-location">ODISHA, INDIA · AI &amp; SYSTEMS LEAD</span>
+
               </div>
             </div>
 
@@ -1266,14 +759,9 @@
               </a>
             </div>
 
-            <p class="founder-bio">
-              Spearheading autonomous AI workflows, end-to-end systems integration, cloud infrastructure, and operational intelligence. Focused on dependable deployment practices, high-throughput AI pipelines, and resilient cloud architectures that deliver measurable impact.
-            </p>
+            <p class="founder-bio">Connects AI workflows, data and cloud infrastructure.</p>
 
-            <div class="founder-quote">
-              <span class="fq-icon">“</span>
-              <p>Our promise is personal accountability. When you partner with A2Stacks Technologies, you have direct technical leadership at every stage of your build.</p>
-            </div>
+
 
             <div class="founder-skills">
               <span class="skill-pill">Autonomous AI Workflows</span>
@@ -1289,19 +777,11 @@
                   <span>Connect with Ananta</span>
                 </a>
               </div>
-              <span class="founder-index">02 // AI &amp; SYSTEMS LEAD</span>
+
             </div>
           </article>
         </div>
 
-        <!-- Studio Legal & Governance Transparency -->
-        <div class="transparency-note reveal">
-          <div class="transparency-icon">ℹ</div>
-          <div class="transparency-text">
-            <strong>DIRECT SENIOR ENGINEERING ENGAGEMENT MODEL</strong>
-            <p>A2Stacks Technologies operates as a high-velocity engineering partnership led by Asutosh Sahu and Ananta Kishore Swain. We work directly with our clients with zero middle management overhead, ensuring complete technical ownership, agile iteration, and total dedication to your project.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1310,15 +790,10 @@
       <div class="container">
         <div class="section-head-split reveal">
           <div>
-            <div class="section-badge">FREQUENTLY CLARIFIED</div>
-            <h2 class="section-title">
-              Clear answers for<br>
-              <em class="luxury-gold-text">informed decisions.</em>
-            </h2>
+
+            <h2 class="section-title">Common questions</h2>
           </div>
-          <p class="section-subtitle">
-            Transparency is foundational to our philosophy. Here is everything you need to know about partnering with A2Stacks Technologies.
-          </p>
+
         </div>
 
         <div class="faq-accordion-wrap reveal">
@@ -1330,7 +805,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p>With A2Stacks Technologies, you work directly with the senior engineers who architect and build your software—Asutosh Sahu and Ananta Kishore Swain. Every architecture decision, database schema, and interface detail is handled with direct technical ownership, clear weekly milestones, and zero communication layers.</p>
+                <p>Asutosh and Ananta lead delivery and review progress with you weekly.</p>
               </div>
             </div>
           </div>
@@ -1343,7 +818,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p>Timelines vary based on scope. High-performance corporate websites and landing experiences typically take <strong>2 to 4 weeks</strong>. Custom web applications, CRM workflows, and AI dashboard platforms usually range between <strong>4 to 8 weeks</strong>. We provide precise milestone schedules during Phase 01 so you always know what to expect.</p>
+                <p>Websites typically take 2–4 weeks. Custom applications typically take 4–8 weeks. We agree on milestones during discovery.</p>
               </div>
             </div>
           </div>
@@ -1356,7 +831,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p><strong>Yes, absolutely.</strong> Upon project completion and final milestone handover, 100% of the intellectual property, design assets, source code repositories, and deployment configurations belong to you. We believe in complete transparency with zero vendor lock-in.</p>
+                <p>After final handover, you own the source code, design assets and deployment configuration.</p>
               </div>
             </div>
           </div>
@@ -1369,7 +844,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p>Yes. We routinely build AI layers over existing databases, CRMs, or customer-facing websites. Whether you require an autonomous customer support agent, automated document analysis, smart lead classification, or custom Gemini/OpenAI API integrations, we architect reliable, cost-effective solutions.</p>
+                <p>Yes. We integrate AI with existing websites, CRMs and databases.</p>
               </div>
             </div>
           </div>
@@ -1382,7 +857,7 @@
             </button>
             <div class="faq-content">
               <div class="faq-inner">
-                <p>We provide a private WhatsApp channel directly with our engineering leads, along with weekly video milestone walk-throughs and live staging URLs where you can test features as they are built. You will never have to chase an update.</p>
+                <p>You get a direct WhatsApp channel, weekly demos and a staging site to test.</p>
               </div>
             </div>
           </div>
@@ -1396,15 +871,9 @@
         <div class="contact-grid">
           <!-- Left Column: Contact Narrative & Direct Channels -->
           <div class="contact-narrative reveal">
-            <div class="section-badge">INITIATE COLLABORATION</div>
-            <h2 class="section-title">
-              Your next idea<br>
-              deserves a<br>
-              <em class="luxury-gold-text">flawless build.</em>
-            </h2>
-            <p class="contact-lead-desc">
-              Whether you require a bespoke corporate web presence, a dedicated workflow system, or an intelligent AI platform, we are ready to bring technical mastery to your vision.
-            </p>
+
+            <h2 class="section-title">Start a project</h2>
+            <p class="contact-lead-desc">Tell us what you want to build. An engineer will review your brief within 12 business hours.</p>
 
             <div class="contact-details-list">
               <!-- Channel 1: Email -->
@@ -1453,11 +922,8 @@
               </div>
             </div>
 
-            <!-- Guarantee Strip -->
-            <div class="founder-pledge engineer-pledge">
-              <span class="pledge-icon">✦</span>
-              <p><strong>12-Hour Guarantee:</strong> Our senior engineers review every submission personally and respond with an architectural perspective within 12 business hours.</p>
-            </div>
+
+
           </div>
 
           <!-- Right Column: Interactive Project Inquiry Builder -->
@@ -1466,7 +932,7 @@
               <div class="form-header">
                 <div>
                   <span class="form-badge">PROJECT INITIATION SUITE</span>
-                  <h3 class="form-title">Tell Us About Your Vision</h3>
+                  <h3 class="form-title">Your project brief</h3>
                 </div>
                 <span class="form-step-indicator">Direct Transmission</span>
               </div>
