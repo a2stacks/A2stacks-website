@@ -4,10 +4,10 @@
   const preference = window.matchMedia('(prefers-color-scheme: light)');
   const root = document.documentElement;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  let selectedTheme;
+  let selectedTheme = null;
 
   try {
-    for (const key of ['aa_theme_mode', 'a2stacks_theme', 'aa_theme']) {
+    for (const key of ['a2stacks_theme', 'aa_theme_mode', 'aa_theme']) {
       const storedTheme = localStorage.getItem(key);
       if (storedTheme === 'light' || storedTheme === 'dark') {
         selectedTheme = storedTheme;
@@ -15,37 +15,60 @@
       }
     }
   } catch {
-    // The system preference is still available when browser storage is blocked.
+    // System preference remains active when storage is unavailable.
   }
 
-  function updateBody() {
-    const isLight = root.dataset.theme === 'light';
+  function syncBody(theme) {
+    if (!document.body) return;
+    const isLight = theme === 'light';
     document.body.classList.toggle('light-theme', isLight);
     document.body.classList.toggle('dark-theme', !isLight);
   }
 
-  function applyTheme() {
-    const theme = selectedTheme ?? (preference.matches ? 'light' : 'dark');
-    const isLight = theme === 'light';
-    root.dataset.theme = theme;
-    root.classList.toggle('theme-preload-light', isLight);
-    themeColor?.setAttribute('content', isLight ? '#f6f5f0' : '#050914');
-    if (document.body) updateBody();
-    document.dispatchEvent(new Event('a2stacks-theme-change'));
+  function applyTheme(theme) {
+    const resolved = theme === 'light' || theme === 'dark' ? theme : preference.matches ? 'light' : 'dark';
+    root.dataset.theme = resolved;
+    root.classList.remove('theme-preload-light');
+    if (themeColor) {
+      themeColor.setAttribute('content', resolved === 'light' ? '#faf9f6' : '#0a0e17');
+    }
+    syncBody(resolved);
+    document.dispatchEvent(new CustomEvent('a2stacks-theme-change', { detail: { theme: resolved } }));
   }
 
-  document.addEventListener('DOMContentLoaded', updateBody, { once: true });
-  preference.addEventListener('change', applyTheme);
+  function persistTheme(theme) {
+    try {
+      localStorage.setItem('a2stacks_theme', theme);
+      localStorage.removeItem('aa_theme_mode');
+      localStorage.removeItem('aa_theme');
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => syncBody(root.dataset.theme), { once: true });
+  preference.addEventListener('change', (e) => {
+    if (!selectedTheme) {
+      applyTheme(e.matches ? 'light' : 'dark');
+    }
+  });
+
   window.a2stacksTheme = {
+    get() {
+      return root.dataset.theme === 'light' ? 'light' : 'dark';
+    },
+    set(theme) {
+      selectedTheme = theme === 'light' ? 'light' : 'dark';
+      persistTheme(selectedTheme);
+      applyTheme(selectedTheme);
+    },
     toggle() {
-      selectedTheme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      applyTheme();
-      try {
-        localStorage.setItem('aa_theme_mode', selectedTheme);
-      } catch {
-        // Keep the current page's selection when it cannot be saved.
-      }
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      selectedTheme = next;
+      persistTheme(next);
+      applyTheme(next);
     }
   };
-  applyTheme();
+
+  applyTheme(selectedTheme ?? (preference.matches ? 'light' : 'dark'));
 })();

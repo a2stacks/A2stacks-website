@@ -1,10 +1,9 @@
 /**
- * Navigation, Mobile Drawer, ScrollSpy, Collapsible Mobile Accordions,
- * Back-to-Top, and Live IST Clock / Copyright Year.
+ * Navigation, Accessible Mobile Drawer (Escape + Focus Restoration),
+ * Scroll Progress, ScrollSpy, Back-to-Top, IST Clock & Copyright Year.
  */
 
 export function initNavigation(userActivity, onSectionChange) {
-  // 1. Top Scroll Progress & Sticky Header Elevation
   const scrollProgress = document.getElementById('scrollProgress');
   const siteHeader = document.getElementById('siteHeader');
 
@@ -12,113 +11,116 @@ export function initNavigation(userActivity, onSectionChange) {
     const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     if (scrollProgress && docHeight > 0) {
-      scrollProgress.style.width = `${(scrollTop / docHeight) * 100}%`;
+      scrollProgress.style.width = `${Math.min(100, Math.max(0, (scrollTop / docHeight) * 100))}%`;
     }
     if (siteHeader) {
-      siteHeader.classList.toggle('scrolled', scrollTop > 40);
+      siteHeader.classList.toggle('scrolled', scrollTop > 24);
     }
   }
   window.addEventListener('scroll', updateScrollEffects, { passive: true });
   updateScrollEffects();
 
-  // 2. Mobile Navigation Drawer
+  // Accessible Mobile Navigation Drawer
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const drawerBackdrop = document.getElementById('drawerBackdrop');
   const drawerClose = document.getElementById('drawerClose');
-  const drawerItems = document.querySelectorAll('.drawer-item');
+  const drawerItems = mobileDrawer ? mobileDrawer.querySelectorAll('.drawer-item') : [];
 
-  function openDrawer() {
-    mobileDrawer?.classList.add('open');
-    mobileDrawer?.setAttribute('aria-hidden', 'false');
-    menuToggle?.classList.add('active');
-    menuToggle?.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  function getFocusableInDrawer() {
+    if (!mobileDrawer) return [];
+    return Array.from(mobileDrawer.querySelectorAll('a[href], button:not([disabled])')).filter(
+      (el) => el.offsetParent !== null
+    );
   }
 
-  function closeDrawer() {
-    mobileDrawer?.classList.remove('open');
-    mobileDrawer?.setAttribute('aria-hidden', 'true');
-    menuToggle?.classList.remove('active');
+  function openDrawer() {
+    if (!mobileDrawer) return;
+    mobileDrawer.classList.add('open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    menuToggle?.setAttribute('aria-expanded', 'true');
+    menuToggle?.setAttribute('aria-label', 'Close navigation menu');
+    document.body.classList.add('drawer-open');
+    window.setTimeout(() => drawerClose?.focus(), 60);
+  }
+
+  function closeDrawer(restoreFocus = true) {
+    if (!mobileDrawer || !mobileDrawer.classList.contains('open')) return;
+    mobileDrawer.classList.remove('open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
     menuToggle?.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
+    menuToggle?.setAttribute('aria-label', 'Open navigation menu');
+    document.body.classList.remove('drawer-open');
+    if (restoreFocus) menuToggle?.focus();
   }
 
   menuToggle?.addEventListener('click', () => {
-    mobileDrawer?.classList.contains('open') ? closeDrawer() : openDrawer();
+    mobileDrawer?.classList.contains('open') ? closeDrawer(true) : openDrawer();
   });
-  drawerBackdrop?.addEventListener('click', closeDrawer);
-  drawerClose?.addEventListener('click', closeDrawer);
-  drawerItems.forEach((item) => item.addEventListener('click', closeDrawer));
+  drawerBackdrop?.addEventListener('click', () => closeDrawer(true));
+  drawerClose?.addEventListener('click', () => closeDrawer(true));
+  drawerItems.forEach((item) => item.addEventListener('click', () => closeDrawer(false)));
 
-  // 3. Back to Top
+  document.addEventListener('keydown', (e) => {
+    if (!mobileDrawer?.classList.contains('open')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeDrawer(true);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = getFocusableInDrawer();
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  // Back to Top
   const backToTopBtn = document.getElementById('backToTop');
   backToTopBtn?.addEventListener('click', (e) => {
     e.preventDefault();
-    e.stopPropagation();
     window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
   });
 
-  // 4. Mobile Collapsible Accordions
-  const expandServicesBtn = document.getElementById('expandServicesBtn');
-  const servicesGrid = document.getElementById('servicesGrid');
-  if (expandServicesBtn && servicesGrid) {
-    expandServicesBtn.addEventListener('click', () => {
-      const isExpanded = servicesGrid.classList.toggle('is-expanded');
-      const textSpan = expandServicesBtn.querySelector('span:first-child');
-      const arrowSpan = expandServicesBtn.querySelector('.arrow') || expandServicesBtn.querySelector('span:last-child');
-      if (textSpan) textSpan.textContent = isExpanded ? 'Show Fewer Capabilities' : 'View All 8 Capabilities';
-      if (arrowSpan) arrowSpan.textContent = isExpanded ? '▴' : '▾';
-    });
+  // ScrollSpy for homepage sections
+  const sections = document.querySelectorAll('main section[id]');
+  if (sections.length > 0) {
+    let lastSection = '';
+    window.addEventListener(
+      'scroll',
+      () => {
+        let current = '';
+        const scrollPos = (window.pageYOffset || document.documentElement.scrollTop) + 180;
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          if (scrollPos >= top && scrollPos < top + section.offsetHeight) {
+            current = section.getAttribute('id') || '';
+          }
+        });
+        if (current && current !== lastSection) {
+          lastSection = current;
+          if (userActivity) {
+            userActivity.currentSection = current;
+            userActivity.visitedSections.add(current);
+          }
+          if (typeof onSectionChange === 'function') {
+            onSectionChange(current);
+          }
+        }
+      },
+      { passive: true }
+    );
   }
 
-  const expandProjectsBtn = document.getElementById('expandProjectsBtn');
-  const pipelineSection = document.querySelector('.pipeline-section');
-  if (expandProjectsBtn && pipelineSection) {
-    expandProjectsBtn.addEventListener('click', () => {
-      const isExpanded = pipelineSection.classList.toggle('is-expanded');
-      const textSpan = expandProjectsBtn.querySelector('span:first-child');
-      const arrowSpan = expandProjectsBtn.querySelector('.arrow') || expandProjectsBtn.querySelector('span:last-child');
-      if (textSpan)
-        textSpan.textContent = isExpanded ? 'Collapse Projects' : 'View Full Engineering Portfolio (6 Projects)';
-      if (arrowSpan) arrowSpan.textContent = isExpanded ? '▴' : '▾';
-    });
-  }
-
-  // 5. ScrollSpy
-  const sections = document.querySelectorAll('section[id]');
-  const navItems = document.querySelectorAll('.nav-links .nav-item');
-
-  window.addEventListener(
-    'scroll',
-    () => {
-      let current = '';
-      const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
-
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 160;
-        const sectionHeight = section.offsetHeight;
-        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-          current = section.getAttribute('id') || '';
-        }
-      });
-
-      navItems.forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-      });
-
-      if (current && userActivity) {
-        userActivity.currentSection = current;
-        userActivity.visitedSections.add(current);
-        if (typeof onSectionChange === 'function') {
-          onSectionChange(current);
-        }
-      }
-    },
-    { passive: true }
-  );
-
-  // 6. Live IST Clock & Copyright Year
+  // Live IST Clock & Copyright Year
   const istClock = document.getElementById('istClock');
   const currentYear = document.getElementById('currentYear');
   if (currentYear) {
@@ -137,9 +139,9 @@ export function initNavigation(userActivity, onSectionChange) {
       });
       istClock.textContent = `${formatter.format(new Date())} IST`;
     } catch {
-      istClock.textContent = 'ODISHA (IST)';
+      istClock.textContent = 'Odisha (IST)';
     }
   }
   updateISTClock();
-  setInterval(updateISTClock, 1000);
+  if (istClock) setInterval(updateISTClock, 1000);
 }
