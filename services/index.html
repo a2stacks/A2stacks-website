@@ -149,12 +149,40 @@
 <!-- @end:drawer -->
 
   <main id="main-content">
-    <section class="subpage-hero"><div class="container">
-      <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Engineering Services</nav>
-      <h1 class="subpage-title">Engineering Services</h1>
+    <section class="subpage-hero">
+      <!-- @partial:hero-contours -->
+<div class="hero-contours" aria-hidden="true">
+  <svg viewBox="0 0 1440 720" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
+    <defs><path id="hero-wave" d="M-60 590 C350 420 470 890 860 420 S1300 20 1510 270"/></defs>
+    <g>
+      <use href="#hero-wave" transform="translate(0 -96)"/><use href="#hero-wave" transform="translate(0 -80)"/>
+      <use href="#hero-wave" transform="translate(0 -64)"/><use href="#hero-wave" transform="translate(0 -48)"/>
+      <use href="#hero-wave" transform="translate(0 -32)"/><use href="#hero-wave" transform="translate(0 -16)"/>
+      <use href="#hero-wave" transform="translate(0 0)"/><use href="#hero-wave" transform="translate(0 16)"/>
+      <use href="#hero-wave" transform="translate(0 32)"/><use href="#hero-wave" transform="translate(0 48)"/>
+      <use href="#hero-wave" transform="translate(0 64)"/><use href="#hero-wave" transform="translate(0 80)"/>
+    </g>
+  </svg>
+</div>
+<!-- @end:hero-contours -->
+      <div class="container">
+      <nav class="subpage-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <span>Engineering Services</span></nav>
+      <span class="section-eyebrow">Capabilities Directory</span>
+      <h1 class="subpage-title">Engineering <span class="accent-italic">Services</span></h1>
       <p class="subpage-lead">Explore website development, enterprise systems, Android apps and applied AI. Choose a capability to see the work involved or discuss your project.</p>
+      <div class="subpage-cta-row">
+        <a href="/#contact" class="button button-primary">
+          <span>Start a Project</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="/case-studies" class="button button-secondary">
+          <span>Explore Case Studies</span>
+        </a>
+      </div>
     </div></section>
-    <section class="subpage-section"><div class="container"><h2 class="section-title">What we build</h2>
+    <section class="subpage-section"><div class="container">
+      <span class="section-eyebrow">Core Offerings</span>
+      <h2 class="section-title">What we <span class="accent-italic">build.</span></h2>
         <div class="filter-bar" data-filter-bar data-filter-target="#servicesCatalogGrid .service-card" data-filter-status="servicesFilterStatus">
           <div class="filter-pills" role="group" aria-label="Filter engineering capabilities">
             <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All Capabilities</button>
@@ -181,7 +209,7 @@
             </p>
             <div class="tag-cloud">
               <span class="tag">Bespoke Design</span>
-              <span class="tag">Sub-Second Load</span>
+              <span class="tag">Fast Page Loads</span>
               <span class="tag">SEO Optimized</span>
               <span class="tag">Modern UI/UX</span>
             </div>
@@ -388,6 +416,16 @@
           </article>
         </div>
 
+        <div class="subpage-cta-banner">
+          <div>
+            <h3>Ready to scope your build?</h3>
+            <p>Speak directly with our senior leads for timelines, architecture options, and clear deliverables.</p>
+          </div>
+          <a href="/#contact" class="button button-primary">
+            <span>Schedule Consultation</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
     </div></section>
   </main>
 

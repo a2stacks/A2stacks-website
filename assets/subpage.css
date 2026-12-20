@@ -7,7 +7,27 @@
   position: relative;
   padding: clamp(3rem, 6vw, 4.75rem) 0 clamp(2.5rem, 5vw, 3.75rem);
   border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
   background-image: var(--hero-radial);
+  overflow: hidden;
+}
+
+.subpage-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 96%);
+  pointer-events: none;
+}
+
+.subpage-hero > .container {
+  position: relative;
+  z-index: var(--z-base);
 }
 
 .subpage-breadcrumb {
@@ -61,9 +81,19 @@
   align-items: center;
 }
 
+.subpage-card .subpage-cta-row {
+  margin-top: var(--space-5);
+}
+
 .subpage-section {
+  position: relative;
   padding: clamp(3rem, 6vw, 4.75rem) 0;
   border-bottom: 1px solid var(--border-subtle);
+  background-image: var(--section-glow);
+}
+
+.subpage-section:nth-of-type(even) {
+  background-color: var(--bg-subtle);
 }
 
 .subpage-section > .container > .section-title {
@@ -278,6 +308,33 @@
 
 .case-engineer-badge strong {
   color: var(--text-primary);
+}
+
+.subpage-cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  margin-top: var(--space-8);
+}
+
+.subpage-cta-banner h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.subpage-cta-banner p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  max-width: 56ch;
 }
 
 @media (max-width: 900px) {

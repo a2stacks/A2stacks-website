@@ -127,6 +127,21 @@
 
   <main id="main-content">
     <section class="subpage-hero">
+      <!-- @partial:hero-contours -->
+<div class="hero-contours" aria-hidden="true">
+  <svg viewBox="0 0 1440 720" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
+    <defs><path id="hero-wave" d="M-60 590 C350 420 470 890 860 420 S1300 20 1510 270"/></defs>
+    <g>
+      <use href="#hero-wave" transform="translate(0 -96)"/><use href="#hero-wave" transform="translate(0 -80)"/>
+      <use href="#hero-wave" transform="translate(0 -64)"/><use href="#hero-wave" transform="translate(0 -48)"/>
+      <use href="#hero-wave" transform="translate(0 -32)"/><use href="#hero-wave" transform="translate(0 -16)"/>
+      <use href="#hero-wave" transform="translate(0 0)"/><use href="#hero-wave" transform="translate(0 16)"/>
+      <use href="#hero-wave" transform="translate(0 32)"/><use href="#hero-wave" transform="translate(0 48)"/>
+      <use href="#hero-wave" transform="translate(0 64)"/><use href="#hero-wave" transform="translate(0 80)"/>
+    </g>
+  </svg>
+</div>
+<!-- @end:hero-contours -->
       <div class="container">
         <nav class="subpage-breadcrumb" aria-label="Breadcrumb">
           <a href="/">Home</a> <span>/</span> <span>Privacy Policy</span>
@@ -141,22 +156,22 @@
       <div class="container">
         <div class="subpage-grid-2">
           <article class="subpage-card">
-            <span class="subpage-card-num">01 // INFORMATION WE COLLECT</span>
+            <span class="subpage-card-num">01 · INFORMATION WE COLLECT</span>
             <h3>Project Inquiry Details</h3>
             <p>When you submit a project brief on our website, we collect only the information you voluntarily provide: your name or organization, email address, phone/WhatsApp number, required service, estimated scope, and project description.</p>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">02 // HOW WE USE DATA</span>
+            <span class="subpage-card-num">02 · HOW WE USE DATA</span>
             <h3>Strictly for Project Communication</h3>
             <p>We use your contact details solely to evaluate your technical requirements, prepare quotations or architectural proposals, and communicate with you via email or WhatsApp. We never sell, rent, or trade your data to third-party marketers.</p>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">03 // PROCESSING, STORAGE &amp; SECURITY</span>
+            <span class="subpage-card-num">03 · PROCESSING, STORAGE &amp; SECURITY</span>
             <h3>Minimal Browser Storage &amp; Inquiry Delivery</h3>
             <p>We do not use advertising cookies or third-party tracking pixels. We store only your Light/Dark theme preference locally in your browser (<code>localStorage</code>). Cloudflare Turnstile processes browser and network signals for spam prevention. Our Vercel API temporarily counts requests in Upstash Redis using a keyed hash of your IP address. We store submitted briefs and notification status in Supabase PostgreSQL. Our server sends team notifications through Resend or, if configured, Web3Forms. When you open a manual email or WhatsApp draft, your chosen app receives the details you entered. You must send the draft yourself.</p>
           </article>
           <article class="subpage-card">
-            <span class="subpage-card-num">04 // DATA RIGHTS &amp; CONTACT</span>
+            <span class="subpage-card-num">04 · DATA RIGHTS &amp; CONTACT</span>
             <h3>Access, Correction &amp; Deletion</h3>
             <p>You may request access to, correction of, or deletion of any inquiry data you have shared with us at any time by emailing <a href="mailto:info@a2stacks.com" class="text-link">info@a2stacks.com</a> or messaging +91 79789 91323.</p>
           </article>

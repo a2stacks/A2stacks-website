@@ -6,6 +6,7 @@ const loadPartial = (name) => fs.readFileSync(path.resolve('partials', name), 'u
 const partials = {
   header: loadPartial('header.html'),
   drawer: loadPartial('drawer.html'),
+  'hero-contours': loadPartial('hero-contours.html'),
   footer: loadPartial('footer.html'),
   chatbot: loadPartial('chatbot.html'),
   'mobile-dock': loadPartial('mobile-dock.html')

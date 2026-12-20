@@ -48,8 +48,8 @@ Audited via source inspection and headless Chromium rendering across all 13 publ
 - **Safe CSS Minifier Fix**: Updated `scripts/build-css.mjs` to preserve mandatory whitespace around `+` and `-` operators inside `calc(...)` expressions (preventing broken `bottom: calc(...)` rules on mobile).
 - **Bundle Size Reduction**:
   - `assets/style.min.css`: `187.1 KB` -> `81.0 KB` raw (`140.9 KB` -> `65.3 KB` minified, **-53.7%**)
-  - `assets/subpage.min.css`: `8.1 KB` -> `5.8 KB` raw (`6.0 KB` -> `4.6 KB` minified, **-23.3%**)
-- **Build-Time Static Partials**: Added `scripts/build-layout.mjs` and `partials/{header,drawer,footer,mobile-dock,chatbot}.html`, compiling identical static semantic navigation, active `aria-current="page"` indicators, theme toggles, mobile drawers, and footers (including `info@a2stacks.com`, `inquiry@a2stacks.com`, `career@a2stacks.com`, social profiles, Privacy Policy, Terms of Service, IST clock) into all 13 HTML pages with zero JS injection.
+  - `assets/subpage.min.css`: `8.1 KB` -> `7.2 KB` raw (`6.0 KB` -> `5.8 KB` minified, **-3.3%** after adding homepage grid & alternating section parity)
+- **Build-Time Static Partials**: Added `scripts/build-layout.mjs` and `partials/{header,drawer,hero-contours,footer,mobile-dock,chatbot}.html`, compiling identical static semantic navigation, active `aria-current="page"` indicators, theme toggles, mobile drawers, hero contour backdrops, and footers (including `info@a2stacks.com`, `inquiry@a2stacks.com`, `career@a2stacks.com`, social profiles, Privacy Policy, Terms of Service, IST clock) into all 13 HTML pages with zero JS injection.
 
 ---
 
@@ -78,7 +78,7 @@ Stored in-repo under `docs/screenshots/baseline/` and `docs/screenshots/after/`:
 - `assets/css/tokens.css`
 - `assets/js/stack.js`
 - `assets/photos/cadlab-home.jpg`
-- `partials/header.html`, `partials/drawer.html`, `partials/footer.html`, `partials/mobile-dock.html`, `partials/chatbot.html`
+- `partials/header.html`, `partials/drawer.html`, `partials/hero-contours.html`, `partials/footer.html`, `partials/mobile-dock.html`, `partials/chatbot.html`
 - `scripts/build-layout.mjs`
 - `tests/phase2.spec.mjs`
 - `docs/PHASE_2_ANTIGRAVITY_IMPLEMENTATION.md`
@@ -135,7 +135,7 @@ Note: Full manual screen-reader (NVDA/VoiceOver) testing and `axe-core` CLI audi
 
 ## 8. Performance Measurements
 
-| CSS payload reduced | `146.9 KB` -> `69.9 KB` minified (`style.min.css` + `subpage.min.css`, **-52.4%** overall). |
+| CSS payload reduced | `146.9 KB` -> `71.1 KB` minified (`style.min.css` + `subpage.min.css`, **-51.6%** overall). |
 - Google Fonts reduced from 4 font families to 2 (`Playfair Display` + `Plus Jakarta Sans`).
 - Eliminated full-viewport continuous `requestAnimationFrame` background particle canvas, custom cursor tracking loop, and hero terminal typing/counter loops; replaced with an intersection-and-visibility-gated 3D A² assembly canvas (`#assembly`) that pauses cleanly off-screen or under `prefers-reduced-motion`.
 - **Note**: Live mobile Lighthouse scores (90+ / 95+ targets, LCP/CLS) could not be measured inside the offline sandbox and should be measured against the Vercel preview deployment URL after pushing.
