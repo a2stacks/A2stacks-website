@@ -1,9 +1,19 @@
 /**
- * A2Stacks Guided Assistant — Context-Aware UI, Speech Bubble,
- * Form Entity Extraction & XSS-Safe Message Rendering.
+ * A2Stacks Guided Assistant — Rule-Based Context Guide,
+ * Verified Form Autofill & XSS-Safe Message Rendering.
  */
 
-import { WHATSAPP_NUMBER, CONTACT_EMAIL, formatSafeBotText, findBotReply } from './config.js';
+import {
+  WHATSAPP_NUMBER,
+  ALLOWED_SERVICES,
+  extractAutofillEntities,
+  buildSafeContactRedirectUrl,
+  validateInquiryData,
+  formatWhatsAppBrief,
+  formatSafeBotText,
+  findBotReply
+} from './config.js';
+import { trackConversion } from './analytics.js';
 import { showToast } from './contact.js';
 
 export function initChatbot(userActivity, contactApi) {
@@ -22,35 +32,39 @@ export function initChatbot(userActivity, contactApi) {
   const chatChips = document.querySelectorAll('.chat-chip');
 
   const sectionAdvisorData = {
-    hero: { emoji: '👋', text: "Hello! Looking to engineer an ambitious website, CRM, or AI system? Let's talk!" },
+    hero: {
+      emoji: '👋',
+      text: 'Looking for a business website, CRM portal, or AI workflow? Ask me about scope or pricing!'
+    },
     about: {
       emoji: '💡',
-      text: 'Wondering what makes our independent studio different? Ask me why direct engineer access matters!'
+      text: 'Curious how direct engineer collaboration works at A2Stacks? Ask our rule-based studio guide!'
     },
-    services: { emoji: '⚡', text: 'Exploring our 8 core capabilities? Ask me which architecture fits your business!' },
+    services: { emoji: '⚡', text: 'Exploring capabilities? Ask which option matches your operational workflow!' },
     work: {
       emoji: '🚀',
-      text: 'Reviewing CADLAB? Ask me about its clean responsive architecture and live deployment!'
+      text: 'Reviewing CADLAB? Ask me about its architecture or project attribution!'
     },
-    process: { emoji: '🛠', text: 'Curious how our 4-phase execution blueprint guarantees timely delivery?' },
-    founders: {
-      emoji: '🤝',
-      text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.'
+    pricing: {
+      emoji: '₹',
+      text: 'Business Websites start at ₹5,999. Ask for transparent engagement model details!'
     },
+    process: { emoji: '🛠', text: 'Want to see our 4-phase scope, staging, and 30-day warranty process?' },
     engineers: {
       emoji: '🤝',
-      text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.'
+      text: 'Meet Asutosh Sahu & Ananta Kishore Swain—ask about their engineering work.'
     },
-    faq: { emoji: '❓', text: 'Got questions about code ownership, timelines, or pricing? I have the answers!' },
+    faq: { emoji: '❓', text: 'Questions on IP ownership, pricing, or timelines? Ask me directly!' },
     contact: {
       emoji: '✨',
-      text: 'Ready to discuss your project? I can help you draft your brief or connect on WhatsApp!'
+      text: 'Ready to start? Tell me your project goals and I can help pre-fill the inquiry form!'
     }
   };
 
   let currentAdvisorSection = 'hero';
   let isBubbleDismissed = false;
   let isChatOpen = false;
+  let lastExtractedContext = null;
 
   function triggerMascotWave() {
     if (!wavingArm) return;
@@ -84,56 +98,53 @@ export function initChatbot(userActivity, contactApi) {
       (userActivity?.serviceInterests?.length > 0
         ? userActivity.serviceInterests[userActivity.serviceInterests.length - 1]
         : null);
+    const hasFormOnPage = Boolean(document.getElementById('contactForm'));
 
     if (lastService) {
       return {
-        text: `👋 I noticed you were exploring **${lastService}**!\nWe engineer custom high-performance builds with clean architecture, zero monthly per-seat SaaS lock-in, and 100% source code ownership.\n\nTell me your requirements or say *"autofill form"* and I will prepare your project brief right now!`,
+        text: `I noticed you were looking at **${lastService}**.\n\nShare your requirements here—if the project form is on this page, I can pre-fill matching details, or open WhatsApp for a direct engineering chat.`,
         actions: [
-          { label: '⚡ Auto-fill Form for This', action: 'service', value: lastService },
-          { label: '💬 Direct WhatsApp', action: 'whatsapp', isWa: true },
-          { label: '🚀 View CADLAB Work', action: 'scroll', value: '#work' }
+          {
+            label: hasFormOnPage ? 'Pre-fill Service in Form' : 'Open Form with Service',
+            action: 'service',
+            value: lastService
+          },
+          { label: 'View Pricing', action: 'navigate', value: '/pricing' },
+          { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
         ]
       };
     }
+
     if (sec === 'services') {
       return {
-        text: `⚡ You are currently exploring our **Capabilities & Services**!\nAre you looking for a bespoke website, custom CRM/ERP workflow, or autonomous AI integrations?\n\nYou can chat with me or say *"my name is..., email..., phone..."* and I will automatically populate our project form on this page for you!`,
+        text: `You are browsing our **Capabilities & Services**.\n\nBusiness Websites start at **₹5,999** (scope-dependent final quotation), and CRM, ERP, AI, and Android systems are quoted to scope.`,
         actions: [
-          { label: '🌐 Website Architecture', action: 'service', value: 'Website design & development' },
-          { label: '📊 Custom CRM / ERP', action: 'service', value: 'Custom CRM system' },
-          { label: '🤖 Autonomous AI Agents', action: 'service', value: 'AI chatbot' },
-          { label: '📱 Android Applications', action: 'service', value: 'Android application' }
+          { label: 'Website Architecture', action: 'service', value: 'Website design & development' },
+          { label: 'Custom CRM / ERP', action: 'service', value: 'Custom CRM system' },
+          { label: 'AI Assistants', action: 'service', value: 'AI chatbot' },
+          { label: 'View Pricing', action: 'navigate', value: '/pricing' }
         ]
       };
     }
+
     if (sec === 'work') {
       return {
-        text: `🚀 Reviewing our **CADLAB** flagship case study?\nWe built CADLAB's corporate web presence with clean responsive layouts and modern typography.\n\nWould you like a similar digital footprint for your brand?`,
+        text: `Reviewing **CADLAB** ([cadlab.co.in](https://cadlab.co.in))?\n\nBuilt cleanly from scratch for clear corporate positioning and mobile responsiveness. Would you like a similar web presence or custom system?`,
         actions: [
           { label: 'Inspect CADLAB Live ↗', action: 'cadlab' },
-          { label: '✍️ Request Similar Build', action: 'scroll', value: '#contact' },
-          { label: '💬 Chat on WhatsApp', action: 'whatsapp', isWa: true }
+          { label: 'Request Similar Build', action: 'service', value: 'Website design & development' },
+          { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
         ]
       };
     }
-    if (sec === 'founders' || sec === 'engineers') {
-      return {
-        text: `🤝 Meet our senior engineers: **Asutosh Sahu** (Lead Software Architect & Head of Engineering) and **Ananta Kishore Swain** (Lead AI & Systems Engineer).\n\nWhen you partner with A2Stacks Technologies, you collaborate directly with senior technical leads from day one — zero junior account managers.\n\nReady to discuss your technical architecture?`,
-        actions: [
-          { label: 'Book Kickoff Call 💬', action: 'whatsapp', isWa: true },
-          { label: '✍️ Submit Project Brief', action: 'scroll', value: '#contact' },
-          { label: "Ananta's GitHub ↗", action: 'link', value: 'https://github.com/ananta12-d' },
-          { label: "Asutosh's GitHub ↗", action: 'link', value: 'https://github.com/Asutosh-0/' }
-        ]
-      };
-    }
+
     return {
-      text: `Hello! I am the **A2Stacks Guided Assistant** — here to help you navigate our engineering studio led by **Asutosh Sahu** & **Ananta Kishore Swain**.\n\nI can point you to our technical capabilities, answer common project questions, or **help pre-fill your project inquiry form** from what you type here!\n\nHow can I help with your project today?`,
+      text: `Hello! I am the **A2Stacks Guided Assistant**—a rule-based studio guide for projects led by **Asutosh Sahu** & **Ananta Kishore Swain**.\n\nI can answer questions about services and pricing (**Business Websites starting at ₹5,999**), or help prepare your project brief.`,
       actions: [
-        { label: '⚡ Explore Capabilities', action: 'scroll', value: '#services' },
-        { label: '🚀 CADLAB Case Study', action: 'scroll', value: '#work' },
-        { label: '👤 Senior Engineers', action: 'scroll', value: '#engineers' },
-        { label: '💬 Chat on WhatsApp', action: 'whatsapp', isWa: true }
+        { label: 'View Pricing', action: 'navigate', value: '/pricing' },
+        { label: 'Explore Services', action: 'scroll', value: '#services' },
+        { label: 'Request a Quote', action: 'scroll', value: '#contact' },
+        { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
       ]
     };
   }
@@ -162,59 +173,32 @@ export function initChatbot(userActivity, contactApi) {
   }
 
   function parseAndAutofillForm(text) {
-    const lower = text.toLowerCase();
-    const isAutofillIntent =
-      lower.includes('autofill') ||
-      lower.includes('fill') ||
-      lower.includes('my name is') ||
-      lower.includes('i am ') ||
-      lower.includes("i'm ") ||
-      lower.includes('contact me') ||
-      (lower.includes('@') &&
-        (lower.includes('need') || lower.includes('want') || lower.includes('project') || lower.includes('build')));
+    const entities = extractAutofillEntities(text);
+    if (!entities) return null;
 
-    if (!isAutofillIntent) return null;
+    lastExtractedContext = { ...entities };
+    const contactForm = document.getElementById('contactForm');
+    if (!contactForm) {
+      return { hasForm: false, entities, filledFields: [] };
+    }
 
-    const entities = {};
     const filledFields = [];
-
-    const nameMatch = text.match(
-      /(?:my name is|i am|i'm|name[:\s]+)\s*([a-zA-Z\s]{2,35}?)(?=,|\.|and|email|phone|call|number|for|looking|need|want|$)/i
-    );
-    if (nameMatch?.[1]) entities.name = nameMatch[1].trim();
-
-    const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/i);
-    if (emailMatch?.[1]) entities.email = emailMatch[1].trim();
-
-    const phoneMatch = text.match(/(?:\+91[\s-]?)?([6-9]\d{9}|\d{10,12})/);
-    if (phoneMatch?.[0]) entities.phone = phoneMatch[0].trim();
-
-    if (lower.includes('website') || lower.includes('web design') || lower.includes('landing'))
-      entities.service = 'Website design & development';
-    else if (lower.includes('portfolio')) entities.service = 'Portfolio website';
-    else if (lower.includes('crm')) entities.service = 'Custom CRM system';
-    else if (lower.includes('dashboard') || lower.includes('analytics')) entities.service = 'AI-integrated dashboard';
-    else if (lower.includes('chatbot') || lower.includes('ai agent') || lower.includes('bot'))
-      entities.service = 'AI chatbot';
-    else if (lower.includes('android') || lower.includes('mobile app')) entities.service = 'Android application';
-    else if (lower.includes('software') || lower.includes('erp')) entities.service = 'Web software';
-
-    if (lower.includes('enterprise')) entities.budget = 'Enterprise Scale';
-    else if (lower.includes('growth') || lower.includes('custom tier')) entities.budget = 'Growth / Custom';
-    else if (lower.includes('starter') || lower.includes('mvp')) entities.budget = 'Starter / MVP';
-
-    entities.message = text.length > 25 ? text : 'Client submitted project brief via A2Stacks Guided Assistant.';
-
     const setField = (id, val, label) => {
       const el = document.getElementById(id);
-      if (el && val) {
-        el.value = val;
-        el.style.borderColor = '#10b981';
-        setTimeout(() => {
-          el.style.borderColor = '';
-        }, 2500);
-        filledFields.push(label);
+      if (!el || !val) return false;
+      if (id === 'userService' && !Array.from(el.options || []).some((o) => o.value === val)) {
+        return false;
       }
+      el.value = val;
+      el.removeAttribute('aria-invalid');
+      document.getElementById(`${id}-error`)?.remove();
+      el.removeAttribute('aria-errormessage');
+      el.style.borderColor = '#10b981';
+      setTimeout(() => {
+        el.style.borderColor = '';
+      }, 2500);
+      filledFields.push(label);
+      return true;
     };
 
     if (entities.name) setField('userName', entities.name, 'Name');
@@ -222,26 +206,38 @@ export function initChatbot(userActivity, contactApi) {
     if (entities.phone) setField('userPhone', entities.phone, 'Phone');
     if (entities.service) setField('userService', entities.service, 'Service');
     if (entities.message) setField('userMessage', entities.message, 'Overview');
+
     if (entities.budget) {
-      document.querySelectorAll('.budget-pill').forEach((p) => {
-        p.classList.toggle('active', p.getAttribute('data-budget') === entities.budget);
-      });
+      const budgetPills = document.querySelectorAll('.budget-pill');
       const bInput = document.getElementById('budgetInput');
-      if (bInput) bInput.value = entities.budget;
-      filledFields.push('Budget Tier');
+      if (budgetPills.length > 0 && bInput) {
+        let matched = false;
+        budgetPills.forEach((p) => {
+          const isMatch = p.getAttribute('data-budget') === entities.budget;
+          if (isMatch) matched = true;
+          p.classList.toggle('active', isMatch);
+          p.setAttribute('aria-pressed', String(isMatch));
+        });
+        if (matched) {
+          bInput.value = entities.budget;
+          filledFields.push('Budget Tier');
+        }
+      }
     }
 
-    return filledFields.length > 0 ? { entities, filledFields } : null;
+    return { hasForm: true, entities, filledFields };
   }
 
   function handleActionClick(actionType, value) {
-    if (actionType === 'scroll' && value) {
+    if (actionType === 'navigate' && value) {
+      window.location.href = value;
+    } else if (actionType === 'scroll' && value) {
       const target = document.querySelector(value);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth' });
         if (window.innerWidth <= 768) closeChatWindow(false);
       } else {
-        window.location.href = `/${value}`;
+        window.location.href = value.startsWith('#') ? `/${value}` : value;
       }
     } else if (actionType === 'view_form') {
       const contactEl = document.getElementById('contact');
@@ -249,44 +245,89 @@ export function initChatbot(userActivity, contactApi) {
         contactEl.scrollIntoView({ behavior: 'smooth' });
         if (window.innerWidth <= 768) closeChatWindow(false);
       } else {
-        window.location.href = '/#contact';
+        const svc = lastExtractedContext?.service || '';
+        window.location.href = buildSafeContactRedirectUrl(svc);
       }
     } else if (actionType === 'transmit_whatsapp') {
-      contactApi?.sendViaWhatsApp(contactApi.getFormData());
-      appendMessage('bot', '📲 **Opening WhatsApp!** Your structured project brief is ready.');
-    } else if (actionType === 'transmit_email') {
-      if (document.getElementById('contactForm')) {
-        contactApi?.sendViaEmail(contactApi.getFormData());
-        appendMessage('bot', `✉️ **Submitting Inquiry!** Checking delivery to **${CONTACT_EMAIL}**.`);
+      const hasForm = Boolean(document.getElementById('contactForm'));
+      if (hasForm && contactApi?.sendViaWhatsApp) {
+        contactApi.sendViaWhatsApp(contactApi.getFormData());
+        appendMessage(
+          'bot',
+          'WhatsApp brief draft is ready below. Review the message and click **Open WhatsApp** to send it when ready.'
+        );
       } else {
-        window.location.href = '/#contact';
+        const waText = formatWhatsAppBrief(lastExtractedContext || {});
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
+        trackConversion('whatsapp_click', {
+          service: lastExtractedContext?.service || 'General',
+          channel: 'assistant_draft'
+        });
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        appendMessage(
+          'bot',
+          'Opened WhatsApp in a new tab with your draft details. Review and send the message there whenever ready.'
+        );
+      }
+    } else if (actionType === 'transmit_email') {
+      const formEl = document.getElementById('contactForm');
+      if (!formEl || !contactApi?.sendViaEmail) {
+        const svc = lastExtractedContext?.service || '';
+        window.location.href = buildSafeContactRedirectUrl(svc);
+        return;
+      }
+      const data = contactApi.getFormData();
+      const serviceSelect = document.getElementById('userService');
+      const validationError = validateInquiryData(data, {
+        hasServiceSelect: Boolean(serviceSelect),
+        serviceSelected: Boolean(serviceSelect && serviceSelect.value)
+      });
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+      contactApi.sendViaEmail(data);
+      if (validationError) {
+        appendMessage(
+          'bot',
+          `Before submitting, please fix the highlighted field in the form (**${validationError.error}**).`
+        );
+      } else {
+        appendMessage(
+          'bot',
+          `Proceeding to security verification in the form below. Confirmation for **${CONTACT_TARGET_LABEL()}** will appear once storage is verified.`
+        );
       }
     } else if (actionType === 'service' && value) {
       const serviceSelect = document.getElementById('userService');
-      if (serviceSelect) {
+      if (serviceSelect && ALLOWED_SERVICES.includes(value)) {
         serviceSelect.value = value;
         serviceSelect.style.borderColor = 'var(--accent-gold)';
         setTimeout(() => {
           serviceSelect.style.borderColor = '';
         }, 2500);
+        trackConversion('service_select', { service: value, section: 'assistant' });
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        showToast(`Selected "${value}" in Project Form!`, '⚡');
+        showToast(`Selected "${value}" in Project Form`, '⚡');
         if (window.innerWidth <= 768) closeChatWindow(false);
       } else {
-        window.location.href = `/?service=${encodeURIComponent(value)}#contact`;
+        window.location.href = buildSafeContactRedirectUrl(value);
       }
     } else if (actionType === 'whatsapp') {
       const msg = encodeURIComponent(
-        'Hello a2stacks technologies, I was chatting with your assistant and would like to discuss a project.'
+        'Hello a2stacks technologies, I was reviewing your website and would like to discuss a project.'
       );
+      trackConversion('whatsapp_click', { section: userActivity?.currentSection || 'assistant', channel: 'assistant' });
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
     } else if (actionType === 'cadlab') {
+      trackConversion('case_study_view', { case_study: 'cadlab_live', section: 'assistant' }, 'cs_cadlab_live');
       window.open('https://cadlab.co.in', '_blank', 'noopener,noreferrer');
     } else if (actionType === 'link' && value) {
       window.open(value, '_blank', 'noopener,noreferrer');
     } else if (actionType === 'query' && value) {
       handleUserSubmit(value);
     }
+  }
+
+  function CONTACT_TARGET_LABEL() {
+    return 'A2Stacks Inquiry Storage';
   }
 
   function appendMessage(sender, text, actions = []) {
@@ -360,28 +401,51 @@ export function initChatbot(userActivity, contactApi) {
       document.getElementById('botTypingIndicator')?.remove();
       const autofillResult = parseAndAutofillForm(text);
       if (autofillResult) {
-        const { entities, filledFields } = autofillResult;
+        const { hasForm, entities, filledFields } = autofillResult;
+        if (!hasForm) {
+          const detectedService = entities.service ? ` (**${entities.service}**)` : '';
+          appendMessage(
+            'bot',
+            `The full project inquiry form is on the homepage, so no fields were populated on this page.\n\nYou can jump straight to the homepage inquiry form${detectedService} or open a WhatsApp draft directly—your personal details are never placed in URLs.`,
+            [
+              { label: 'Go to Inquiry Form', action: 'view_form' },
+              { label: 'Open WhatsApp Draft', action: 'transmit_whatsapp', isWa: true }
+            ]
+          );
+          return;
+        }
+
+        if (filledFields.length === 0) {
+          appendMessage(
+            'bot',
+            'I could not match specific form fields from that message. Scroll down to complete your inquiry details directly or ask about services and pricing.',
+            [{ label: 'Open Inquiry Form', action: 'view_form' }]
+          );
+          return;
+        }
+
         const replyMsg =
-          `✅ **I've automatically pre-filled the Project Initiation Form for you!**\n\n**Captured Details:**\n` +
+          `**Populated matching fields in the Project Inquiry Form:**\n\n` +
           `• **Fields Populated**: ${filledFields.join(', ')}\n` +
-          (entities.name ? `• **Name**: ${entities.name}\n` : '') +
-          (entities.email ? `• **Email**: ${entities.email}\n` : '') +
-          (entities.phone ? `• **Phone**: ${entities.phone}\n` : '') +
-          (entities.service ? `• **Capability**: ${entities.service}\n` : '') +
-          `\nHow would you like to send this brief to our senior engineers?`;
+          (entities.name && filledFields.includes('Name') ? `• **Name**: ${entities.name}\n` : '') +
+          (entities.email && filledFields.includes('Email') ? `• **Email**: ${entities.email}\n` : '') +
+          (entities.phone && filledFields.includes('Phone') ? `• **Phone**: ${entities.phone}\n` : '') +
+          (entities.service && filledFields.includes('Service') ? `• **Capability**: ${entities.service}\n` : '') +
+          (entities.budget && filledFields.includes('Budget Tier') ? `• **Budget Tier**: ${entities.budget}\n` : '') +
+          `\nPlease review the form before submitting or prepare a WhatsApp draft.`;
 
         appendMessage('bot', replyMsg, [
-          { label: '📲 Send via WhatsApp', action: 'transmit_whatsapp', isWa: true },
-          { label: '✉️ Send via Email', action: 'transmit_email' },
-          { label: '👀 Inspect Filled Form', action: 'view_form' }
+          { label: 'Open WhatsApp Draft', action: 'transmit_whatsapp', isWa: true },
+          { label: 'Validate & Submit Form', action: 'transmit_email' },
+          { label: 'Inspect Form', action: 'view_form' }
         ]);
-        showToast('Assistant pre-filled your project brief!', '✨');
+        showToast(`Populated ${filledFields.length} form field(s)`, '✨');
         return;
       }
 
       const botResponse = findBotReply(text);
       appendMessage('bot', botResponse.reply, botResponse.actions);
-    }, 550);
+    }, 450);
   }
 
   function initChatConversation() {
@@ -430,6 +494,7 @@ export function initChatbot(userActivity, contactApi) {
 
   chatResetBtn?.addEventListener('click', () => {
     if (userActivity) userActivity.hasInteractedWithBot = false;
+    lastExtractedContext = null;
     initChatConversation();
   });
 

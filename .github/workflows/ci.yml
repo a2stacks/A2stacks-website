@@ -25,6 +25,7 @@ jobs:
 
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run check:links
       - name: Run unit tests
         run: npm test
 

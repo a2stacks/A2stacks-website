@@ -6,6 +6,7 @@
 import {
   CONTACT_EMAIL,
   WHATSAPP_NUMBER,
+  resolvePlanToService,
   validateInquiryData,
   buildMailtoFallback,
   formatWhatsAppBrief
@@ -46,12 +47,26 @@ export function initContact() {
     if (contactFallback) contactFallback.hidden = true;
   }
 
-  // Service pre-fill from query string or service cards
-  const requestedService = new URLSearchParams(location.search).get('service');
+  // Service pre-fill from query string (?service= or ?plan=) or service cards
+  const searchParams = new URLSearchParams(location.search);
+  const requestedService = searchParams.get('service') || resolvePlanToService(searchParams.get('plan'));
   const serviceSelect = document.getElementById('userService');
   if (serviceSelect && Array.from(serviceSelect.options).some((o) => o.value === requestedService)) {
     serviceSelect.value = requestedService;
   }
+
+  let hasTrackedFormStart = false;
+  function markFormStarted(target) {
+    if (hasTrackedFormStart || !target || target.name === 'botcheck') return;
+    hasTrackedFormStart = true;
+    trackConversion('contact_form_start', { section: 'contact' }, 'contact_form_start');
+  }
+
+  serviceSelect?.addEventListener('change', () => {
+    if (serviceSelect.value) {
+      trackConversion('service_select', { service: serviceSelect.value, section: 'contact_form' });
+    }
+  });
 
   document.querySelectorAll('[data-select-service]').forEach((link) => {
     link.addEventListener('click', function () {
@@ -74,7 +89,11 @@ export function initContact() {
     document.getElementById(field.id + '-error')?.remove();
     field.removeAttribute('aria-errormessage');
   }
-  contactForm?.addEventListener('input', (e) => clearFieldError(e.target));
+  contactForm?.addEventListener('input', (e) => {
+    clearFieldError(e.target);
+    markFormStarted(e.target);
+  });
+  contactForm?.addEventListener('change', (e) => markFormStarted(e.target));
 
   // Budget pills
   const budgetPills = document.querySelectorAll('.budget-pill');
@@ -210,9 +229,10 @@ export function initContact() {
 
   function sendViaWhatsApp(data) {
     if (formStatusPanel && !busy) formStatusPanel.hidden = true;
-    trackConversion('whatsapp_brief_open', {
+    trackConversion('whatsapp_click', {
       service: data?.service || 'General',
-      budget: data?.budget || 'TBD'
+      budget: data?.budget || 'TBD',
+      channel: 'whatsapp'
     });
     const waText = formatWhatsAppBrief(data);
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`;
@@ -377,8 +397,16 @@ export function initContact() {
         }
         if (contactDraft) contactDraft.hidden = true;
         fallbackMailtoLink.removeAttribute('href');
-        setFormStatus('success', 'Inquiry Received', 'Your project brief is saved. No need to send it again.');
-        trackConversion('inquiry_success', { service: data.service, budget: data.budget, channel: 'email' });
+        setFormStatus(
+          'success',
+          'Inquiry Received',
+          'Your project brief is saved. No need to send it again—our engineers aim to reply within 12 business hours.'
+        );
+        trackConversion(
+          'inquiry_success',
+          { service: data.service, budget: data.budget, channel: 'email' },
+          pending?.key || snapshot
+        );
         return;
       }
       const wait = Number(response.headers.get('Retry-After')) || 60;
@@ -395,7 +423,12 @@ export function initContact() {
                   ? ['Temporarily unavailable', 'Please retry shortly.']
                   : ['Submission failed', 'We could not confirm receipt. Please retry.'];
       setFormStatus('error', ...reason, draft);
-      trackConversion('inquiry_failure', { service: data.service, budget: data.budget, channel: 'email' });
+      trackConversion('inquiry_failure', {
+        service: data.service,
+        budget: data.budget,
+        channel: 'email',
+        status: String(response.status)
+      });
     } catch {
       setFormStatus(
         'error',
@@ -403,6 +436,12 @@ export function initContact() {
         'Receipt could not be confirmed. Your details are preserved. Please retry.',
         draft
       );
+      trackConversion('inquiry_failure', {
+        service: data.service,
+        budget: data.budget,
+        channel: 'email',
+        status: 'network_error'
+      });
     } finally {
       if (attempted) resetVerification();
       busy = false;

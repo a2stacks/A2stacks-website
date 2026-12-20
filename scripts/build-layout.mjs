@@ -15,6 +15,7 @@ const partials = {
 const pages = [
   { file: 'index.html', active: 'home', isHome: true },
   { file: 'services/index.html', active: 'services', isHome: false },
+  { file: 'pricing/index.html', active: 'pricing', isHome: false },
   { file: 'case-studies/index.html', active: 'cases', isHome: false },
   { file: 'insights/index.html', active: 'insights', isHome: false },
   { file: 'careers/index.html', active: 'careers', isHome: false },
@@ -29,7 +30,7 @@ const pages = [
 ];
 
 function renderPartial(template, page) {
-  const keys = ['HOME', 'SERVICES', 'CASES', 'INSIGHTS', 'CAREERS'];
+  const keys = ['HOME', 'SERVICES', 'PRICING', 'CASES', 'INSIGHTS', 'CAREERS'];
   let out = template
     .replaceAll('{{HOME_HREF}}', page.isHome ? '#siteHeader' : '/')
     .replaceAll('{{CONTACT_HREF}}', page.isHome ? '#contact' : '/#contact');
