@@ -79,7 +79,8 @@ export function initNavigation(userActivity, onSectionChange) {
       const isExpanded = pipelineSection.classList.toggle('is-expanded');
       const textSpan = expandProjectsBtn.querySelector('span:first-child');
       const arrowSpan = expandProjectsBtn.querySelector('.arrow') || expandProjectsBtn.querySelector('span:last-child');
-      if (textSpan) textSpan.textContent = isExpanded ? 'Collapse Projects' : 'View Full Engineering Portfolio (6 Projects)';
+      if (textSpan)
+        textSpan.textContent = isExpanded ? 'Collapse Projects' : 'View Full Engineering Portfolio (6 Projects)';
       if (arrowSpan) arrowSpan.textContent = isExpanded ? '▴' : '▾';
     });
   }

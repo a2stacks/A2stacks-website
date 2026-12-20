@@ -3,12 +3,7 @@
  * Form Entity Extraction & XSS-Safe Message Rendering.
  */
 
-import {
-  WHATSAPP_NUMBER,
-  CONTACT_EMAIL,
-  formatSafeBotText,
-  findBotReply
-} from './config.js';
+import { WHATSAPP_NUMBER, CONTACT_EMAIL, formatSafeBotText, findBotReply } from './config.js';
 import { showToast } from './contact.js';
 
 export function initChatbot(userActivity, contactApi) {
@@ -28,14 +23,29 @@ export function initChatbot(userActivity, contactApi) {
 
   const sectionAdvisorData = {
     hero: { emoji: '👋', text: "Hello! Looking to engineer an ambitious website, CRM, or AI system? Let's talk!" },
-    about: { emoji: '💡', text: 'Wondering what makes our independent studio different? Ask me why direct engineer access matters!' },
+    about: {
+      emoji: '💡',
+      text: 'Wondering what makes our independent studio different? Ask me why direct engineer access matters!'
+    },
     services: { emoji: '⚡', text: 'Exploring our 8 core capabilities? Ask me which architecture fits your business!' },
-    work: { emoji: '🚀', text: 'Reviewing CADLAB? Ask me about its clean responsive architecture and live deployment!' },
+    work: {
+      emoji: '🚀',
+      text: 'Reviewing CADLAB? Ask me about its clean responsive architecture and live deployment!'
+    },
     process: { emoji: '🛠', text: 'Curious how our 4-phase execution blueprint guarantees timely delivery?' },
-    founders: { emoji: '🤝', text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.' },
-    engineers: { emoji: '🤝', text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.' },
+    founders: {
+      emoji: '🤝',
+      text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.'
+    },
+    engineers: {
+      emoji: '🤝',
+      text: 'Meet Asutosh Sahu & Ananta Kishore Swain! Ask me about their technical backgrounds and engineering roles.'
+    },
     faq: { emoji: '❓', text: 'Got questions about code ownership, timelines, or pricing? I have the answers!' },
-    contact: { emoji: '✨', text: 'Ready to discuss your project? I can help you draft your brief or connect on WhatsApp!' }
+    contact: {
+      emoji: '✨',
+      text: 'Ready to discuss your project? I can help you draft your brief or connect on WhatsApp!'
+    }
   };
 
   let currentAdvisorSection = 'hero';
@@ -71,7 +81,9 @@ export function initChatbot(userActivity, contactApi) {
     const sec = userActivity?.currentSection || 'hero';
     const lastService =
       userActivity?.lastCardClicked ||
-      (userActivity?.serviceInterests?.length > 0 ? userActivity.serviceInterests[userActivity.serviceInterests.length - 1] : null);
+      (userActivity?.serviceInterests?.length > 0
+        ? userActivity.serviceInterests[userActivity.serviceInterests.length - 1]
+        : null);
 
     if (lastService) {
       return {
@@ -154,15 +166,17 @@ export function initChatbot(userActivity, contactApi) {
       lower.includes('i am ') ||
       lower.includes("i'm ") ||
       lower.includes('contact me') ||
-      (lower.includes('@') && (lower.includes('need') || lower.includes('want') || lower.includes('project') || lower.includes('build')));
+      (lower.includes('@') &&
+        (lower.includes('need') || lower.includes('want') || lower.includes('project') || lower.includes('build')));
 
     if (!isAutofillIntent) return null;
 
     const entities = {};
     const filledFields = [];
 
-    const nameMatch =
-      text.match(/(?:my name is|i am|i'm|name[:\s]+)\s*([a-zA-Z\s]{2,35}?)(?=,|\.|and|email|phone|call|number|for|looking|need|want|$)/i);
+    const nameMatch = text.match(
+      /(?:my name is|i am|i'm|name[:\s]+)\s*([a-zA-Z\s]{2,35}?)(?=,|\.|and|email|phone|call|number|for|looking|need|want|$)/i
+    );
     if (nameMatch?.[1]) entities.name = nameMatch[1].trim();
 
     const emailMatch = text.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/i);
@@ -171,11 +185,13 @@ export function initChatbot(userActivity, contactApi) {
     const phoneMatch = text.match(/(?:\+91[\s-]?)?([6-9]\d{9}|\d{10,12})/);
     if (phoneMatch?.[0]) entities.phone = phoneMatch[0].trim();
 
-    if (lower.includes('website') || lower.includes('web design') || lower.includes('landing')) entities.service = 'Website design & development';
+    if (lower.includes('website') || lower.includes('web design') || lower.includes('landing'))
+      entities.service = 'Website design & development';
     else if (lower.includes('portfolio')) entities.service = 'Portfolio website';
     else if (lower.includes('crm')) entities.service = 'Custom CRM system';
     else if (lower.includes('dashboard') || lower.includes('analytics')) entities.service = 'AI-integrated dashboard';
-    else if (lower.includes('chatbot') || lower.includes('ai agent') || lower.includes('bot')) entities.service = 'AI chatbot';
+    else if (lower.includes('chatbot') || lower.includes('ai agent') || lower.includes('bot'))
+      entities.service = 'AI chatbot';
     else if (lower.includes('android') || lower.includes('mobile app')) entities.service = 'Android application';
     else if (lower.includes('software') || lower.includes('erp')) entities.service = 'Web software';
 
@@ -241,7 +257,9 @@ export function initChatbot(userActivity, contactApi) {
       showToast(`Selected "${value}" in Project Form!`, '⚡');
       if (window.innerWidth <= 520) closeChatWindow();
     } else if (actionType === 'whatsapp') {
-      const msg = encodeURIComponent('Hello a2stacks technologies, I was chatting with your assistant and would like to discuss a project.');
+      const msg = encodeURIComponent(
+        'Hello a2stacks technologies, I was chatting with your assistant and would like to discuss a project.'
+      );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
     } else if (actionType === 'cadlab') {
       window.open('https://cadlab.co.in', '_blank', 'noopener,noreferrer');

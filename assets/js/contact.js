@@ -1,12 +1,11 @@
 /**
  * Contact Form Transmission Suite, Toast Notifications, Budget Pills,
- * Service Pre-fill, Web3Forms / Vercel API Submission & WhatsApp Briefs.
+ * Service Pre-fill, Vercel API Submission & WhatsApp Briefs.
  */
 
 import {
   CONTACT_EMAIL,
   WHATSAPP_NUMBER,
-  WEB3FORMS_ACCESS_KEY,
   validateInquiryData,
   buildMailtoFallback,
   formatWhatsAppBrief
@@ -113,9 +112,14 @@ export function initContact() {
 
   const formLoadedAt = Date.now();
   let lastSuccessfulSubmitAt = 0;
-  let lastPendingPayload = null;
+  let pending,
+    busy = false,
+    widget,
+    token = '',
+    loading = false;
 
   function setDispatchChannel(channel) {
+    if (busy) return;
     if (dispatchChannelInput) dispatchChannelInput.value = channel;
     const isWa = channel === 'whatsapp';
     chooseEmailBtn?.classList.toggle('active', !isWa);
@@ -138,7 +142,8 @@ export function initContact() {
     if (formStatusTitle) formStatusTitle.textContent = title;
     if (formStatusMessage) formStatusMessage.textContent = message;
     if (formStatusActions) formStatusActions.hidden = state !== 'error';
-    if (fallbackMailtoLink && mailtoUrl) fallbackMailtoLink.href = mailtoUrl;
+    if (fallbackMailtoLink && state === 'error')
+      fallbackMailtoLink.href = mailtoUrl || buildMailtoFallback(getFormData());
     formStatusPanel.hidden = false;
   }
 
@@ -192,6 +197,7 @@ export function initContact() {
   });
 
   function sendViaWhatsApp(data) {
+    if (formStatusPanel && !busy) formStatusPanel.hidden = true;
     trackConversion('whatsapp_brief_open', {
       service: data?.service || 'General',
       budget: data?.budget || 'TBD'
@@ -201,31 +207,84 @@ export function initContact() {
     openContactDraft({ text: waText, url: waUrl, label: 'Open WhatsApp' });
   }
 
-  async function submitToWeb3Forms(data) {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `Project Brief: ${data.name} // A2Stacks Technologies`,
-        from_name: 'A2Stacks Website',
-        name: data.name,
-        email: data.email,
-        phone: data.phone || 'Not specified',
-        service: data.service,
-        budget: data.budget,
-        message: data.message,
-        botcheck: data.botcheck
-      })
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || !json.success) {
-      throw new Error(json.message || `Submission rejected (${res.status})`);
-    }
-    return json;
+  function verificationError() {
+    token = '';
+    if (!busy && !formStatusPanel?.classList.contains('is-success') && dispatchChannelInput?.value === 'email')
+      setFormStatus(
+        'error',
+        'Security verification unavailable',
+        'Retry verification or open a draft and send it yourself.',
+        buildMailtoFallback(getFormData())
+      );
+    return true;
   }
-
+  async function prepare() {
+    if (loading || widget !== undefined) return;
+    loading = true;
+    try {
+      const response = await fetch('/api/inquiry-config', { signal: AbortSignal.timeout(6000) });
+      const { siteKey } = await response.json();
+      if (!response.ok || !siteKey) throw Error();
+      if (!window.turnstile)
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          const timer = setTimeout(() => {
+            script.remove();
+            reject();
+          }, 8000);
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.onload = () => {
+            clearTimeout(timer);
+            resolve();
+          };
+          script.onerror = () => {
+            clearTimeout(timer);
+            script.remove();
+            reject();
+          };
+          document.head.append(script);
+        });
+      widget = window.turnstile.render('#verification', {
+        sitekey: siteKey,
+        action: 'inquiry',
+        size: 'flexible',
+        callback: (value) => {
+          token = value;
+        },
+        'expired-callback': () => {
+          token = '';
+          if (!busy) resetVerification();
+        },
+        'error-callback': verificationError,
+        'timeout-callback': verificationError
+      });
+    } catch {
+      verificationError();
+    } finally {
+      loading = false;
+    }
+  }
+  function resetVerification() {
+    token = '';
+    if (widget !== undefined) {
+      try {
+        window.turnstile.reset(widget);
+      } catch {
+        widget = undefined;
+        document.getElementById('verification').replaceChildren();
+      }
+    }
+  }
+  contactForm?.addEventListener(
+    'focusin',
+    () => {
+      if (dispatchChannelInput.value === 'email') prepare();
+    },
+    { once: true }
+  );
   async function sendViaEmail(data) {
+    if (busy) return;
+    setFormStatus('loading', 'Checking your details', 'Please wait.');
     const sel = document.getElementById('userService');
     const validationError = validateInquiryData(data, {
       formLoadedAt,
@@ -246,72 +305,84 @@ export function initContact() {
       return;
     }
 
-    lastPendingPayload = data;
-    trackConversion('inquiry_attempt', { service: data.service, budget: data.budget, channel: 'email' });
-    const mailtoUrl = buildMailtoFallback(data);
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitBtnText) submitBtnText.textContent = 'Sending Inquiry...';
-    setFormStatus('loading', 'Transmitting Inquiry...', 'Validating and delivering your project brief to our engineering team.');
-
+    data = { ...data, channel: 'email' };
+    const snapshot = JSON.stringify(data);
+    const draft = buildMailtoFallback(data);
+    busy = true;
+    submitBtn.disabled = true;
+    retrySubmitBtn.disabled = true;
+    let attempted = false;
     try {
-      let delivered = false;
-      let serverFallbackNeeded = false;
-
-      try {
-        const apiRes = await fetch('/api/inquiries', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data)
-        });
-        const apiJson = await apiRes.json().catch(() => ({}));
-        if (apiRes.ok && apiJson.ok) {
-          delivered = true;
-        } else if (apiRes.status === 404 || (apiRes.status === 503 && apiJson.code === 'SERVER_EMAIL_NOT_CONFIGURED')) {
-          serverFallbackNeeded = true;
-        } else {
-          throw new Error(apiJson.error || `Server error (${apiRes.status})`);
+      if (!token) {
+        setFormStatus('loading', 'Security verification', 'Loading verification...');
+        if (widget !== undefined) resetVerification();
+        await prepare();
+        if (!token) {
+          setFormStatus(
+            'error',
+            'Security verification required',
+            'Complete the security check and retry, or send an email draft yourself.',
+            draft
+          );
+          return;
         }
-      } catch (apiErr) {
-        if (apiErr.name === 'TypeError') serverFallbackNeeded = true;
-        else if (!serverFallbackNeeded) throw apiErr;
       }
-
-      if (!delivered && serverFallbackNeeded) {
-        if (!WEB3FORMS_ACCESS_KEY) throw new Error('No inquiry delivery endpoint is currently configured.');
-        await submitToWeb3Forms(data);
-        delivered = true;
+      if (pending?.snapshot !== snapshot) pending = { snapshot, key: crypto.randomUUID() };
+      attempted = true;
+      trackConversion('inquiry_attempt', { service: data.service, budget: data.budget, channel: 'email' });
+      submitBtnText.textContent = 'Sending Inquiry...';
+      setFormStatus('loading', 'Sending inquiry', 'Waiting for confirmation...');
+      const response = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': pending.key },
+        signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({ ...data, turnstileToken: token })
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.ok && result?.ok === true && result.stored === true) {
+        lastSuccessfulSubmitAt = Date.now();
+        pending = null;
+        if (JSON.stringify(getFormData()) === snapshot) {
+          contactForm.reset();
+          budgetPills.forEach((p, i) => p.classList.toggle('active', i === 0));
+          budgetInput.value = 'Starter / MVP';
+        }
+        if (contactDraft) contactDraft.hidden = true;
+        fallbackMailtoLink.removeAttribute('href');
+        setFormStatus('success', 'Inquiry Received', 'Your project brief is saved. No need to send it again.');
+        trackConversion('inquiry_success', { service: data.service, budget: data.budget, channel: 'email' });
+        return;
       }
-
-      if (!delivered) throw new Error('Inquiry could not be confirmed by the delivery service.');
-
-      lastSuccessfulSubmitAt = Date.now();
-      lastPendingPayload = null;
-      trackConversion('inquiry_success', { service: data.service, budget: data.budget, channel: 'email' });
-      contactForm?.reset();
-      if (contactDraft) contactDraft.hidden = true;
-      setFormStatus(
-        'success',
-        'Inquiry Received',
-        `Thank you, ${data.name}. Your brief has been delivered to our senior engineers. Expect a response within 12 business hours.`
-      );
-      showToast('Inquiry received! Our engineers will respond within 12 business hours.', '✓');
-    } catch (err) {
+      const wait = Number(response.headers.get('Retry-After')) || 60;
+      const reason =
+        response.status === 429
+          ? ['Too many requests', 'Retry in ' + wait + ' seconds.']
+          : response.status === 403
+            ? ['Security verification failed', 'Complete a fresh security check and retry.']
+            : response.status === 422
+              ? ['Check your details', 'Please check your email, phone number and project details.']
+              : response.status === 409
+                ? ['Submission conflict', 'This submission reference was already used. Contact us before resending.']
+                : response.status >= 500
+                  ? ['Temporarily unavailable', 'Please retry shortly.']
+                  : ['Submission failed', 'We could not confirm receipt. Please retry.'];
+      setFormStatus('error', ...reason, draft);
       trackConversion('inquiry_failure', { service: data.service, budget: data.budget, channel: 'email' });
+    } catch {
       setFormStatus(
         'error',
-        'Delivery Failed — Please Retry',
-        `${err.message || 'Network or service error occurred.'} Your details are preserved above—click Retry Submission or open your email app.`,
-        mailtoUrl
+        'Temporarily unavailable',
+        'Receipt could not be confirmed. Your details are preserved. Please retry.',
+        draft
       );
-      showToast('Inquiry delivery failed. You can retry or send via email app.', '⚠');
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitBtnText) {
-        submitBtnText.textContent = dispatchChannelInput?.value === 'whatsapp' ? 'Send via WhatsApp' : 'Send Project Inquiry';
-      }
+      if (attempted) resetVerification();
+      busy = false;
+      submitBtn.disabled = false;
+      retrySubmitBtn.disabled = false;
+      setDispatchChannel(dispatchChannelInput.value);
     }
   }
-
   chooseEmailBtn?.addEventListener('click', () => setDispatchChannel('email'));
   chooseWhatsAppBtn?.addEventListener('click', () => setDispatchChannel('whatsapp'));
 
@@ -328,9 +399,15 @@ export function initContact() {
     sendViaWhatsApp(getFormData());
   });
 
+  fallbackMailtoLink?.addEventListener('click', () => {
+    fallbackMailtoLink.href = buildMailtoFallback(getFormData());
+  });
   retrySubmitBtn?.addEventListener('click', () => {
-    const payload = lastPendingPayload || getFormData();
-    if (payload) sendViaEmail(payload);
+    const payload = getFormData();
+    if (payload) {
+      setDispatchChannel('email');
+      contactForm.requestSubmit();
+    }
   });
 
   return { setDispatchChannel, getFormData, sendViaWhatsApp, sendViaEmail };

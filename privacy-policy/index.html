@@ -65,7 +65,7 @@
           <article class="subpage-card">
             <span class="subpage-card-num">03 // PROCESSING, STORAGE &amp; SECURITY</span>
             <h3>Minimal Browser Storage &amp; Inquiry Delivery</h3>
-            <p>We do not use advertising cookies or third-party tracking pixels. We store only your Light/Dark theme preference locally in your browser (<code>localStorage</code>). Project form submissions are validated and protected by temporary IP-based rate limiting to prevent automated spam, and are delivered to <strong>a2stacksofficial@gmail.com</strong> via our Vercel API (<code>/api/inquiries</code>), Web3Forms, and/or Resend, with optional encrypted storage in Supabase PostgreSQL.</p>
+            <p>We do not use advertising cookies or third-party tracking pixels. We store only your Light/Dark theme preference locally in your browser (<code>localStorage</code>). Cloudflare Turnstile processes browser and network signals for spam prevention. Our Vercel API temporarily counts requests in Upstash Redis using a keyed hash of your IP address. We store submitted briefs and notification status in Supabase PostgreSQL. Our server sends team notifications through Resend or, if configured, Web3Forms. When you open a manual email or WhatsApp draft, your chosen app receives the details you entered. You must send the draft yourself.</p>
           </article>
           <article class="subpage-card">
             <span class="subpage-card-num">04 // DATA RIGHTS &amp; CONTACT</span>

@@ -1676,13 +1676,13 @@
               </div>
 
               <form class="interactive-form" id="contactForm" method="post">
-                <!-- Anti-spam honeypot for Web3Forms -->
+                <!-- Anti-spam honeypot -->
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display: none;" aria-hidden="true">
                 <!-- Name Field -->
                 <div class="form-group">
                   <label for="userName">YOUR NAME / ORGANIZATION <span class="required">*</span></label>
                   <div class="input-wrap">
-                    <input type="text" id="userName" name="name" placeholder="e.g. Asutosh Sahu or Company Name" required autocomplete="name">
+                    <input type="text" id="userName" maxlength="120" name="name" placeholder="e.g. Asutosh Sahu or Company Name" required autocomplete="name">
                   </div>
                 </div>
 
@@ -1691,13 +1691,13 @@
                   <div class="form-group">
                     <label for="userEmail">EMAIL ADDRESS <span class="required">*</span></label>
                     <div class="input-wrap">
-                      <input type="email" id="userEmail" name="email" placeholder="you@company.com" required autocomplete="email">
+                      <input type="email" id="userEmail" maxlength="254" name="email" placeholder="you@company.com" required autocomplete="email">
                     </div>
                   </div>
                   <div class="form-group">
                     <label for="userPhone">WHATSAPP / PHONE</label>
                     <div class="input-wrap">
-                      <input type="tel" id="userPhone" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
+                      <input type="tel" id="userPhone" maxlength="30" name="phone" placeholder="+91 00000 00000" autocomplete="tel">
                     </div>
                   </div>
                 </div>
@@ -1737,7 +1737,7 @@
                 <div class="form-group">
                   <label for="userMessage">PROJECT OVERVIEW &amp; GOALS <span class="required">*</span></label>
                   <div class="input-wrap">
-                    <textarea id="userMessage" name="message" rows="4" placeholder="Briefly describe your goals, required features, timeline expectations, or links to references..." required></textarea>
+                    <textarea id="userMessage" maxlength="4000" name="message" rows="4" placeholder="Briefly describe your goals, required features, timeline expectations, or links to references..." required></textarea>
                   </div>
                 </div>
 
@@ -1759,7 +1759,7 @@
                   <input type="hidden" name="dispatch_channel" id="dispatchChannelInput" value="email">
                 </div>
 
-                <!-- Form Action Buttons -->
+                <div id="verification" aria-label="Security verification" role="group"></div>
                 <div class="form-submit-row">
                   <button type="submit" class="button button-gold form-submit-btn" id="submitBtn">
                     <span id="submitBtnText">Send Project Inquiry</span>
@@ -1783,7 +1783,7 @@
                   <p id="formStatusMessage"></p>
                   <div class="form-status-actions" id="formStatusActions" hidden>
                     <button type="button" class="button button-gold" id="retrySubmitBtn">Retry Submission</button>
-                    <a id="fallbackMailtoLink" class="button button-secondary" style="text-decoration:none;">Open Email App</a>
+                    <a id="fallbackMailtoLink" class="button button-secondary" style="text-decoration:none;">Open email draft (send it yourself)</a>
                   </div>
                 </div>
                 <div class="contact-draft" id="contactDraft" hidden>

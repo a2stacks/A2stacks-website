@@ -22,7 +22,11 @@ export function trackConversion(eventName, metadata = {}) {
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('a2stacks:conversion', { detail: payload }));
     if (typeof window.va === 'function') {
-      window.va('event', { name: payload.event, data: safeMeta });
+      try {
+        window.va('event', { name: payload.event, data: safeMeta });
+      } catch {
+        /* Analytics must never affect delivery. */
+      }
     }
   }
 

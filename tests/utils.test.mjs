@@ -33,11 +33,31 @@ test('formatSafeBotText blocks javascript: URLs', () => {
 
 test('validateInquiryData rejects invalid inputs and rapid spam', () => {
   const now = 10000;
-  assert.equal(validateInquiryData({ name: 'A', email: 'a@b.com', message: 'Long enough message' }, { now })?.field, 'userName');
-  assert.equal(validateInquiryData({ name: 'Ananta', email: 'bad', message: 'Long enough message' }, { now })?.field, 'userEmail');
-  assert.equal(validateInquiryData({ name: 'Ananta', email: 'a@b.com', message: 'short' }, { now })?.field, 'userMessage');
-  assert.ok(validateInquiryData({ name: 'Ananta', email: 'a@b.com', message: 'Long enough message' }, { formLoadedAt: 9000, now })?.error);
-  assert.equal(validateInquiryData({ name: 'Ananta', email: 'a@b.com', message: 'Long enough message' }, { formLoadedAt: 1000, now }), null);
+  assert.equal(
+    validateInquiryData({ name: 'A', email: 'a@b.com', message: 'Long enough message' }, { now })?.field,
+    'userName'
+  );
+  assert.equal(
+    validateInquiryData({ name: 'Ananta', email: 'bad', message: 'Long enough message' }, { now })?.field,
+    'userEmail'
+  );
+  assert.equal(
+    validateInquiryData({ name: 'Ananta', email: 'a@b.com', message: 'short' }, { now })?.field,
+    'userMessage'
+  );
+  assert.ok(
+    validateInquiryData(
+      { name: 'Ananta', email: 'a@b.com', message: 'Long enough message' },
+      { formLoadedAt: 9000, now }
+    )?.error
+  );
+  assert.equal(
+    validateInquiryData(
+      { name: 'Ananta', email: 'a@b.com', message: 'Long enough message' },
+      { formLoadedAt: 1000, now }
+    ),
+    null
+  );
 });
 
 test('formatWhatsAppBrief returns clean greeting when empty and structured brief when populated', () => {

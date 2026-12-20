@@ -4,8 +4,7 @@
  */
 
 export function initAnimations() {
-  const prefersReducedMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Background Constellation Canvas (paused on < 768px, hidden tabs, or reduced-motion)
   const canvas = document.getElementById('bgCanvas');
@@ -59,7 +58,9 @@ export function initAnimations() {
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         const isLight = document.body.classList.contains('light-theme');
         if (isLight) {
-          ctx.fillStyle = this.isGold ? `rgba(184, 134, 45, ${this.alpha * 0.75})` : `rgba(2, 132, 199, ${this.alpha * 0.7})`;
+          ctx.fillStyle = this.isGold
+            ? `rgba(184, 134, 45, ${this.alpha * 0.75})`
+            : `rgba(2, 132, 199, ${this.alpha * 0.7})`;
           ctx.shadowColor = this.isGold ? 'rgba(184, 134, 45, 0.3)' : 'rgba(2, 132, 199, 0.3)';
         } else {
           ctx.fillStyle = this.isGold ? `rgba(217, 181, 109, ${this.alpha})` : `rgba(56, 189, 248, ${this.alpha})`;
@@ -152,7 +153,10 @@ export function initAnimations() {
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
   if (cursorDot && cursorRing && !prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+    let mouseX = -100,
+      mouseY = -100,
+      ringX = -100,
+      ringY = -100;
     let cursorRaf = null;
     function animateRing() {
       ringX += (mouseX - ringX) * 0.16;
@@ -172,16 +176,18 @@ export function initAnimations() {
       cursorDot.style.top = `${mouseY}px`;
       if (!cursorRaf) cursorRaf = requestAnimationFrame(animateRing);
     });
-    document.querySelectorAll('a, button, .service-card, .founder-card, .faq-trigger, input, select, textarea').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        cursorRing.classList.add('hover-active');
-        cursorDot.classList.add('hover-active');
+    document
+      .querySelectorAll('a, button, .service-card, .founder-card, .faq-trigger, input, select, textarea')
+      .forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          cursorRing.classList.add('hover-active');
+          cursorDot.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorRing.classList.remove('hover-active');
+          cursorDot.classList.remove('hover-active');
+        });
       });
-      el.addEventListener('mouseleave', () => {
-        cursorRing.classList.remove('hover-active');
-        cursorDot.classList.remove('hover-active');
-      });
-    });
   }
 
   // 3. Hero Interactive 3D Tech Console
@@ -190,29 +196,65 @@ export function initAnimations() {
   const codeSnippets = {
     architecture: [
       { ln: '01', html: '<span class="code-comment">// A2Stacks Core Architecture Engine</span>' },
-      { ln: '02', html: '<span class="code-keyword">import</span> { <span class="code-fn">PerformanceCore</span>, <span class="code-fn">EdgeDeploy</span> } <span class="code-keyword">from</span> <span class="code-str">"@a2stacks/sdk"</span>;' },
-      { ln: '03', html: '<span class="code-keyword">export async function</span> <span class="code-fn">architectSystem</span>(clientVision) {' },
-      { ln: '04', html: '  <span class="code-keyword">const</span> stack = <span class="code-keyword">await</span> <span class="code-fn">PerformanceCore</span>.init({ latency: <span class="code-str">"&lt; 25ms"</span> });' },
-      { ln: '05', html: '  <span class="code-keyword">return</span> stack.deploy({ ownership: <span class="code-str">"100% Client IP"</span> });' },
+      {
+        ln: '02',
+        html: '<span class="code-keyword">import</span> { <span class="code-fn">PerformanceCore</span>, <span class="code-fn">EdgeDeploy</span> } <span class="code-keyword">from</span> <span class="code-str">"@a2stacks/sdk"</span>;'
+      },
+      {
+        ln: '03',
+        html: '<span class="code-keyword">export async function</span> <span class="code-fn">architectSystem</span>(clientVision) {'
+      },
+      {
+        ln: '04',
+        html: '  <span class="code-keyword">const</span> stack = <span class="code-keyword">await</span> <span class="code-fn">PerformanceCore</span>.init({ latency: <span class="code-str">"&lt; 25ms"</span> });'
+      },
+      {
+        ln: '05',
+        html: '  <span class="code-keyword">return</span> stack.deploy({ ownership: <span class="code-str">"100% Client IP"</span> });'
+      },
       { ln: '06', html: '}' },
       { ln: '07', html: '<span class="code-comment">// Status: Production Ready // Zero Bloat</span>' }
     ],
     ai_agent: [
       { ln: '01', html: '<span class="code-comment"># Autonomous Domain AI Agent Workflow</span>' },
-      { ln: '02', html: '<span class="code-keyword">from</span> a2stacks.ai <span class="code-keyword">import</span> NeuralAgent, GeminiEngine' },
-      { ln: '03', html: '<span class="code-keyword">class</span> <span class="code-fn">EnterpriseAgent</span>(NeuralAgent):' },
-      { ln: '04', html: '    <span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self, knowledge_base):' },
+      {
+        ln: '02',
+        html: '<span class="code-keyword">from</span> a2stacks.ai <span class="code-keyword">import</span> NeuralAgent, GeminiEngine'
+      },
+      {
+        ln: '03',
+        html: '<span class="code-keyword">class</span> <span class="code-fn">EnterpriseAgent</span>(NeuralAgent):'
+      },
+      {
+        ln: '04',
+        html: '    <span class="code-keyword">def</span> <span class="code-fn">__init__</span>(self, knowledge_base):'
+      },
       { ln: '05', html: '        self.engine = GeminiEngine(model=<span class="code-str">"custom-finetuned"</span>)' },
       { ln: '06', html: '        self.orchestrate(realtime_sync=<span class="code-keyword">True</span>)' },
-      { ln: '07', html: 'agent = <span class="code-fn">EnterpriseAgent</span>(dataset=<span class="code-str">"crm_vault"</span>)' }
+      {
+        ln: '07',
+        html: 'agent = <span class="code-fn">EnterpriseAgent</span>(dataset=<span class="code-str">"crm_vault"</span>)'
+      }
     ],
     metrics: [
       { ln: '01', html: '<span class="code-comment">// Real-Time Studio Performance Telemetry</span>' },
       { ln: '02', html: '{' },
-      { ln: '03', html: '  <span class="code-keyword">"senior_engineer_engagement"</span>: <span class="code-str">"100% Direct Access"</span>,' },
-      { ln: '04', html: '  <span class="code-keyword">"architecture_standard"</span>: <span class="code-str">"Modular &amp; Maintainable"</span>,' },
-      { ln: '05', html: '  <span class="code-keyword">"code_ownership"</span>: <span class="code-str">"100% Client IP Transfer"</span>,' },
-      { ln: '06', html: '  <span class="code-keyword">"security"</span>: <span class="code-str">"HTTPS / CSP / Zero Lock-in"</span>' },
+      {
+        ln: '03',
+        html: '  <span class="code-keyword">"senior_engineer_engagement"</span>: <span class="code-str">"100% Direct Access"</span>,'
+      },
+      {
+        ln: '04',
+        html: '  <span class="code-keyword">"architecture_standard"</span>: <span class="code-str">"Modular &amp; Maintainable"</span>,'
+      },
+      {
+        ln: '05',
+        html: '  <span class="code-keyword">"code_ownership"</span>: <span class="code-str">"100% Client IP Transfer"</span>,'
+      },
+      {
+        ln: '06',
+        html: '  <span class="code-keyword">"security"</span>: <span class="code-str">"HTTPS / CSP / Zero Lock-in"</span>'
+      },
       { ln: '07', html: '}' }
     ]
   };
@@ -313,7 +355,8 @@ export function initAnimations() {
           stat.textContent = padZero && rounded < 10 ? `0${rounded}` : rounded.toString();
         }
         if (progress < 1) requestAnimationFrame(update);
-        else stat.textContent = isDecimal ? target.toFixed(1) : padZero && target < 10 ? `0${target}` : target.toString();
+        else
+          stat.textContent = isDecimal ? target.toFixed(1) : padZero && target < 10 ? `0${target}` : target.toString();
       })(performance.now());
     });
   }
