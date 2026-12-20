@@ -3,6 +3,10 @@
    ========================================================================== */
 
 @media (max-width: 1120px) {
+  .pricing-grid-home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -26,7 +30,8 @@
   .intro-main-grid,
   .contact-grid,
   .founders-grid,
-  .section-head-split {
+  .section-head-split,
+  .pricing-grid {
     grid-template-columns: 1fr;
   }
 
@@ -136,7 +141,7 @@
   .dispatch-toggle-wrap,
   .metrics-grid,
   .principles-strip,
-  .hero-focus-grid,
+  .pricing-grid-home,
   .footer-top {
     grid-template-columns: 1fr;
   }

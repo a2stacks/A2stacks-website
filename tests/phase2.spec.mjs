@@ -5,6 +5,7 @@ const VIEWPORTS = [320, 360, 390, 430, 768, 1024, 1280, 1440, 1920];
 const ROUTES = [
   '/',
   '/services/',
+  '/pricing/',
   '/case-studies/',
   '/insights/',
   '/careers/',
@@ -37,7 +38,7 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
     }
   });
 
-  test('all 13 routes share consistent header, footer, skip link, theme toggle, and zero errors', async ({ page }) => {
+  test('all 14 routes share consistent header, footer, skip link, theme toggle, and zero errors', async ({ page }) => {
     const errors = [];
     page.on('pageerror', (err) => errors.push(err.message));
 

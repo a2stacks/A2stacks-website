@@ -6,9 +6,14 @@ import {
   validateInquiryData,
   buildMailtoFallback,
   formatWhatsAppBrief,
-  findBotReply
+  findBotReply,
+  resolvePlanToService,
+  buildSafeContactRedirectUrl,
+  sanitizeCampaignParams,
+  extractAutofillEntities,
+  KNOWLEDGE_BASE
 } from '../assets/js/config.js';
-import { trackConversion } from '../assets/js/analytics.js';
+import { trackConversion, resetAnalyticsSessionForTests } from '../assets/js/analytics.js';
 
 test('escapeHtml neutralizes XSS payloads', () => {
   const input = '<img src=x onerror="alert(1)"> & \'test\'';
@@ -86,24 +91,78 @@ test('buildMailtoFallback encodes recipient and subject', () => {
   assert.equal(url.startsWith('mailto:inquiry@a2stacks.com?subject='), true);
 });
 
-test('findBotReply matches domain queries and falls back cleanly', () => {
+test('findBotReply matches domain queries, ₹5,999 pricing, and omits misleading chatbot self-claims', () => {
   const pricing = findBotReply('What is your pricing?');
   assert.equal(pricing.reply.includes('milestone-based pricing'), true);
+  assert.equal(pricing.reply.includes('₹5,999'), true);
+  assert.equal(
+    pricing.actions.some((a) => a.action === 'navigate' && a.value === '/pricing'),
+    true
+  );
+
+  const aiReply = findBotReply('Can you build AI chatbots?');
+  assert.equal(aiReply.reply.toLowerCase().includes('just like me'), false);
+  for (const item of KNOWLEDGE_BASE) {
+    assert.equal(item.reply.toLowerCase().includes('just like me'), false);
+  }
 
   const fallback = findBotReply('completely unrelated xyz123');
   assert.equal(fallback.actions.length > 0, true);
 });
 
-test('trackConversion strips sensitive PII fields', () => {
-  const evt = trackConversion('inquiry_success', {
-    service: 'AI chatbot',
-    name: 'Secret Name',
-    email: 'secret@example.com',
-    message: 'Sensitive project details'
-  });
+test('trackConversion strips sensitive PII fields and deduplicates keyed events', () => {
+  resetAnalyticsSessionForTests();
+  const evt = trackConversion(
+    'inquiry_success',
+    {
+      service: 'AI chatbot',
+      name: 'Secret Name',
+      email: 'secret@example.com',
+      message: 'Sensitive project details',
+      phone: '+919999999999'
+    },
+    'key-123'
+  );
   assert.equal(evt.event, 'inquiry_success');
   assert.equal(evt.service, 'AI chatbot');
   assert.equal('name' in evt, false);
   assert.equal('email' in evt, false);
   assert.equal('message' in evt, false);
+  assert.equal('phone' in evt, false);
+
+  const duplicate = trackConversion('inquiry_success', { service: 'AI chatbot' }, 'key-123');
+  assert.equal(duplicate, null);
+});
+
+test('sanitizeCampaignParams accepts only strict allowlisted UTM values without PII or HTML', () => {
+  const clean = sanitizeCampaignParams(
+    '?utm_source=Instagram&utm_medium=Paid_Social&utm_campaign=Website-5999<script>&email=bad@a.com&ref=https://evil.test'
+  );
+  assert.deepEqual(clean, {
+    utm_source: 'instagram',
+    utm_medium: 'paid_social',
+    utm_campaign: 'website-5999script'
+  });
+  assert.equal('email' in clean, false);
+  assert.equal('ref' in clean, false);
+});
+
+test('buildSafeContactRedirectUrl never embeds PII and allows only verified services or plans', () => {
+  assert.equal(
+    buildSafeContactRedirectUrl('Website design & development', 'business-website'),
+    '/?service=Website+design+%26+development&plan=business-website#contact'
+  );
+  assert.equal(buildSafeContactRedirectUrl('UnknownHack', 'bad-plan'), '/#contact');
+  assert.equal(resolvePlanToService('business-website'), 'Website design & development');
+});
+
+test('extractAutofillEntities extracts contact details and service only on autofill intent', () => {
+  assert.equal(extractAutofillEntities('What is your pricing?'), null);
+  const parsed = extractAutofillEntities(
+    'autofill: my name is Priya Nair, email priya@acme.in, website for growth tier'
+  );
+  assert.equal(parsed.name, 'Priya Nair');
+  assert.equal(parsed.email, 'priya@acme.in');
+  assert.equal(parsed.service, 'Website design & development');
+  assert.equal(parsed.budget, 'Growth / Custom');
 });

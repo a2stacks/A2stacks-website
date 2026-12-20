@@ -7,6 +7,121 @@ export const CONTACT_EMAIL = 'inquiry@a2stacks.com';
 export const CONTACT_PHONE = '+917978991323';
 export const WHATSAPP_NUMBER = '917978991323';
 
+export const ALLOWED_SERVICES = [
+  'Website design & development',
+  'Portfolio website',
+  'Custom CRM system',
+  'AI-integrated dashboard',
+  'AI chatbot',
+  'Web software',
+  'Android application',
+  'Something else'
+];
+
+export const BUDGET_TIERS = ['Starter / MVP', 'Growth / Custom', 'Enterprise Scale', 'Flexible / TBD'];
+
+const PLAN_TO_SERVICE = {
+  'business-website': 'Website design & development',
+  'custom-web-app': 'Web software',
+  'crm-erp': 'Custom CRM system',
+  'ai-android': 'AI chatbot'
+};
+
+export function resolvePlanToService(planSlug) {
+  const key = String(planSlug || '')
+    .trim()
+    .toLowerCase();
+  return PLAN_TO_SERVICE[key] || '';
+}
+
+export function buildSafeContactRedirectUrl(service = '', plan = '') {
+  const params = new URLSearchParams();
+  if (service && ALLOWED_SERVICES.includes(service)) {
+    params.set('service', service);
+  }
+  const cleanPlan = String(plan || '')
+    .trim()
+    .toLowerCase();
+  if (cleanPlan && cleanPlan in PLAN_TO_SERVICE) {
+    params.set('plan', cleanPlan);
+  }
+  const qs = params.toString();
+  return qs ? `/?${qs}#contact` : '/#contact';
+}
+
+export function sanitizeCampaignParams(searchString) {
+  const out = {};
+  const allowedKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  const params = new URLSearchParams(String(searchString || ''));
+  for (const key of allowedKeys) {
+    const raw = params.get(key);
+    if (!raw) continue;
+    const clean = raw
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9_-]/g, '')
+      .slice(0, 40);
+    if (clean) out[key] = clean;
+  }
+  return out;
+}
+
+export function extractAutofillEntities(text) {
+  const raw = String(text || '');
+  const lower = raw.toLowerCase();
+  const isAutofillIntent =
+    lower.includes('autofill') ||
+    lower.includes('fill') ||
+    lower.includes('my name is') ||
+    lower.includes('i am ') ||
+    lower.includes("i'm ") ||
+    lower.includes('contact me') ||
+    (lower.includes('@') &&
+      (lower.includes('need') || lower.includes('want') || lower.includes('project') || lower.includes('build')));
+
+  if (!isAutofillIntent) return null;
+
+  const entities = {};
+
+  const nameMatch = raw.match(
+    /(?:my name is|i am|i'm|name[:\s]+)\s*([a-zA-Z\s]{2,35}?)(?=,|\.|and|email|phone|call|number|for|looking|need|want|$)/i
+  );
+  if (nameMatch?.[1]) entities.name = nameMatch[1].trim();
+
+  const emailMatch = raw.match(/([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9_-]+)/i);
+  if (emailMatch?.[1]) entities.email = emailMatch[1].trim();
+
+  const phoneMatch = raw.match(/(?:\+91[\s-]?)?([6-9]\d{9}|\d{10,12})/);
+  if (phoneMatch?.[0]) entities.phone = phoneMatch[0].trim();
+
+  if (lower.includes('website') || lower.includes('web design') || lower.includes('landing')) {
+    entities.service = 'Website design & development';
+  } else if (lower.includes('portfolio')) {
+    entities.service = 'Portfolio website';
+  } else if (lower.includes('crm')) {
+    entities.service = 'Custom CRM system';
+  } else if (lower.includes('dashboard') || lower.includes('analytics')) {
+    entities.service = 'AI-integrated dashboard';
+  } else if (lower.includes('chatbot') || lower.includes('ai agent') || lower.includes('bot')) {
+    entities.service = 'AI chatbot';
+  } else if (lower.includes('android') || lower.includes('mobile app')) {
+    entities.service = 'Android application';
+  } else if (lower.includes('software') || lower.includes('erp')) {
+    entities.service = 'Web software';
+  }
+
+  if (lower.includes('enterprise')) {
+    entities.budget = 'Enterprise Scale';
+  } else if (lower.includes('growth') || lower.includes('custom tier')) {
+    entities.budget = 'Growth / Custom';
+  } else if (lower.includes('starter') || lower.includes('mvp')) {
+    entities.budget = 'Starter / MVP';
+  }
+
+  entities.message = raw.length > 25 ? raw : 'Client submitted project brief via A2Stacks Guided Assistant.';
+  return entities;
+}
+
 export function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -120,11 +235,11 @@ export const KNOWLEDGE_BASE = [
       'about you'
     ],
     reply:
-      'Hello! I am the **A2Stacks Guided Assistant** — your interactive guide to our senior engineering studio. Led by **Asutosh Sahu** (Lead Software Architect & Head of Engineering) and **Ananta Kishore Swain** (Lead AI & Systems Engineer), we craft bespoke websites, custom CRM systems, AI-powered automation, and native Android apps.\n\nHow can I help with your project today?',
+      'Hello! I am the **A2Stacks Guided Assistant**, a rule-based studio guide helping visitors navigate capabilities, pricing, and project inquiries. Led by **Asutosh Sahu** and **Ananta Kishore Swain**, we build business websites, custom CRM/ERP portals, AI workflows, and Android apps.\n\nHow can I help with your project today?',
     actions: [
-      { label: '⚡ Our Capabilities', action: 'scroll', value: '#services' },
+      { label: '⚡ Explore Services', action: 'scroll', value: '#services' },
+      { label: '₹ Pricing & Models', action: 'navigate', value: '/pricing' },
       { label: '🚀 CADLAB Case Study', action: 'cadlab' },
-      { label: '👤 Senior Engineers', action: 'scroll', value: '#engineers' },
       { label: '💬 Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   },
@@ -140,59 +255,62 @@ export const KNOWLEDGE_BASE = [
       'build'
     ],
     reply:
-      'We offer 8 core engineering disciplines designed for performance and scale:\n\n• **01. Website Architecture**: High-speed, luxury, conversion-tuned websites.\n• **02. Executive Portfolios**: Distinctive digital footprints for industry leaders.\n• **03. Custom CRM & ERP**: Tailored business workflow engines without monthly SaaS fees.\n• **04. AI Dashboards**: Real-time KPI control rooms with predictive analytics.\n• **05. Autonomous AI Chatbots**: 24/7 intelligent domain-trained agents.\n• **06. Enterprise Software**: Inventory, operations, and custom internal SaaS.\n• **07. Android Applications**: Native touch UI with offline sync resilience.\n• **08. Bespoke R&D**: Custom MVP prototyping and architecture audits.',
+      'We build four core business software solutions:\n\n• **Business Websites**: Fast, mobile-friendly websites designed for better search visibility and lead generation (starting at **₹5,999**).\n• **Custom Web Applications**: Customer portals, booking tools, and dashboards built for your workflows.\n• **CRM, ERP & Internal Tools**: Manage staff, customers, and operations in one secure system without recurring per-user seat fees.\n• **AI Assistants & Android Apps**: Document-grounded customer/internal AI tools and native Android applications.',
     actions: [
-      { label: 'View Capabilities Grid ↗', action: 'scroll', value: '#services' },
-      { label: 'Start Project Enquiry ✍️', action: 'scroll', value: '#contact' },
-      { label: 'Direct WhatsApp 💬', action: 'whatsapp', isWa: true }
+      { label: 'View Capabilities', action: 'navigate', value: '/services' },
+      { label: 'View Pricing', action: 'navigate', value: '/pricing' },
+      { label: 'Start a Project', action: 'scroll', value: '#contact' },
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   },
   {
     keywords: ['website', 'web design', 'landing page', 'redesign', 'frontend', 'responsive', 'seo'],
     reply:
-      'Our websites are engineered with semantic HTML5, modern CSS3, and clean JavaScript. We focus on:\n\n• **Fast loading speeds** with lean, unbloated assets\n• **Technical SEO foundations** (metadata, schema, XML sitemaps)\n• **Custom brand design** tailored to your business\n• **Fluid mobile & desktop responsiveness**',
+      'We build fast, mobile-friendly business websites designed for better search visibility and clear customer inquiries—with **Business Websites starting at ₹5,999** (final quotation depends on project scope).\n\n• Clean layout tailored to your business\n• Mobile & desktop ready\n• Search metadata and direct WhatsApp + form inquiry routing',
     actions: [
-      { label: 'Select Website Service ✍️', action: 'service', value: 'Website design & development' },
-      { label: 'Inspect CADLAB Case Study ↗', action: 'cadlab' }
+      { label: 'See ₹5,999 Website Pricing', action: 'navigate', value: '/pricing' },
+      { label: 'Select Website Service', action: 'service', value: 'Website design & development' },
+      { label: 'Inspect CADLAB Live ↗', action: 'cadlab' }
     ]
   },
   {
     keywords: ['crm', 'erp', 'software', 'business software', 'inventory', 'management', 'workflow', 'pipeline'],
     reply:
-      "Instead of paying $50/month per user for generic CRMs that don't match how your team works, we engineer **custom CRM and ERP software** shaped exactly to your operations.\n\n• **Zero recurring per-user license fees**\n• **Automated lead routing & pipeline tracking**\n• **Custom invoicing, GST & inventory sync**\n• **Role-based security permissions & full data privacy**",
+      'Instead of paying recurring per-seat licenses for rigid software, we build **custom CRM and enterprise portals** so you can manage staff, customers, and operations in one secure system tailored to your business.\n\n• Custom lead routing, approvals, and records\n• Billing & inventory workflows without per-user fees\n• Full ownership of your codebase and data',
     actions: [
-      { label: 'Select Custom CRM ✍️', action: 'service', value: 'Custom CRM system' },
-      { label: 'Discuss Your Workflow 💬', action: 'whatsapp', isWa: true }
+      { label: 'Select Custom CRM', action: 'service', value: 'Custom CRM system' },
+      { label: 'Discuss Your Requirements', action: 'whatsapp', isWa: true }
     ]
   },
   {
     keywords: ['ai', 'chatbot', 'bot', 'artificial intelligence', 'llm', 'gemini', 'openai', 'agent', 'automation'],
     reply:
-      'We build state-of-the-art AI into everyday business tools:\n\n• **Domain-Trained Chatbots** (just like me!) that handle support & qualify leads 24/7\n• **Autonomous Workflow Agents** for document processing & data entry\n• **AI Analytics Dashboards** powered by Gemini and custom vector databases\n• **WhatsApp AI Bots** integrated into your company database',
+      'We build practical AI capabilities tailored to real business workflows:\n\n• **Document-Grounded AI Assistants** that answer questions using your business documents\n• **Workflow Automation Agents** for lead triage, summaries, and structured data routing\n• **Decision & Operations Dashboards** for anomaly flags and management reporting\n\n*(Note: This website guide itself uses deterministic rule matching so answers stay fast and accurate.)*',
     actions: [
-      { label: 'Select AI Integration ✍️', action: 'service', value: 'AI chatbot' },
-      { label: 'Chat with Engineers 💬', action: 'whatsapp', isWa: true }
+      { label: 'Select AI Integration', action: 'service', value: 'AI chatbot' },
+      { label: 'Explore AI Services', action: 'navigate', value: '/ai-agents' },
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   },
   {
     keywords: ['portfolio', 'personal website', 'creator', 'executive', 'personal brand'],
     reply:
-      'We design commanding, cinematic portfolio platforms for consultants, executives, and creative directors looking to establish undeniable industry authority with fluid typography and interactive 3D physics.',
-    actions: [{ label: 'Select Portfolio Service ✍️', action: 'service', value: 'Portfolio website' }]
+      'We design distinctive portfolio websites for consultants, executives, and founders who need clear positioning, fast load speeds, and direct inquiry workflows.',
+    actions: [{ label: 'Select Portfolio Service', action: 'service', value: 'Portfolio website' }]
   },
   {
     keywords: ['android', 'app', 'apps', 'mobile', 'apk', 'play store', 'ios', 'smartphone'],
     reply:
-      'We develop high-performance Android applications featuring intuitive interfaces, smooth native gestures, background data synchronization, and resilient offline capabilities.',
-    actions: [{ label: 'Select Android Service ✍️', action: 'service', value: 'Android application' }]
+      'We build dependable native Android applications designed for everyday business operations, smooth mobile responsiveness, and offline resilience.',
+    actions: [{ label: 'Select Android Service', action: 'service', value: 'Android application' }]
   },
   {
     keywords: ['cadlab', 'case study', 'portfolio work', 'proof', 'past project', 'client'],
     reply:
-      'Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where we engineered the corporate web architecture, brand positioning, and responsive frontend.\n\nYou can also explore our full engineering case studies including Creative Techno College, Student Zone Android App, and NyayaVakil AI.',
+      'Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where A2Stacks engineered the corporate web architecture and responsive customer inquiry platform.\n\nWe also highlight our leads’ institutional work (Creative Techno College portal, Student Zone Android app, CTC Staff Management System) and independent applied AI projects.',
     actions: [
       { label: 'Visit CADLAB Live ↗', action: 'cadlab' },
-      { label: 'Jump to Case Studies Section', action: 'scroll', value: '#work' }
+      { label: 'Explore Case Studies', action: 'navigate', value: '/case-studies' }
     ]
   },
   {
@@ -212,42 +330,36 @@ export const KNOWLEDGE_BASE = [
       'linkedin'
     ],
     reply:
-      '**A2Stacks Technologies** is driven directly by senior software architects and engineers:\n\n• **Asutosh Sahu** (Lead Software Architect & Head of Engineering Dept)\n  Specialties: Full-Stack Architecture · Distributed Systems · Enterprise Software\n  Projects: Creative Techno College Web & Creative Student Zone Android App\n  Profiles: [LinkedIn](https://www.linkedin.com/in/asutosh-sahu-b3219426b/) · [GitHub](https://github.com/Asutosh-0/)\n\n• **Ananta Kishore Swain** (Lead AI & Systems Engineer)\n  Specialties: Autonomous AI Workflows · Systems Integration · Cloud Infrastructure\n  Projects: NyayaVakil AI Co-Pilot, CTC Staff Management System (SMS), AI Academic Success Tracker & NeuroTraceAI\n  Profiles: [LinkedIn](https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/) · [GitHub](https://github.com/ananta12-d) · [Portfolio](https://ananta-portfolio-beta.vercel.app/)\n\nYou collaborate directly with senior technical leads from day one — zero junior account managers.',
+      '**A2Stacks Technologies** is led directly by our senior engineers:\n\n• **Asutosh Sahu** (Lead Software Architect & Head of Engineering Dept)\n  Profiles: [LinkedIn](https://www.linkedin.com/in/asutosh-sahu-b3219426b/) · [GitHub](https://github.com/Asutosh-0/)\n\n• **Ananta Kishore Swain** (Lead AI & Systems Engineer)\n  Profiles: [LinkedIn](https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/) · [GitHub](https://github.com/ananta12-d) · [Portfolio](https://ananta-portfolio-beta.vercel.app/)\n\nYou work directly with technical leads from scoping through launch.',
     actions: [
-      { label: 'Meet Senior Engineers ↗', action: 'scroll', value: '#engineers' },
-      {
-        label: "Ananta's LinkedIn ↗",
-        action: 'link',
-        value: 'https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/'
-      },
-      { label: "Ananta's GitHub ↗", action: 'link', value: 'https://github.com/ananta12-d' },
-      { label: "Asutosh's LinkedIn ↗", action: 'link', value: 'https://www.linkedin.com/in/asutosh-sahu-b3219426b/' },
-      { label: "Asutosh's GitHub ↗", action: 'link', value: 'https://github.com/Asutosh-0/' }
+      { label: 'Meet Engineering Team', action: 'scroll', value: '#engineers' },
+      { label: 'Start a Project', action: 'scroll', value: '#contact' }
     ]
   },
   {
     keywords: ['time', 'timeline', 'how long', 'duration', 'weeks', 'delivery', 'schedule', 'turnaround', 'fast'],
     reply:
-      'Our typical execution timelines:\n\n• **High-Impact Corporate Websites**: 2 to 4 weeks\n• **Custom CRM & Enterprise Software**: 4 to 8 weeks\n• **AI Chatbots & Integrations**: 2 to 5 weeks\n• **Rapid MVPs & Prototypes**: 2 to 3 weeks\n\nWe provide weekly milestone demonstrations and live staging links throughout the build.',
+      'Written timelines are confirmed in your scope proposal before build starts. Once scope is locked, we provide weekly progress demonstrations and staging previews until launch.',
     actions: [
-      { label: 'Our 4-Phase Blueprint ↗', action: 'scroll', value: '#process' },
-      { label: 'Book Kickoff Call 💬', action: 'whatsapp', isWa: true }
+      { label: 'View Delivery Process', action: 'scroll', value: '#process' },
+      { label: 'Discuss Your Requirements', action: 'whatsapp', isWa: true }
     ]
   },
   {
-    keywords: ['price', 'pricing', 'cost', 'how much', 'budget', 'quote', 'rate', 'fee', 'charges', 'packages'],
+    keywords: ['price', 'pricing', 'cost', 'how much', 'budget', 'quote', 'rate', 'fee', 'charges', 'packages', '5999'],
     reply:
-      'Because all our builds are tailored to your exact requirements, our pricing is shaped by scope, complexity, and timeline. We offer transparent, milestone-based pricing with zero hidden fees:\n\n• **Starter / MVP Tier**: For high-impact websites & landing pages\n• **Growth / Custom Tier**: For custom CRM software & automated workflows\n• **Enterprise Scale**: For full-stack platforms with AI integration\n\nShare a few details in our project form or on WhatsApp, and we will send a formal proposal within 12 hours!',
+      'We offer transparent, milestone-based pricing matched to your project scope:\n\n• **Business Websites**: Starting at **₹5,999** *(final quotation depends on project scope)*\n• **Custom Web Applications**: Scope-based quotation\n• **CRM, ERP & Enterprise Software**: Custom quotation\n• **AI Solutions & Android Apps**: Custom quotation\n\nAll scoped builds include a **30-day post-launch defect warranty** upon handover.',
     actions: [
-      { label: 'Open Project Builder ✍️', action: 'scroll', value: '#contact' },
-      { label: 'Quick WhatsApp Quote 💬', action: 'whatsapp', isWa: true }
+      { label: 'View Full Pricing Page', action: 'navigate', value: '/pricing' },
+      { label: 'Request a Quote', action: 'scroll', value: '#contact' },
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   },
   {
     keywords: ['ownership', 'intellectual property', 'ip', 'code', 'license', 'lock-in', 'contract', 'rights'],
     reply:
-      '**You retain 100% intellectual property ownership.** Upon final project completion, all source code, database architectures, and design assets belong entirely to you with zero vendor lock-in.',
-    actions: [{ label: 'Read FAQ Section ↗', action: 'scroll', value: '#faq' }]
+      '**You retain 100% intellectual property ownership.** Upon final project settlement, all custom-written source code, database schemas, and project assets belong to you.',
+    actions: [{ label: 'Read Terms of Service', action: 'navigate', value: '/terms' }]
   },
   {
     keywords: [
@@ -266,19 +378,20 @@ export const KNOWLEDGE_BASE = [
       'bharatpur'
     ],
     reply:
-      'Direct engineering communication channels:\n\n• **Email**: inquiry@a2stacks.com\n• **Call / WhatsApp**: +91 79789 91323\n• **Operational Hubs**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha\n\nWe guarantee a direct engineering response within 12 business hours!',
+      'Direct studio contact details:\n\n• **Email**: inquiry@a2stacks.com\n• **Call / WhatsApp**: +91 79789 91323\n• **Locations**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha\n\nOur engineers aim to review project inquiries within 12 business hours.',
     actions: [
-      { label: 'Chat on WhatsApp 💬', action: 'whatsapp', isWa: true },
-      { label: 'Fill Inquiry Form ✍️', action: 'scroll', value: '#contact' }
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true },
+      { label: 'Open Inquiry Form', action: 'scroll', value: '#contact' }
     ]
   },
   {
     keywords: ['hire', 'start', 'book', 'collaborate', 'work with you', 'proposal', 'kickoff', 'meet'],
     reply:
-      "We are currently accepting select commissions for this quarter! Let's get started:\n\n1. Use our Project Initiation Suite on this page to share your scope\n2. Message our engineers directly on WhatsApp at **+91 79789 91323** for an immediate response.",
+      'To start a project, share a quick summary through our inquiry form or message us directly on WhatsApp at **+91 79789 91323** with what you want to build.',
     actions: [
-      { label: 'Go to Project Form ✍️', action: 'scroll', value: '#contact' },
-      { label: 'WhatsApp Instant Brief 💬', action: 'whatsapp', isWa: true }
+      { label: 'Start a Project', action: 'scroll', value: '#contact' },
+      { label: 'View Pricing', action: 'navigate', value: '/pricing' },
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   }
 ];
@@ -296,11 +409,12 @@ export function findBotReply(userQuery) {
   }
   return {
     reply:
-      'I can help clarify our engineering capabilities, timelines, project pricing, or connect you directly with our senior engineers. Would you like to start a project brief or chat on WhatsApp?',
+      'I can guide you to our services, transparent pricing (including Business Websites starting at ₹5,999), case studies, or project inquiry options. What are you looking to build?',
     actions: [
-      { label: '⚡ View Services', action: 'scroll', value: '#services' },
-      { label: '✍️ Start Project Brief', action: 'scroll', value: '#contact' },
-      { label: '💬 WhatsApp Directly', action: 'whatsapp', isWa: true }
+      { label: 'View Pricing', action: 'navigate', value: '/pricing' },
+      { label: 'Explore Services', action: 'scroll', value: '#services' },
+      { label: 'Request a Quote', action: 'scroll', value: '#contact' },
+      { label: 'Chat on WhatsApp', action: 'whatsapp', isWa: true }
     ]
   };
 }
