@@ -68,10 +68,13 @@ test('validation and security errors', async ({ page }) => {
   await page.fill('#userMessage', 'short');
   await page.click('#submitBtn');
   await expect(page.locator('#formStatusTitle')).toHaveText('Check Your Details');
+  await expect(page.locator('#userMessage')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#userMessage-error')).toContainText('10 characters');
   await page.evaluate(() => window.opts['error-callback']());
   await expect(page.locator('#formStatusTitle')).toContainText('verification unavailable');
   await page.evaluate(() => window.opts['expired-callback']());
   await page.fill('#userMessage', 'A detailed project');
+  await expect(page.locator('#userMessage-error')).toHaveCount(0);
   await page.route('**/api/inquiries', (r) => r.fulfill({ status: 403, json: {} }));
   await page.click('#submitBtn');
   await expect(page.locator('#formStatusTitle')).toContainText('verification failed');

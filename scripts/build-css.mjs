@@ -5,7 +5,8 @@ function minifyCss(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    .replace(/\s*([{}:;,>+~])\s*/g, '$1')
+    .replace(/\s*([{};,>~])\s*/g, '$1')
+    .replace(/: +/g, ':')
     .replace(/;}/g, '}')
     .trim();
 }
@@ -22,7 +23,9 @@ const combined = cssParts.map((p) => fs.readFileSync(path.resolve(p), 'utf8')).j
 const minifiedMain = minifyCss(combined);
 fs.writeFileSync(path.resolve('assets/style.min.css'), minifiedMain, 'utf8');
 
-const subpageCss = fs.readFileSync(path.resolve('assets/subpage.css'), 'utf8');
+const subpageCss = ['assets/subpage.css', 'assets/css/system.css']
+  .map((file) => fs.readFileSync(file, 'utf8'))
+  .join('\n');
 const minifiedSubpage = minifyCss(subpageCss);
 fs.writeFileSync(path.resolve('assets/subpage.min.css'), minifiedSubpage, 'utf8');
 
