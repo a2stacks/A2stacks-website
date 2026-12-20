@@ -1179,3 +1179,118 @@ body main .button:active,
     mask-image: linear-gradient(transparent 32%, black 70%, transparent 95%);
   }
 }
+.cadlab-capture {
+  display: block;
+  align-self: center;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.cadlab-capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.45s var(--curve);
+}
+.cadlab-capture span {
+  display: block;
+  padding: 14px 20px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cadlab-capture:hover img {
+    transform: scale(1.015);
+  }
+}
+.delivery-path {
+  list-style: none;
+  counter-reset: stage;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  gap: var(--s5);
+}
+.delivery-path li {
+  counter-increment: stage;
+  border-top: 2px solid var(--tech);
+  padding: 16px 0;
+}
+.delivery-path li::before {
+  content: counter(stage, decimal-leading-zero);
+  display: block;
+  font: italic 40px Georgia;
+  color: var(--accent);
+}
+.delivery-path summary {
+  font-size: 22px;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 12px 0;
+  color: var(--ink);
+}
+.delivery-path p {
+  line-height: 1.55;
+  color: var(--subtle);
+}
+#about h2,
+#services h2,
+#work h2,
+#engineers h2,
+#process h2,
+#faq h2,
+#contact h2 {
+  text-wrap: balance;
+  line-height: 1.1;
+}
+@media (max-width: 760px) {
+  .delivery-path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .delivery-path summary {
+    font-size: 18px;
+  }
+  .founder-card-header {
+    flex-wrap: wrap;
+  }
+  .founder-title-meta,
+  .contact-narrative,
+  .project-info-wrapper {
+    min-width: 0;
+  }
+  main :is(.founder-role-tag, .contact-card a, .form-label, .project-description, .section-title) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  body .section-head-split {
+    gap: 0;
+  }
+  body .project-showcase-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .delivery-path details[open] p {
+    animation: arrive 0.32s var(--curve);
+  }
+  .delivery-path li {
+    transition: border-color 0.18s ease;
+  }
+  .delivery-path li:focus-within,
+  .delivery-path li:hover {
+    border-color: var(--accent);
+  }
+  .founder-card .founder-photo {
+    transition: transform 0.4s var(--curve);
+  }
+  @media (hover: hover) {
+    .founder-card:hover .founder-photo {
+      transform: scale(1.045);
+    }
+  }
+}

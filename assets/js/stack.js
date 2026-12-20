@@ -51,8 +51,103 @@ export function paint(ctx, t, turn, tilt, spread, mode, light, quality) {
   ctx.restore();
   const cyan = '#66eeff',
     gold = '#ffdb83';
+  // Project each scenario in the same world space as the opening assembly.
+  if (mode >= 0) {
+    const point = (x, y, z) => project(x, y, z + Math.sin(t / 1500) * 3);
+    if (mode === 0) {
+      const windowFace = (depth, fill) =>
+        path(
+          [point(-190, depth, 125), point(190, depth, 125), point(190, depth, -125), point(-190, depth, -125)],
+          gold,
+          2,
+          fill
+        );
+      windowFace(12, '#263950');
+      windowFace(0, '#142133');
+      const panel = (left, top, right, bottom, fill) =>
+        path(
+          [point(left, -2, top), point(right, -2, top), point(right, -2, bottom), point(left, -2, bottom)],
+          null,
+          0,
+          fill
+        );
+      panel(-189, 124, 189, 98, '#415167');
+      for (let i = 0; i < 3; i++) panel(-174 + i * 16, 115, -166 + i * 16, 107, gold);
+      panel(-165, 72, 24, 56, gold);
+      panel(-165, 38, -14, 29, '#7e96a9');
+      panel(-165, 15, -48, 7, '#7e96a9');
+      panel(-165, -30, -63, -56, cyan);
+      panel(54, 71, 161, -84, '#335565');
+    } else if (mode === 1) {
+      const nodes = Array.from({ length: 12 }, (_, i) => {
+        const angle = (i * Math.PI) / 6 + t / 8000;
+        return point(170 * Math.cos(angle), 140 * Math.sin(angle), i % 2 ? 75 : -75);
+      });
+      const center = point(0, 0, 0);
+      nodes.forEach((node, i) => {
+        path([node, nodes[(i + 1) % 12], center, node], i % 2 ? gold : cyan, 1.5);
+      });
+      for (const [i, node] of [...nodes, center].entries()) {
+        const radius = i === 12 ? 32 : 11;
+        ctx.beginPath();
+        ctx.arc(...node, radius, 0, Math.PI * 2);
+        ctx.fillStyle = gradient(node[0] - radius, node[1] - radius, node[0] + radius, node[1] + radius, [
+          cyan,
+          '#1a5262',
+          '#102134'
+        ]);
+        ctx.fill();
+        ctx.strokeStyle = gold;
+        ctx.stroke();
+      }
+    } else {
+      for (let i = 0; i < 3; i++) {
+        const left = -200 + i * 140,
+          right = left + 110,
+          top = -35 + i * 57,
+          bottom = -140;
+        const face = (corners, color) =>
+          path(
+            corners.map((v) => point(...v)),
+            gold,
+            1.4,
+            color
+          );
+        face(
+          [
+            [left, -48, top],
+            [right, -48, top],
+            [right, 48, top],
+            [left, 48, top]
+          ],
+          '#507987'
+        );
+        face(
+          [
+            [right, -48, top],
+            [right, 48, top],
+            [right, 48, bottom],
+            [right, -48, bottom]
+          ],
+          '#142436'
+        );
+        face(
+          [
+            [left, 48, top],
+            [right, 48, top],
+            [right, 48, bottom],
+            [left, 48, bottom]
+          ],
+          '#223d50'
+        );
+        for (let row = 0; row <= i; row++)
+          path([point(left + 16, 49, top - 18 - row * 22), point(right - 16, 49, top - 18 - row * 22)], cyan, 3);
+      }
+    }
+    return;
+  }
   const distance = 94 + spread;
-  const active = [1, 2, 0][mode];
+  const active = 1;
   for (let i = 0; i < 3; i++) {
     const z = (i - 1) * distance;
     const accent = i === active ? cyan : gold;

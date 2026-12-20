@@ -83,7 +83,7 @@ function mount(paint) {
     pitch = 0,
     x = 0,
     y = 0,
-    mode = 0,
+    mode = -1,
     pulse = 0,
     slow = 0,
     low = false;

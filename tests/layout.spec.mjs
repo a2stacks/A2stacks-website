@@ -147,10 +147,6 @@ test('architecture demo, CADLAB and compact layout at 200 percent equivalent', a
     await expect(button).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('.flow-demo ol')).toContainText(copy);
   }
-  for (const view of ['metrics', 'tech', 'overview']) {
-    const tab = page.locator('[data-mock-view="' + view + '"]');
-    await tab.click();
-    await expect(tab).toHaveAttribute('aria-pressed', 'true');
-  }
-  await expect(page.locator('#cadlabMockup a[href^="https://cadlab.co.in"]').first()).toBeVisible();
+  await expect(page.locator('.cadlab-capture')).toHaveAttribute('href', 'https://cadlab.co.in/');
+  await expect(page.locator('.cadlab-capture img')).toBeVisible();
 });
