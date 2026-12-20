@@ -76,6 +76,7 @@ jobs:
 
       - name: Run Playwright E2E suite against local static server
         run: |
+          node scripts/build-errors.mjs
           python3 -m http.server 4173 >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 2
