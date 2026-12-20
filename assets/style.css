@@ -8,13 +8,13 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   /* Surface Palette — Obsidian Studio */
-  --bg-canvas: #0a0e17;
-  --bg-subtle: #0d121d;
-  --bg-surface: #101624;
-  --bg-elevated: #151d2e;
-  --bg-header: rgba(10, 14, 23, 0.9);
-  --bg-footer: #070a11;
-  --bg-input: #0b101a;
+  --bg-canvas: #060912;
+  --bg-subtle: #0b101c;
+  --bg-surface: #101727;
+  --bg-elevated: #151e32;
+  --bg-header: rgba(6, 9, 18, 0.88);
+  --bg-footer: #04060c;
+  --bg-input: #0a0f1a;
   --bg-overlay: rgba(4, 7, 13, 0.78);
 
   /* Text Palette — Verified WCAG AA/AAA Contrast on #0A0E17 & #101624 */
@@ -58,10 +58,14 @@ html[data-theme="dark"] {
   --border-default: rgba(244, 246, 250, 0.14);
   --border-strong: rgba(244, 246, 250, 0.26);
 
-  /* Subtle Structural Grid */
-  --hero-grid-line: rgba(229, 193, 108, 0.045);
-  --hero-radial: radial-gradient(ellipse 70% 55% at 75% 20%, rgba(94, 194, 230, 0.07), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 20% 0%, rgba(229, 193, 108, 0.06), transparent 60%);
+  /* Subtle Structural Grid & Layered Atmospheric Glows */
+  --hero-grid-line: rgba(229, 193, 108, 0.04);
+  --hero-radial: radial-gradient(ellipse 68% 58% at 74% 34%, rgba(94, 194, 230, 0.11), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 18% 12%, rgba(229, 193, 108, 0.09), transparent 62%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(18, 36, 66, 0.35), transparent 70%);
+  --section-glow: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(229, 193, 108, 0.04), transparent 70%);
+  --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --contour-stroke: rgba(94, 194, 230, 0.22);
 
   /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
@@ -192,9 +196,12 @@ html[data-theme="light"] {
   --border-default: rgba(17, 24, 39, 0.14);
   --border-strong: rgba(17, 24, 39, 0.26);
 
-  --hero-grid-line: rgba(17, 24, 39, 0.038);
-  --hero-radial: radial-gradient(ellipse 70% 55% at 75% 20%, rgba(14, 102, 133, 0.06), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 20% 0%, rgba(138, 97, 22, 0.06), transparent 60%);
+  --hero-grid-line: rgba(17, 24, 39, 0.036);
+  --hero-radial: radial-gradient(ellipse 68% 58% at 74% 34%, rgba(14, 102, 133, 0.08), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 18% 12%, rgba(138, 97, 22, 0.08), transparent 62%);
+  --section-glow: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(138, 97, 22, 0.04), transparent 70%);
+  --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --contour-stroke: rgba(138, 97, 22, 0.16);
 
   --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
   --shadow-md: 0 10px 28px -10px rgba(17, 24, 39, 0.1);
@@ -754,15 +761,6 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
 }
 
 /* Architecture Preview Panel (Homepage Hero) */
-.arch-preview {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-  width: 100%;
-  max-width: 100%;
-}
 
 .arch-preview-head {
   display: flex;
@@ -884,136 +882,75 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
   box-shadow: inset 3px 0 0 var(--accent-gold);
 }
 
-/* Interactive 3D Isometric Architecture Stack */
-.iso-stage {
+/* Interactive 3D A² Assembly Stage & Scenario Panel */
+.arch-preview {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-top-sheen), var(--shadow-lg);
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.model-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.15rem 1.25rem;
-  background: var(--bg-canvas);
+  width: 100%;
+  aspect-ratio: 640 / 410;
+  background: radial-gradient(circle at 50% 45%, rgba(21, 35, 62, 0.55), var(--bg-canvas) 78%);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
-  perspective: 900px;
-}
-
-.iso-scene {
-  height: 168px;
   display: grid;
   place-items: center;
-  perspective: 850px;
-  cursor: grab;
-  user-select: none;
 }
 
-.iso-scene:active {
-  cursor: grabbing;
+html[data-theme="light"] .model-stage {
+  background: radial-gradient(circle at 50% 45%, rgba(229, 193, 108, 0.12), var(--bg-subtle) 78%);
 }
 
-.iso-stack {
-  position: relative;
-  width: 164px;
-  height: 104px;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--iso-rx, 54deg)) rotateZ(var(--iso-rz, -34deg));
-  transition: transform 0.35s var(--ease-out);
-}
-
-.iso-plate {
+.model-stage svg.still,
+.model-stage canvas#assembly {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
-  transform-style: preserve-3d;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.65rem 0.75rem;
-  text-align: left;
-  cursor: pointer;
-  transition: transform 0.45s var(--ease-out), border-color var(--duration-fast) ease, box-shadow 0.3s ease;
-  backface-visibility: hidden;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.iso-plate::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  transform: translateZ(-8px);
-  background: inherit;
-  filter: brightness(0.68);
-  border: 1px solid var(--border-default);
+.model-stage canvas#assembly {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.model-stage canvas#assembly.ready {
+  opacity: 1;
+}
+
+.model-stage:has(canvas#assembly.ready) svg.still {
+  opacity: 0;
   pointer-events: none;
 }
 
-.iso-plate-1 {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  transform: translateZ(var(--z1, -8px));
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
-}
-
-.iso-plate-2 {
-  background: var(--bg-surface);
-  border: 1px solid var(--accent-gold-border);
-  transform: translateZ(var(--z2, 24px));
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
-}
-
-.iso-plate-3 {
-  background: linear-gradient(135deg, var(--accent-cyan-soft), var(--bg-surface));
-  border: 1px solid var(--accent-cyan-border);
-  transform: translateZ(var(--z3, 56px));
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-}
-
-.iso-stack.is-exploded .iso-plate-1 {
-  --z1: -16px;
-}
-
-.iso-stack.is-exploded .iso-plate-2 {
-  --z2: 32px;
-}
-
-.iso-stack.is-exploded .iso-plate-3 {
-  --z3: 80px;
-}
-
-.iso-plate.is-active {
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 2px var(--accent-gold-soft), 0 20px 36px rgba(0, 0, 0, 0.38);
-}
-
-.iso-plate-3.is-active {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 2px var(--accent-cyan-soft), 0 20px 36px rgba(0, 0, 0, 0.38);
-}
-
-.iso-plate-code {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--accent-gold);
-}
-
-.iso-plate-3 .iso-plate-code {
-  color: var(--accent-cyan);
-}
-
-.iso-plate-name {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-.iso-controls {
+.model-stage-toolbar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.model-stage-actions {
+  display: flex;
+  align-items: center;
   gap: 0.45rem;
-  min-width: 132px;
+}
+
+.arch-tabs-4 {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .iso-control-btn {
@@ -1310,6 +1247,60 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
 .mock-btn.outline {
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #f4f6fa;
+}
+
+.mockup-screen.is-capture {
+  padding: 0;
+  min-height: 0;
+}
+
+.cadlab-capture-wrap {
+  position: relative;
+  width: 100%;
+  background: #0a101d;
+}
+
+.cadlab-capture-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.cadlab-capture-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: rgba(6, 9, 18, 0.92);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: #cbd5e1;
+}
+
+.cadlab-capture-link {
+  color: #e5c16c;
+  font-weight: 600;
+}
+
+.cadlab-capture-link:hover {
+  text-decoration: underline;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--accent-danger);
+}
+
+[aria-invalid="true"] {
+  border-color: var(--accent-danger) !important;
 }
 
 .mock-hero-graphic {
@@ -2538,19 +2529,23 @@ body.drawer-open .mobile-quick-dock {
 
 /* Base Section */
 .section {
+  position: relative;
   padding: var(--section-py) 0;
   border-bottom: 1px solid var(--border-subtle);
+  background-image: var(--section-glow);
 }
 
 .section-alt {
-  background: var(--bg-subtle);
+  background-color: var(--bg-subtle);
+  background-image: var(--section-glow);
 }
 
 /* Hero Section */
 .hero {
   position: relative;
-  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  padding: clamp(3.5rem, 6.5vw, 5.25rem) 0 clamp(3rem, 5.5vw, 4.25rem);
   border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-canvas);
   background-image: var(--hero-radial);
   overflow: hidden;
 }
@@ -2563,9 +2558,25 @@ body.drawer-open .mobile-quick-dock {
     linear-gradient(var(--hero-grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--hero-grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
-  mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 96%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 96%);
   pointer-events: none;
+}
+
+.hero-contours {
+  position: absolute;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  color: var(--contour-stroke);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.3s ease-out;
+}
+
+.hero-contours svg {
+  width: 100%;
+  height: 100%;
 }
 
 .hero-inner {
@@ -2713,6 +2724,7 @@ body.drawer-open .mobile-quick-dock {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
+  box-shadow: var(--card-top-sheen), var(--shadow-sm);
 }
 
 .pillar-header {
@@ -2846,6 +2858,7 @@ body.drawer-open .mobile-quick-dock {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  box-shadow: var(--card-top-sheen);
   transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
 }
 
@@ -3284,6 +3297,7 @@ body.drawer-open .mobile-quick-dock {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
+  box-shadow: var(--card-top-sheen), var(--shadow-sm);
 }
 
 .founder-card-header {
@@ -3888,16 +3902,8 @@ a.info-value:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .iso-stage {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .iso-controls {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    width: 100%;
+  .arch-tabs-4 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .process-detail-panel {

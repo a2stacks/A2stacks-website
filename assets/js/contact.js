@@ -68,13 +68,25 @@ export function initContact() {
     });
   });
 
+  function clearFieldError(field) {
+    if (!field?.id) return;
+    field.removeAttribute('aria-invalid');
+    document.getElementById(field.id + '-error')?.remove();
+    field.removeAttribute('aria-errormessage');
+  }
+  contactForm?.addEventListener('input', (e) => clearFieldError(e.target));
+
   // Budget pills
   const budgetPills = document.querySelectorAll('.budget-pill');
   const budgetInput = document.getElementById('budgetInput');
   budgetPills.forEach((pill) => {
     pill.addEventListener('click', function () {
-      budgetPills.forEach((p) => p.classList.remove('active'));
+      budgetPills.forEach((p) => {
+        p.classList.remove('active');
+        p.setAttribute('aria-pressed', 'false');
+      });
       this.classList.add('active');
+      this.setAttribute('aria-pressed', 'true');
       if (budgetInput) budgetInput.value = this.getAttribute('data-budget') || 'Starter / MVP';
     });
   });
@@ -244,10 +256,11 @@ export function initContact() {
           };
           document.head.append(script);
         });
+      const verificationEl = document.getElementById('verification');
       widget = window.turnstile.render('#verification', {
         sitekey: siteKey,
         action: 'inquiry',
-        size: 'flexible',
+        size: verificationEl && verificationEl.clientWidth < 310 ? 'compact' : 'flexible',
         callback: (value) => {
           token = value;
         },
@@ -296,7 +309,18 @@ export function initContact() {
     if (validationError) {
       setFormStatus('error', 'Check Your Details', validationError.error, buildMailtoFallback(data));
       showToast(validationError.error, '⚠');
-      if (validationError.field) document.getElementById(validationError.field)?.focus();
+      const field = validationError.field ? document.getElementById(validationError.field) : null;
+      if (field) {
+        clearFieldError(field);
+        const note = document.createElement('span');
+        note.id = field.id + '-error';
+        note.className = 'field-error';
+        note.textContent = validationError.error;
+        field.after(note);
+        field.setAttribute('aria-errormessage', note.id);
+        field.setAttribute('aria-invalid', 'true');
+        field.focus();
+      }
       return;
     }
 
@@ -309,6 +333,7 @@ export function initContact() {
     const snapshot = JSON.stringify(data);
     const draft = buildMailtoFallback(data);
     busy = true;
+    contactForm.setAttribute('aria-busy', 'true');
     submitBtn.disabled = true;
     retrySubmitBtn.disabled = true;
     let attempted = false;
@@ -344,7 +369,10 @@ export function initContact() {
         pending = null;
         if (JSON.stringify(getFormData()) === snapshot) {
           contactForm.reset();
-          budgetPills.forEach((p, i) => p.classList.toggle('active', i === 0));
+          budgetPills.forEach((p, i) => {
+            p.classList.toggle('active', i === 0);
+            p.setAttribute('aria-pressed', String(i === 0));
+          });
           budgetInput.value = 'Starter / MVP';
         }
         if (contactDraft) contactDraft.hidden = true;
@@ -378,6 +406,7 @@ export function initContact() {
     } finally {
       if (attempted) resetVerification();
       busy = false;
+      contactForm.setAttribute('aria-busy', 'false');
       submitBtn.disabled = false;
       retrySubmitBtn.disabled = false;
       setDispatchChannel(dispatchChannelInput.value);

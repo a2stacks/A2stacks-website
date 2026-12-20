@@ -1,19 +1,25 @@
 /**
  * Interactive 3D & UI Engine:
- * - 3D Isometric Stack Visualizer (Explode, Pointer Parallax, Drag Orbit, Layer Sync)
- * - Hero Architecture Preview Tabs
+ * - Orthographic 3D A² Stacked Assembly Canvas + SVG fallback (Explode, Pointer Steer, Scenario Modes, Pause/Play)
+ * - Hero Architecture Scenario Tabs
  * - Interactive Process Stepper & Capability / Portfolio Filters
- * - CADLAB 3D Perspective Toggle & Preview Switcher
+ * - CADLAB Real Screenshot + Interactive Preview Switcher & 3D Tilt Toggle
  * - Accessible FAQ Accordion & Subtle Depth Card Sheen
  */
 
 export function initAnimations() {
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  const prefersReducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+  const limitedDevice =
+    Boolean(navigator.connection?.saveData) ||
+    (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 3) ||
+    (typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency < 3);
+  const canAnimate = () => !(reducedMotionQuery && reducedMotionQuery.matches) && !limitedDevice;
   const hasFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   // 1. Subtle Scroll Reveal (respects reduced-motion, never leaves sections hidden)
   const revealElements = document.querySelectorAll('.reveal');
-  if (revealElements.length > 0 && !prefersReducedMotion && 'IntersectionObserver' in window) {
+  if (revealElements.length > 0 && canAnimate() && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('reveal-ready');
     const observer = new IntersectionObserver(
       (entries, obs) => {
@@ -32,153 +38,221 @@ export function initAnimations() {
     }, 1200);
   }
 
-  // 2. Interactive 3D Isometric Stack & Architecture Layer Sync
-  const isoStack = document.getElementById('isoStack');
-  const isoScene = document.getElementById('isoScene');
-  const stackExplodeBtn = document.getElementById('stackExplodeBtn');
-  const stackResetBtn = document.getElementById('stackResetBtn');
-  const isoPlates = Array.from(document.querySelectorAll('.iso-plate[data-layer]'));
-  const archLayers = Array.from(document.querySelectorAll('.arch-layer[data-layer]'));
+  // 2. Hero Interactive 3D A² Assembly Canvas & Scenario Switcher
+  const assemblyCanvas = document.getElementById('assembly');
+  const assemblyExplodeBtn = document.getElementById('assemblyExplodeBtn');
+  const assemblyPauseBtn = document.getElementById('assemblyPauseBtn');
+  const assemblyBadge = document.getElementById('assemblyCodeBadge');
+  const scenarioTabs = Array.from(document.querySelectorAll('.arch-tab[role="tab"]'));
 
-  function selectArchLayer(layerNum) {
-    if (!layerNum) return;
-    isoPlates.forEach((plate) => {
-      const match = plate.getAttribute('data-layer') === layerNum;
-      plate.classList.toggle('is-active', match);
-      plate.setAttribute('aria-pressed', String(match));
-    });
-    archLayers.forEach((row) => {
-      const match = row.getAttribute('data-layer') === layerNum;
-      row.classList.toggle('is-active', match);
-      row.setAttribute('aria-pressed', String(match));
-    });
+  let activeMode = -1; // -1 = A² 3-layer stack, 0 = Web, 1 = AI Agent, 2 = CRM
+  let isExploded = false;
+  let pulseBoost = 0;
+
+  if (assemblyCanvas && window.IntersectionObserver && window.ResizeObserver) {
+    import('./stack.js')
+      .then(({ paint }) => mountAssembly(paint))
+      .catch(() => {
+        assemblyCanvas.hidden = true;
+      });
   }
 
-  isoPlates.forEach((plate) => {
-    plate.addEventListener('click', () => selectArchLayer(plate.getAttribute('data-layer')));
-  });
-  archLayers.forEach((row) => {
-    row.addEventListener('click', () => selectArchLayer(row.getAttribute('data-layer')));
-  });
+  function mountAssembly(paint) {
+    const ctx = assemblyCanvas.getContext('2d');
+    if (!ctx) return;
 
-  if (stackExplodeBtn && isoStack) {
-    stackExplodeBtn.addEventListener('click', () => {
-      const exploded = isoStack.classList.toggle('is-exploded');
-      stackExplodeBtn.setAttribute('aria-pressed', String(exploded));
-      stackExplodeBtn.textContent = exploded ? 'Compact Stack' : 'Explode Layers';
-    });
-  }
+    const frame = assemblyCanvas.parentElement;
+    const hero = frame?.closest('.hero');
+    const contourField = hero?.querySelector('.hero-contours');
+    let visible = false;
+    let paused = false;
+    let raf = 0;
+    let prev = 0;
+    let time = 0;
+    let yaw = 0;
+    let pitch = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let slowFrames = 0;
+    let lowQuality = false;
+    let pose = [0, 0, 0, 0];
 
-  if (isoStack && isoScene) {
-    let baseRx = 54;
-    let baseRz = -34;
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
-
-    const setIsoAngle = (rx, rz) => {
-      const clampedRx = Math.max(38, Math.min(68, rx));
-      const clampedRz = Math.max(-58, Math.min(-10, rz));
-      isoStack.style.setProperty('--iso-rx', `${clampedRx.toFixed(1)}deg`);
-      isoStack.style.setProperty('--iso-rz', `${clampedRz.toFixed(1)}deg`);
-      return { rx: clampedRx, rz: clampedRz };
-    };
-
-    stackResetBtn?.addEventListener('click', () => {
-      baseRx = 54;
-      baseRz = -34;
-      setIsoAngle(baseRx, baseRz);
-      if (isoStack.classList.contains('is-exploded')) {
-        isoStack.classList.remove('is-exploded');
-        if (stackExplodeBtn) {
-          stackExplodeBtn.setAttribute('aria-pressed', 'false');
-          stackExplodeBtn.textContent = 'Explode Layers';
-        }
-      }
-      selectArchLayer('3');
-    });
-
-    if (!prefersReducedMotion) {
-      isoScene.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button.iso-plate')) return;
-        dragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        isoScene.setPointerCapture?.(e.pointerId);
-      });
-
-      isoScene.addEventListener('pointermove', (e) => {
-        if (dragging) {
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          setIsoAngle(baseRx - dy * 0.16, baseRz + dx * 0.2);
-          return;
-        }
-        if (hasFinePointer) {
-          const rect = isoScene.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / rect.width - 0.5;
-          const ny = (e.clientY - rect.top) / rect.height - 0.5;
-          setIsoAngle(baseRx - ny * 10, baseRz + nx * 14);
-        }
-      });
-
-      const endDrag = (e) => {
-        if (dragging) {
-          const dx = e.clientX - startX;
-          const dy = e.clientY - startY;
-          const next = setIsoAngle(baseRx - dy * 0.16, baseRz + dx * 0.2);
-          baseRx = next.rx;
-          baseRz = next.rz;
-          dragging = false;
-        }
-      };
-
-      isoScene.addEventListener('pointerup', endDrag);
-      isoScene.addEventListener('pointercancel', () => {
-        dragging = false;
-      });
-      isoScene.addEventListener('mouseleave', () => {
-        if (!dragging) setIsoAngle(baseRx, baseRz);
-      });
+    function size() {
+      if (!frame) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, limitedDevice || lowQuality ? 1 : 2);
+      const width = Math.min(1280, Math.round(frame.clientWidth * dpr));
+      if (!width) return;
+      assemblyCanvas.width = width;
+      assemblyCanvas.height = Math.round((width * 492) / 640);
+      ctx.setTransform(width / 640, 0, 0, width / 640, 0, 0);
+      refresh();
     }
+
+    function draw(now) {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      const moving = canAnimate() && !paused && !lowQuality;
+      if (assemblyPauseBtn) assemblyPauseBtn.hidden = !canAnimate() || lowQuality;
+
+      const dt = prev ? Math.min(64, now - prev) : 16;
+      if (moving) raf = requestAnimationFrame(draw);
+      if (prev && moving && dt < (window.innerWidth < 760 ? 32 : 22)) return;
+      prev = now;
+      if (moving) time += dt;
+
+      const damping = 1 - Math.exp(-dt / 140);
+      yaw += (targetX - yaw) * damping;
+      pitch += (targetY - pitch) * damping;
+      const rect = frame.getBoundingClientRect();
+      const scroll = frame.clientHeight ? Math.min(1, Math.max(0, -rect.top / frame.clientHeight)) : 0;
+      const entrySpread = Math.max(0, 1 - time / 1100) ** 3;
+      pulseBoost *= Math.exp(-dt / 350);
+
+      const spreadTarget = (isExploded ? 26 : 0) + pulseBoost;
+      if (moving) {
+        pose = [
+          time,
+          yaw + Math.sin(time / 3200) * 0.035 - scroll * 0.14 - entrySpread * 0.3,
+          pitch + scroll * 0.05,
+          entrySpread * 38 + Math.sin(time / 1450) * 3 - scroll * 14 + spreadTarget
+        ];
+      } else {
+        pose = [0, 0, 0, isExploded ? 26 : 0];
+      }
+
+      if (contourField && moving) {
+        const [clock, turn, tilt] = pose;
+        contourField.style.transform = `translate3d(${turn * 55}px, ${tilt * 85 + Math.sin(clock / 2600) * 14}px, 0)`;
+      }
+
+      const start = performance.now();
+      paint(
+        ctx,
+        ...pose,
+        activeMode,
+        document.documentElement.getAttribute('data-theme') === 'light',
+        !limitedDevice && !lowQuality
+      );
+      assemblyCanvas.classList.add('ready');
+
+      if (moving && performance.now() - start > 24 && ++slowFrames >= 8) {
+        lowQuality = true;
+        size();
+      }
+    }
+
+    function refresh() {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      if (visible && !document.hidden) raf = requestAnimationFrame(draw);
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    });
+    const ro = new ResizeObserver(size);
+
+    function resume() {
+      if (!frame) return;
+      io.observe(frame);
+      ro.observe(frame);
+      size();
+    }
+    resume();
+
+    hero?.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !canAnimate() || lowQuality || paused) return;
+      const rect = hero.getBoundingClientRect();
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.5;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.2;
+    });
+
+    hero?.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+    });
+
+    assemblyExplodeBtn?.addEventListener('click', () => {
+      isExploded = !isExploded;
+      activeMode = -1;
+      if (assemblyBadge) assemblyBadge.textContent = isExploded ? 'A² // EXPLODED' : 'A² // 3D STACK';
+      assemblyExplodeBtn.setAttribute('aria-pressed', String(isExploded));
+      assemblyExplodeBtn.textContent = isExploded ? 'Compact Stack' : 'Explode Layers';
+      pulseBoost = 10;
+      refresh();
+    });
+
+    assemblyPauseBtn?.addEventListener('click', () => {
+      paused = !paused;
+      assemblyPauseBtn.setAttribute('aria-pressed', String(paused));
+      assemblyPauseBtn.textContent = paused ? 'Play Motion' : 'Pause Motion';
+      refresh();
+    });
+
+    // Expose refresh when tabs switch
+    assemblyCanvas.addEventListener('a2stacks:mode-change', () => {
+      pulseBoost = 14;
+      refresh();
+    });
+
+    reducedMotionQuery?.addEventListener('change', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    document.addEventListener('a2stacks-theme-change', refresh);
+    window.addEventListener('pagehide', () => {
+      visible = false;
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      ro.disconnect();
+      assemblyCanvas.width = assemblyCanvas.height = 0;
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) resume();
+    });
   }
 
-  // 3. Hero Architecture Showcase Tabs (accessible keyboard arrow support)
-  const archTabs = Array.from(document.querySelectorAll('.arch-tab[role="tab"]'));
-  if (archTabs.length > 0) {
+  // 3. Hero Architecture Scenario Tabs (keyboard arrows + updates 3D canvas mode)
+  if (scenarioTabs.length > 0) {
     const activateTab = (tab, moveFocus = false) => {
       const targetId = tab.getAttribute('aria-controls');
-      archTabs.forEach((t) => {
+      const modeAttr = tab.getAttribute('data-scene-mode');
+      activeMode = modeAttr !== null ? Number(modeAttr) : -1;
+      if (assemblyBadge) {
+        const badges = { '-1': 'A² // 3D STACK', 0: 'A² // WEB', 1: 'A² // AI AGENT', 2: 'A² // CRM' };
+        assemblyBadge.textContent = badges[String(activeMode)] || 'A² // 3D STACK';
+      }
+      scenarioTabs.forEach((t) => {
         const selected = t === tab;
         t.setAttribute('aria-selected', String(selected));
         t.setAttribute('tabindex', selected ? '0' : '-1');
         const panel = document.getElementById(t.getAttribute('aria-controls') || '');
         if (panel) panel.hidden = panel.id !== targetId;
       });
+      assemblyCanvas?.dispatchEvent(new CustomEvent('a2stacks:mode-change'));
       if (moveFocus) tab.focus();
     };
 
-    archTabs.forEach((tab, index) => {
+    scenarioTabs.forEach((tab, index) => {
       tab.addEventListener('click', () => activateTab(tab, false));
       tab.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
           e.preventDefault();
-          activateTab(archTabs[(index + 1) % archTabs.length], true);
+          activateTab(scenarioTabs[(index + 1) % scenarioTabs.length], true);
         } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
           e.preventDefault();
-          activateTab(archTabs[(index - 1 + archTabs.length) % archTabs.length], true);
+          activateTab(scenarioTabs[(index - 1 + scenarioTabs.length) % scenarioTabs.length], true);
         } else if (e.key === 'Home') {
           e.preventDefault();
-          activateTab(archTabs[0], true);
+          activateTab(scenarioTabs[0], true);
         } else if (e.key === 'End') {
           e.preventDefault();
-          activateTab(archTabs[archTabs.length - 1], true);
+          activateTab(scenarioTabs[scenarioTabs.length - 1], true);
         }
       });
     });
   }
 
-  // 4. CADLAB Interactive Preview Switcher & 3D Perspective Toggle
+  // 4. CADLAB Interactive Preview Switcher (Real Screenshot + Architecture + Stack + 3D Tilt)
   const cadlabMockup = document.getElementById('cadlabMockup');
   const cadlabMockupFrame = document.getElementById('cadlabMockupFrame');
   const cadlab3dBtn = document.getElementById('cadlab3dBtn');
@@ -194,35 +268,12 @@ export function initAnimations() {
 
   const mockViews = {
     overview: `
-      <div class="mock-inner-nav">
-        <span class="mock-logo">CADLAB<span>.co.in</span></span>
-        <div class="mock-nav-links">
-          <span>HOME</span><span>CAPABILITIES</span><span>ABOUT</span><span class="mock-cta">CONSULT</span>
+      <div class="cadlab-capture-wrap">
+        <img src="/assets/photos/cadlab-home.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Live CADLAB corporate geospatial engineering homepage built by A2Stacks" class="cadlab-capture-img">
+        <div class="cadlab-capture-caption">
+          <span>Live Client Production &middot; cadlab.co.in</span>
+          <a href="https://cadlab.co.in/" target="_blank" rel="noopener noreferrer" class="cadlab-capture-link">Open Live Site ↗</a>
         </div>
-      </div>
-      <div class="mock-hero-layout">
-        <div class="mock-hero-text">
-          <div class="mock-kicker">ENGINEERING &amp; DIGITAL DESIGN</div>
-          <h4 class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></h4>
-          <p class="mock-copy">Computational modeling, design optimization, and digital engineering services.</p>
-          <div class="mock-btn-row">
-            <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mock-btn gold">Visit cadlab.co.in ↗</a>
-            <a href="/case-studies#cadlab" class="mock-btn outline">Read Case Study</a>
-          </div>
-        </div>
-        <div class="mock-hero-graphic" aria-hidden="true">
-          <div class="cube-3d">
-            <span class="cube-face cube-front"></span>
-            <span class="cube-face cube-back"></span>
-            <span class="cube-face cube-right"></span>
-            <span class="cube-face cube-left"></span>
-            <span class="cube-face cube-top"></span>
-            <span class="cube-face cube-bottom"></span>
-          </div>
-        </div>
-      </div>
-      <div class="mock-footer-strip">
-        <span>STATUS: LIVE PRODUCTION</span><span>RESPONSIVE LAYOUT</span><span>CLIENT: CADLAB.CO.IN</span>
       </div>`,
     metrics: `
       <div class="mock-inner-nav">
@@ -274,10 +325,16 @@ export function initAnimations() {
       </div>`
   };
 
+  function setCadlabView(viewKey) {
+    if (!cadlabMockup || !mockViews[viewKey]) return;
+    cadlabMockup.classList.toggle('is-capture', viewKey === 'overview');
+    cadlabMockup.innerHTML = mockViews[viewKey];
+  }
+
   reloadMockupBtn?.addEventListener('click', () => {
     const active = document.querySelector('.mock-tab-btn.active');
     const viewKey = active?.getAttribute('data-mock-view') || 'overview';
-    if (mockViews[viewKey] && cadlabMockup) cadlabMockup.innerHTML = mockViews[viewKey];
+    setCadlabView(viewKey);
   });
 
   mockTabs.forEach((tab) => {
@@ -290,7 +347,7 @@ export function initAnimations() {
         });
         this.classList.add('active');
         this.setAttribute('aria-pressed', 'true');
-        cadlabMockup.innerHTML = mockViews[viewKey];
+        setCadlabView(viewKey);
       }
     });
   });

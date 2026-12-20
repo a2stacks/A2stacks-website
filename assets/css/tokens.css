@@ -8,13 +8,13 @@ html[data-theme="dark"] {
   color-scheme: dark;
 
   /* Surface Palette — Obsidian Studio */
-  --bg-canvas: #0a0e17;
-  --bg-subtle: #0d121d;
-  --bg-surface: #101624;
-  --bg-elevated: #151d2e;
-  --bg-header: rgba(10, 14, 23, 0.9);
-  --bg-footer: #070a11;
-  --bg-input: #0b101a;
+  --bg-canvas: #060912;
+  --bg-subtle: #0b101c;
+  --bg-surface: #101727;
+  --bg-elevated: #151e32;
+  --bg-header: rgba(6, 9, 18, 0.88);
+  --bg-footer: #04060c;
+  --bg-input: #0a0f1a;
   --bg-overlay: rgba(4, 7, 13, 0.78);
 
   /* Text Palette — Verified WCAG AA/AAA Contrast on #0A0E17 & #101624 */
@@ -58,10 +58,14 @@ html[data-theme="dark"] {
   --border-default: rgba(244, 246, 250, 0.14);
   --border-strong: rgba(244, 246, 250, 0.26);
 
-  /* Subtle Structural Grid */
-  --hero-grid-line: rgba(229, 193, 108, 0.045);
-  --hero-radial: radial-gradient(ellipse 70% 55% at 75% 20%, rgba(94, 194, 230, 0.07), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 20% 0%, rgba(229, 193, 108, 0.06), transparent 60%);
+  /* Subtle Structural Grid & Layered Atmospheric Glows */
+  --hero-grid-line: rgba(229, 193, 108, 0.04);
+  --hero-radial: radial-gradient(ellipse 68% 58% at 74% 34%, rgba(94, 194, 230, 0.11), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 18% 12%, rgba(229, 193, 108, 0.09), transparent 62%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, rgba(18, 36, 66, 0.35), transparent 70%);
+  --section-glow: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(229, 193, 108, 0.04), transparent 70%);
+  --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --contour-stroke: rgba(94, 194, 230, 0.22);
 
   /* Shadows */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
@@ -192,9 +196,12 @@ html[data-theme="light"] {
   --border-default: rgba(17, 24, 39, 0.14);
   --border-strong: rgba(17, 24, 39, 0.26);
 
-  --hero-grid-line: rgba(17, 24, 39, 0.038);
-  --hero-radial: radial-gradient(ellipse 70% 55% at 75% 20%, rgba(14, 102, 133, 0.06), transparent 65%),
-    radial-gradient(ellipse 55% 45% at 20% 0%, rgba(138, 97, 22, 0.06), transparent 60%);
+  --hero-grid-line: rgba(17, 24, 39, 0.036);
+  --hero-radial: radial-gradient(ellipse 68% 58% at 74% 34%, rgba(14, 102, 133, 0.08), transparent 64%),
+    radial-gradient(ellipse 52% 48% at 18% 12%, rgba(138, 97, 22, 0.08), transparent 62%);
+  --section-glow: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(138, 97, 22, 0.04), transparent 70%);
+  --card-top-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --contour-stroke: rgba(138, 97, 22, 0.16);
 
   --shadow-sm: 0 2px 8px rgba(17, 24, 39, 0.05);
   --shadow-md: 0 10px 28px -10px rgba(17, 24, 39, 0.1);

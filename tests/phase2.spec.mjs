@@ -106,13 +106,14 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
 
   test('hero architecture preview tabs support keyboard arrow navigation', async ({ page }) => {
     await page.goto(BASE_URL);
+    const stackTab = page.locator('#arch-tab-stack');
     const webTab = page.locator('#arch-tab-web');
-    const erpTab = page.locator('#arch-tab-erp');
-    await webTab.focus();
+    await stackTab.focus();
     await page.keyboard.press('ArrowRight');
-    await expect(erpTab).toBeFocused();
-    await expect(erpTab).toHaveAttribute('aria-selected', 'true');
-    await expect(page.locator('#arch-panel-erp')).toBeVisible();
+    await expect(webTab).toBeFocused();
+    await expect(webTab).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#arch-panel-web')).toBeVisible();
+    await expect(page.locator('#assemblyCodeBadge')).toHaveText('A² // WEB');
   });
 
   test('unsupported performance claims are absent from homepage', async ({ page }) => {
@@ -123,30 +124,32 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
     expect(bodyText).not.toMatch(/99\.9%\s*Uptime/i);
   });
 
-  test('form accessibility basics: labels, required markers, and privacy link', async ({ page }) => {
+  test('form accessibility basics: labels, required markers, inline field errors, and privacy link', async ({
+    page
+  }) => {
     await page.goto(BASE_URL + '#contact');
     for (const id of ['userName', 'userEmail', 'userPhone', 'userService', 'userMessage']) {
       await expect(page.locator(`label[for="${id}"]`)).toHaveCount(1);
     }
     await expect(page.locator('#contactForm a[href="/privacy-policy"]')).toBeVisible();
+    await page.click('#submitBtn');
+    await expect(page.locator('#userName')).toHaveAttribute('aria-invalid', 'true');
+    await expect(page.locator('#userName-error')).toBeVisible();
   });
 
-  test('interactive 3D isometric stack, process stepper, CADLAB 3D toggle, and filters work', async ({ page }) => {
+  test('interactive 3D A2 assembly, CADLAB capture + 3D tilt, process stepper, and filters work', async ({ page }) => {
     await page.goto(BASE_URL);
 
-    // 3D stack explode & layer sync
-    await page.click('#stackExplodeBtn');
-    await expect(page.locator('#isoStack')).toHaveClass(/is-exploded/);
-    await expect(page.locator('#stackExplodeBtn')).toHaveAttribute('aria-pressed', 'true');
+    // 3D A2 assembly canvas renders & supports explode / pause controls
+    await expect(page.locator('#assembly')).toHaveClass(/ready/);
+    await page.click('#assemblyExplodeBtn');
+    await expect(page.locator('#assemblyExplodeBtn')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#assemblyCodeBadge')).toHaveText('A² // EXPLODED');
+    await page.click('#assemblyPauseBtn');
+    await expect(page.locator('#assemblyPauseBtn')).toHaveAttribute('aria-pressed', 'true');
 
-    await page.click('.iso-plate[data-layer="2"]');
-    await expect(page.locator('.iso-plate[data-layer="2"]')).toHaveClass(/is-active/);
-    await expect(page.locator('#arch-panel-web .arch-layer[data-layer="2"]')).toHaveClass(/is-active/);
-
-    await page.click('#stackResetBtn');
-    await expect(page.locator('#isoStack')).not.toHaveClass(/is-exploded/);
-
-    // CADLAB 3D tilt toggle
+    // CADLAB real capture & 3D tilt toggle
+    await expect(page.locator('#cadlabMockup img.cadlab-capture-img')).toBeVisible();
     await page.click('#cadlab3dBtn');
     await expect(page.locator('#cadlabMockupFrame')).toHaveClass(/is-3d/);
 

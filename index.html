@@ -266,6 +266,19 @@
   <main id="main-content">
     <!-- HERO -->
     <section class="hero" id="hero">
+      <div class="hero-contours" aria-hidden="true">
+        <svg viewBox="0 0 1440 720" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1">
+          <defs><path id="hero-wave" d="M-60 590 C350 420 470 890 860 420 S1300 20 1510 270"/></defs>
+          <g>
+            <use href="#hero-wave" transform="translate(0 -96)"/><use href="#hero-wave" transform="translate(0 -80)"/>
+            <use href="#hero-wave" transform="translate(0 -64)"/><use href="#hero-wave" transform="translate(0 -48)"/>
+            <use href="#hero-wave" transform="translate(0 -32)"/><use href="#hero-wave" transform="translate(0 -16)"/>
+            <use href="#hero-wave" transform="translate(0 0)"/><use href="#hero-wave" transform="translate(0 16)"/>
+            <use href="#hero-wave" transform="translate(0 32)"/><use href="#hero-wave" transform="translate(0 48)"/>
+            <use href="#hero-wave" transform="translate(0 64)"/><use href="#hero-wave" transform="translate(0 80)"/>
+          </g>
+        </svg>
+      </div>
       <div class="container">
         <div class="hero-inner">
           <div class="hero-content">
@@ -301,109 +314,100 @@
             </div>
           </div>
 
-          <!-- Interactive 3D Isometric Stack & Architecture Showcase -->
+          <!-- Interactive 3D A² Architecture Assembly & Scenario Explorer -->
           <div class="hero-visual">
-            <div class="arch-preview depth-card" aria-label="Interactive 3D architecture showcase">
+            <div class="arch-preview depth-card" aria-label="Interactive 3D A2Stacks architecture demonstration">
               <div class="arch-preview-head">
-                <span class="arch-preview-title">Interactive 3D Stack</span>
-                <span class="arch-preview-label">Illustrative View</span>
+                <span class="arch-preview-title">A² Architecture Assembly</span>
+                <span class="arch-preview-label" id="assemblyCodeBadge">A² // 3D STACK</span>
               </div>
 
-              <div class="iso-stage">
-                <div class="iso-scene" id="isoScene" title="Drag or move pointer to tilt 3D layers">
-                  <div class="iso-stack" id="isoStack">
-                    <button type="button" class="iso-plate iso-plate-1" data-layer="1" aria-pressed="false">
-                      <span class="iso-plate-code">01 &middot; BASE</span>
-                      <span class="iso-plate-name">Data, Auth &amp; Edge</span>
-                    </button>
-                    <button type="button" class="iso-plate iso-plate-2" data-layer="2" aria-pressed="false">
-                      <span class="iso-plate-code">02 &middot; CORE</span>
-                      <span class="iso-plate-name">Logic &amp; APIs</span>
-                    </button>
-                    <button type="button" class="iso-plate iso-plate-3 is-active" data-layer="3" aria-pressed="true">
-                      <span class="iso-plate-code">03 &middot; TOP</span>
-                      <span class="iso-plate-name">Client Interface</span>
-                    </button>
+              <div class="model-stage">
+                <svg class="still" aria-hidden="true" viewBox="0 0 640 492" fill="#101f32" stroke="#e5c16c" stroke-width="2">
+                  <path d="M320 238 535 340 320 442 105 340Z"/>
+                  <path stroke="#5ec2e6" d="M320 144 535 246 320 348 105 246Z"/>
+                  <path d="M320 50 535 152 320 254 105 152Z"/>
+                  <text x="320" y="175" text-anchor="middle" fill="#e5c16c" font-size="64">A²</text>
+                </svg>
+                <canvas id="assembly" width="640" height="492" aria-label="Interactive 3D A2Stacks 3-layer system stack"></canvas>
+              </div>
+
+              <div class="model-stage-toolbar">
+                <div class="model-stage-actions">
+                  <button type="button" class="iso-control-btn" id="assemblyExplodeBtn" aria-pressed="false">Explode Layers</button>
+                  <button type="button" class="iso-control-btn" id="assemblyPauseBtn" aria-pressed="false">Pause Motion</button>
+                </div>
+                <span class="iso-hint">Move pointer to orbit</span>
+              </div>
+
+              <div class="arch-tabs arch-tabs-4" role="tablist" aria-label="Example system architectures">
+                <button type="button" class="arch-tab" role="tab" id="arch-tab-stack" data-scene-mode="-1" aria-controls="arch-panel-stack" aria-selected="true" tabindex="0">A² Stack</button>
+                <button type="button" class="arch-tab" role="tab" id="arch-tab-web" data-scene-mode="0" aria-controls="arch-panel-web" aria-selected="false" tabindex="-1">Web</button>
+                <button type="button" class="arch-tab" role="tab" id="arch-tab-ai" data-scene-mode="1" aria-controls="arch-panel-ai" aria-selected="false" tabindex="-1">AI Agent</button>
+                <button type="button" class="arch-tab" role="tab" id="arch-tab-erp" data-scene-mode="2" aria-controls="arch-panel-erp" aria-selected="false" tabindex="-1">CRM</button>
+              </div>
+
+              <div class="arch-panel" role="tabpanel" id="arch-panel-stack" aria-labelledby="arch-tab-stack">
+                <div class="arch-panel-intro">
+                  <strong>Three-Layer Engineering Stack</strong>
+                  <span>Illustrative View</span>
+                </div>
+                <div class="arch-layers">
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">03</span>
+                    <div>
+                      <strong>Client Experience &amp; Interfaces</strong>
+                      <p>Accessible web frontends, responsive dashboards, and mobile touch interfaces built without bloat.</p>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">02</span>
+                    <div>
+                      <strong>Protected APIs &amp; Business Logic</strong>
+                      <p>Input validation, rate limiting, Turnstile verification, idempotent writes, and AI orchestration.</p>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">01</span>
+                    <div>
+                      <strong>Relational Data &amp; Reliable Delivery</strong>
+                      <p>PostgreSQL schemas, audit-safe persistence, automated retries, and clean repository handover.</p>
+                    </div>
                   </div>
                 </div>
-                <div class="iso-controls">
-                  <button type="button" class="iso-control-btn" id="stackExplodeBtn" aria-pressed="false">Explode Layers</button>
-                  <button type="button" class="iso-control-btn" id="stackResetBtn">Reset Angle</button>
-                  <span class="iso-hint">Drag or click a layer</span>
-                </div>
               </div>
 
-              <div class="arch-tabs" role="tablist" aria-label="Example system architectures">
-                <button type="button" class="arch-tab" role="tab" id="arch-tab-web" aria-controls="arch-panel-web" aria-selected="true" tabindex="0">Web Platform</button>
-                <button type="button" class="arch-tab" role="tab" id="arch-tab-erp" aria-controls="arch-panel-erp" aria-selected="false" tabindex="-1">Enterprise Portal</button>
-                <button type="button" class="arch-tab" role="tab" id="arch-tab-ai" aria-controls="arch-panel-ai" aria-selected="false" tabindex="-1">Applied AI</button>
-              </div>
-
-              <div class="arch-panel" role="tabpanel" id="arch-panel-web" aria-labelledby="arch-tab-web">
+              <div class="arch-panel" role="tabpanel" id="arch-panel-web" aria-labelledby="arch-tab-web" hidden>
                 <div class="arch-panel-intro">
                   <strong>CADLAB Corporate Platform</strong>
                   <span>Client Project &middot; Live</span>
                 </div>
                 <div class="arch-layers">
-                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
+                  <div class="arch-layer">
                     <span class="arch-layer-num">03</span>
-                    <span>
+                    <div>
                       <strong>Semantic Interface &amp; Responsive Layout</strong>
                       <p>Accessible HTML5 structure, design-token CSS, and mobile-first grids tuned for readability.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
+                    </div>
+                  </div>
+                  <div class="arch-layer">
                     <span class="arch-layer-num">02</span>
-                    <span>
+                    <div>
                       <strong>Modular Client Scripting &amp; SEO</strong>
                       <p>Lightweight Vanilla JS interactions, canonical URLs, structured metadata, and Open Graph tags.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
+                    </div>
+                  </div>
+                  <div class="arch-layer">
                     <span class="arch-layer-num">01</span>
-                    <span>
+                    <div>
                       <strong>Edge Static Delivery &amp; Inquiry Routing</strong>
                       <p>HTTPS static hosting with optimized WebP and vector assets plus direct lead capture.</p>
-                    </span>
-                  </button>
+                    </div>
+                  </div>
                 </div>
                 <div class="arch-panel-foot">
                   <span>cadlab.co.in</span>
                   <a href="/case-studies#cadlab" class="service-detail-link">Read case study &rarr;</a>
-                </div>
-              </div>
-
-              <div class="arch-panel" role="tabpanel" id="arch-panel-erp" aria-labelledby="arch-tab-erp" hidden>
-                <div class="arch-panel-intro">
-                  <strong>CTC Staff Management System</strong>
-                  <span>Institutional Portal</span>
-                </div>
-                <div class="arch-layers">
-                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
-                    <span class="arch-layer-num">03</span>
-                    <span>
-                      <strong>Role-Based Operations Interface</strong>
-                      <p>Separated from the public college site with dedicated dashboards for faculty and administrators.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
-                    <span class="arch-layer-num">02</span>
-                    <span>
-                      <strong>Attendance &amp; Roster Workflows</strong>
-                      <p>Digitized daily attendance tracking, scheduling records, and structured administrative actions.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
-                    <span class="arch-layer-num">01</span>
-                    <span>
-                      <strong>Authenticated Backend &amp; Data Access</strong>
-                      <p>Protected behind institutional login credentials to safeguard staff records and permissions.</p>
-                    </span>
-                  </button>
-                </div>
-                <div class="arch-panel-foot">
-                  <span>Founder Institutional Experience</span>
-                  <a href="/case-studies#ctc-sms" class="service-detail-link">Read case study &rarr;</a>
                 </div>
               </div>
 
@@ -413,31 +417,65 @@
                   <span>Independent Research</span>
                 </div>
                 <div class="arch-layers">
-                  <button type="button" class="arch-layer is-active" data-layer="3" aria-pressed="true">
+                  <div class="arch-layer">
                     <span class="arch-layer-num">03</span>
-                    <span>
+                    <div>
                       <strong>Structured Case Input Interface</strong>
                       <p>Responsive web client guiding practitioners through FIR scrutiny and bail-eligibility checks.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="2" aria-pressed="false">
+                    </div>
+                  </div>
+                  <div class="arch-layer">
                     <span class="arch-layer-num">02</span>
-                    <span>
+                    <div>
                       <strong>Dual-Regime Statutory Mapping</strong>
                       <p>Cross-references IPC/CrPC and BNS/BNSS sections via structured prompt pipelines.</p>
-                    </span>
-                  </button>
-                  <button type="button" class="arch-layer" data-layer="1" aria-pressed="false">
+                    </div>
+                  </div>
+                  <div class="arch-layer">
                     <span class="arch-layer-num">01</span>
-                    <span>
+                    <div>
                       <strong>Cloud Web Deployment</strong>
                       <p>Publicly deployed reference application hosted on Vercel for rapid legal research checks.</p>
-                    </span>
-                  </button>
+                    </div>
+                  </div>
                 </div>
                 <div class="arch-panel-foot">
                   <span>nyayavakil-legal-copilot.vercel.app</span>
                   <a href="/case-studies#nyayavakil" class="service-detail-link">Read case study &rarr;</a>
+                </div>
+              </div>
+
+              <div class="arch-panel" role="tabpanel" id="arch-panel-erp" aria-labelledby="arch-tab-erp" hidden>
+                <div class="arch-panel-intro">
+                  <strong>CTC Staff Management System</strong>
+                  <span>Institutional Portal</span>
+                </div>
+                <div class="arch-layers">
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">03</span>
+                    <div>
+                      <strong>Role-Based Operations Interface</strong>
+                      <p>Separated from the public college site with dedicated dashboards for faculty and administrators.</p>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">02</span>
+                    <div>
+                      <strong>Attendance &amp; Roster Workflows</strong>
+                      <p>Digitized daily attendance tracking, scheduling records, and structured administrative actions.</p>
+                    </div>
+                  </div>
+                  <div class="arch-layer">
+                    <span class="arch-layer-num">01</span>
+                    <div>
+                      <strong>Authenticated Backend &amp; Data Access</strong>
+                      <p>Protected behind institutional login credentials to safeguard staff records and permissions.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="arch-panel-foot">
+                  <span>Founder Institutional Experience</span>
+                  <a href="/case-studies#ctc-sms" class="service-detail-link">Read case study &rarr;</a>
                 </div>
               </div>
             </div>
@@ -533,41 +571,42 @@
         </div>
 
         <div class="services-grid-home reveal">
-          <article class="subpage-card">
+          <article class="subpage-card depth-card">
             <span class="subpage-card-num">01 &middot; Web Applications</span>
             <h3><a href="/web-development">Websites &amp; Custom Web Apps</a></h3>
-            <p>Responsive business websites, client portals, and API-driven web applications built for clarity, technical SEO, and maintainability.</p>
+            <p>Responsive business websites, client portals, and API-driven web applications built from scratch for clear messaging, technical SEO, and fast cross-device loading.</p>
             <div class="subpage-card-links">
               <a href="/web-development" class="service-detail-link">Explore Web Engineering &rarr;</a>
               <a href="#contact" class="service-action-link" data-select-service="Website design & development">Request Quote &rarr;</a>
             </div>
           </article>
 
-          <article class="subpage-card">
+          <article class="subpage-card depth-card">
             <span class="subpage-card-num">02 &middot; Enterprise &amp; CRM</span>
             <h3><a href="/enterprise-software">Custom CRM, ERP &amp; Internal Tools</a></h3>
-            <p>Tailored CRM pipelines, staff management portals, and operational dashboards without recurring per-seat SaaS licensing fees.</p>
+            <p>Tailored CRM pipelines, staff management portals, inventory trackers, and approval dashboards shaped to your exact operations without recurring per-seat SaaS fees.</p>
             <div class="subpage-card-links">
               <a href="/enterprise-software" class="service-detail-link">Explore Enterprise Systems &rarr;</a>
               <a href="#contact" class="service-action-link" data-select-service="Custom CRM system">Request Quote &rarr;</a>
             </div>
           </article>
 
-          <article class="subpage-card">
+          <article class="subpage-card depth-card">
             <span class="subpage-card-num">03 &middot; AI &amp; Automation</span>
             <h3><a href="/ai-development">AI Agents &amp; Workflow Automation</a></h3>
-            <p>Domain-grounded assistants, RAG document search, predictive analytics, and deterministic workflow automation across web and WhatsApp.</p>
+            <p>Domain-grounded assistants, RAG document search, predictive analytics, and deterministic workflow automation across web and WhatsApp with clear guardrails.</p>
             <div class="subpage-card-links">
               <a href="/ai-development" class="service-detail-link">Applied AI &rarr;</a>
               <a href="/ai-agents" class="service-detail-link">AI Agents &rarr;</a>
               <a href="/automation" class="service-detail-link">Automation &rarr;</a>
+              <a href="#contact" class="service-action-link" data-select-service="AI chatbot">Request Quote &rarr;</a>
             </div>
           </article>
 
-          <article class="subpage-card">
+          <article class="subpage-card depth-card">
             <span class="subpage-card-num">04 &middot; Mobile Apps</span>
             <h3><a href="/mobile-app-development">Android Mobile Applications</a></h3>
-            <p>Dependable native Android apps with responsive interfaces, background data sync, offline resilience, and Play Store release engineering.</p>
+            <p>Dependable native Android apps with responsive touch interfaces, background data sync, offline resilience, and end-to-end Google Play release engineering.</p>
             <div class="subpage-card-links">
               <a href="/mobile-app-development" class="service-detail-link">Explore Android Apps &rarr;</a>
               <a href="#contact" class="service-action-link" data-select-service="Android application">Request Quote &rarr;</a>
@@ -613,36 +652,13 @@
                   </div>
                 </div>
 
-                <div class="mockup-screen" id="cadlabMockup">
-                  <div class="mock-inner-nav">
-                    <span class="mock-logo">CADLAB<span>.co.in</span></span>
-                    <div class="mock-nav-links">
-                      <span>HOME</span><span>CAPABILITIES</span><span>ABOUT</span><span class="mock-cta">CONSULT</span>
+                <div class="mockup-screen is-capture" id="cadlabMockup">
+                  <div class="cadlab-capture-wrap">
+                    <img src="/assets/photos/cadlab-home.jpg" width="1280" height="800" loading="lazy" decoding="async" alt="Live CADLAB corporate geospatial engineering homepage built by A2Stacks" class="cadlab-capture-img">
+                    <div class="cadlab-capture-caption">
+                      <span>Live Client Production &middot; cadlab.co.in</span>
+                      <a href="https://cadlab.co.in/" target="_blank" rel="noopener noreferrer" class="cadlab-capture-link">Open Live Site ↗</a>
                     </div>
-                  </div>
-                  <div class="mock-hero-layout">
-                    <div class="mock-hero-text">
-                      <div class="mock-kicker">ENGINEERING &amp; DIGITAL DESIGN</div>
-                      <h4 class="mock-heading">Ideas Into<br><em>Tangible Reality.</em></h4>
-                      <p class="mock-copy">Computational modeling, design optimization, and digital engineering services.</p>
-                      <div class="mock-btn-row">
-                        <a href="https://cadlab.co.in" target="_blank" rel="noopener noreferrer" class="mock-btn gold">Visit cadlab.co.in ↗</a>
-                        <a href="/case-studies#cadlab" class="mock-btn outline">Read Case Study</a>
-                      </div>
-                    </div>
-                    <div class="mock-hero-graphic" aria-hidden="true">
-                      <div class="cube-3d">
-                        <span class="cube-face cube-front"></span>
-                        <span class="cube-face cube-back"></span>
-                        <span class="cube-face cube-right"></span>
-                        <span class="cube-face cube-left"></span>
-                        <span class="cube-face cube-top"></span>
-                        <span class="cube-face cube-bottom"></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="mock-footer-strip">
-                    <span>STATUS: LIVE PRODUCTION</span><span>RESPONSIVE LAYOUT</span><span>CLIENT: CADLAB.CO.IN</span>
                   </div>
                 </div>
               </div>

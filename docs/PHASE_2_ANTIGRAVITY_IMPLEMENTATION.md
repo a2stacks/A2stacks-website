@@ -21,10 +21,11 @@ Audited via source inspection and headless Chromium rendering across all 13 publ
 ## 2. Independent Design Concept — "Precision Architectural Studio"
 
 - Quiet, enterprise-grade software engineering aesthetic: subtle structural hairlines, intentional whitespace, disciplined visual hierarchy, and restrained elevation.
-- Preserves the authentic A2Stacks geometric stacked-plate SVG logo, Obsidian (`#0A0E17`) and Champagne Gold (`#E5C16C`) brand identity, with restrained Cyan (`#5EC2E6`) secondary accents.
-- Removed decorative gimmicks that detracted from credibility or performance: background constellation canvas, custom trailing cursor, 3D tilt mousemove loop, fake terminal typing simulator, and overlapping floating badges.
-- Replaced the hero terminal with an interactive **3D Isometric Stack Visualizer** (`#isoScene`, `#isoStack`, pure CSS 3D `preserve-3d` with explode/compact toggle, pointer parallax, drag orbit, reset angle, and synchronized layer inspection) paired with an accessible, tabbed **System Architecture Blueprint** (`ILLUSTRATIVE VIEW`) covering **CADLAB**, **CTC Staff Management System**, and **NyayaVakil**.
-- Added an interactive **6-face CSS 3D wireframe cube** and **3D Tilt** toggle (`#cadlab3dBtn`) in the CADLAB showcase, subtle cursor-tracked depth sheen (`.depth-card`) on desktop fine pointers, interactive **4-Phase Process Stepper** (`#processDetailPanel`), and interactive **Filter Bars** for Capabilities (`/services/`) and Additional Work (`/#work`).
+- Preserves the authentic A2Stacks geometric stacked-plate SVG logo, Obsidian (`#0A0E17` / `#060912`) and Champagne Gold (`#E5C16C`) brand identity, Warm Ivory (`#FAF8F3`) light theme, with restrained Cyan (`#5EC2E6`) secondary accents and subtle atmospheric topographic/contour wave layers (`.hero-contours`) framed cleanly without distracting full-page particle loops.
+- Removed decorative gimmicks that detracted from credibility or performance: background constellation canvas, custom trailing cursor, fake terminal typing simulator, and overlapping floating badges.
+- Replaced the hero terminal with an interactive **3D Orthographic A² PCB & Software Assembly** (`#assembly` `<canvas>` powered by `assets/js/stack.js` + `assets/js/animations.js`) featuring smooth pointer steering, `Explode Layers` / `Compact Stack` inspection, `Pause Motion`, a static SVG fallback under `prefers-reduced-motion`, and an accessible 4-tab **Engineering Stack Blueprint** (`A² Stack`, `Web`, `AI Agent`, `CRM`).
+- Integrated authentic CADLAB homepage production imagery (`assets/photos/cadlab-home.jpg`) into the CADLAB showcase alongside interactive `Overview`, `Architecture`, `Stack`, and `3D Tilt` (`#cadlab3dBtn`) views, plus an interactive **4-Phase Process Stepper** (`#processDetailPanel`), subtle pointer depth cards (`.depth-card`), and **Filter Bars** for Capabilities (`/services/`) and Additional Work (`/#work`).
+- Strengthened accessible contact form feedback in `assets/js/contact.js` with inline `.field-error` elements, `aria-invalid`, `aria-errormessage`, `aria-busy`, `aria-pressed` budget selection state, and narrow `#verification` `compact` Cloudflare Turnstile sizing while keeping all Phase 1 security protections untouched.
 - Replaced the fake animated metrics strip with a 4-column **Principles Strip** communicating verifiable engagement facts (`Direct Senior Engineers`, `Full Code Ownership`, `4 Core Practices`, `30-Day Launch Warranty`).
 - Clearly separated project attribution on both `/` and `/case-studies/` into:
   1. **A2Stacks Client Project** (`CADLAB`)
@@ -46,7 +47,7 @@ Audited via source inspection and headless Chromium rendering across all 13 publ
 - **Eliminated `!important` Light-Theme Hacks**: Both dark and light modes read strictly from semantic tokens.
 - **Safe CSS Minifier Fix**: Updated `scripts/build-css.mjs` to preserve mandatory whitespace around `+` and `-` operators inside `calc(...)` expressions (preventing broken `bottom: calc(...)` rules on mobile).
 - **Bundle Size Reduction**:
-  - `assets/style.min.css`: `187.1 KB` -> `80.7 KB` raw (`140.9 KB` -> `65.1 KB` minified, **-53.8%**)
+  - `assets/style.min.css`: `187.1 KB` -> `81.0 KB` raw (`140.9 KB` -> `65.3 KB` minified, **-53.7%**)
   - `assets/subpage.min.css`: `8.1 KB` -> `5.8 KB` raw (`6.0 KB` -> `4.6 KB` minified, **-23.3%**)
 - **Build-Time Static Partials**: Added `scripts/build-layout.mjs` and `partials/{header,drawer,footer,mobile-dock,chatbot}.html`, compiling identical static semantic navigation, active `aria-current="page"` indicators, theme toggles, mobile drawers, and footers (including `info@a2stacks.com`, `inquiry@a2stacks.com`, `career@a2stacks.com`, social profiles, Privacy Policy, Terms of Service, IST clock) into all 13 HTML pages with zero JS injection.
 
@@ -75,6 +76,8 @@ Stored in-repo under `docs/screenshots/baseline/` and `docs/screenshots/after/`:
 
 **Created:**
 - `assets/css/tokens.css`
+- `assets/js/stack.js`
+- `assets/photos/cadlab-home.jpg`
 - `partials/header.html`, `partials/drawer.html`, `partials/footer.html`, `partials/mobile-dock.html`, `partials/chatbot.html`
 - `scripts/build-layout.mjs`
 - `tests/phase2.spec.mjs`
@@ -84,12 +87,12 @@ Stored in-repo under `docs/screenshots/baseline/` and `docs/screenshots/after/`:
 **Modified:**
 - `assets/css/base.css`, `assets/css/components.css`, `assets/css/layouts.css`, `assets/css/responsive.css`, `assets/subpage.css`
 - Rebuilt bundles: `assets/style.css`, `assets/style.min.css`, `assets/subpage.min.css`
-- `assets/theme.js`, `assets/js/theme.js`, `assets/js/navigation.js`, `assets/js/animations.js`, `assets/js/chatbot.js`, `assets/js/config.js`
+- `assets/theme.js`, `assets/js/theme.js`, `assets/js/navigation.js`, `assets/js/animations.js`, `assets/js/chatbot.js`, `assets/js/config.js`, `assets/js/contact.js`
 - `scripts/build-css.mjs`, `package.json`
 - All 13 public HTML pages: `index.html`, `services/index.html`, `case-studies/index.html`, `insights/index.html`, `careers/index.html`, `web-development/index.html`, `ai-development/index.html`, `ai-agents/index.html`, `automation/index.html`, `enterprise-software/index.html`, `mobile-app-development/index.html`, `privacy-policy/index.html`, `terms/index.html`
 
 **Untouched (Phase 1 Backend Protection):**
-- `api/*`, `lib/*`, `supabase/*`, `assets/js/contact.js`, `vercel.json`, `robots.txt`, `sitemap.xml`
+- `api/*`, `lib/*`, `supabase/*`, `vercel.json`, `robots.txt`, `sitemap.xml`
 
 ---
 
@@ -132,10 +135,9 @@ Note: Full manual screen-reader (NVDA/VoiceOver) testing and `axe-core` CLI audi
 
 ## 8. Performance Measurements
 
-| CSS payload reduced | `146.9 KB` -> `69.7 KB` minified (`style.min.css` + `subpage.min.css`, **-52.6%** overall). |
+| CSS payload reduced | `146.9 KB` -> `69.9 KB` minified (`style.min.css` + `subpage.min.css`, **-52.4%** overall). |
 - Google Fonts reduced from 4 font families to 2 (`Playfair Display` + `Plus Jakarta Sans`).
-- Eliminated continuous `requestAnimationFrame` background particle canvas, custom cursor tracking loop, and mousemove 3D tilt handlers.
-- Removed hero terminal typing timers and animated counter loops.
+- Eliminated full-viewport continuous `requestAnimationFrame` background particle canvas, custom cursor tracking loop, and hero terminal typing/counter loops; replaced with an intersection-and-visibility-gated 3D A² assembly canvas (`#assembly`) that pauses cleanly off-screen or under `prefers-reduced-motion`.
 - **Note**: Live mobile Lighthouse scores (90+ / 95+ targets, LCP/CLS) could not be measured inside the offline sandbox and should be measured against the Vercel preview deployment URL after pushing.
 
 ---
@@ -151,7 +153,7 @@ Note: Full manual screen-reader (NVDA/VoiceOver) testing and `axe-core` CLI audi
 | HTML / JSON / XML static validation | PASS (13 HTML pages, JSON, `sitemap.xml`) |
 | Playwright E2E (`--workers=1`) | PASS (20/20 across `contact.spec.mjs`, `e2e.spec.mjs`, `phase2.spec.mjs`) |
 
-*Environment note*: Running `npm run test:e2e` with default multi-worker parallelism against Python's single-threaded `http.server` on Windows caused one transient cold-start timeout; re-running with `--workers=1` (as documented in `playwright.config.mjs`) passed all 19/19 tests deterministically.
+*Environment note*: Running `npm run test:e2e` with default multi-worker parallelism against Python's single-threaded `http.server` on Windows caused one transient cold-start timeout; re-running with `--workers=1` (as documented in `playwright.config.mjs`) passed all 20/20 tests deterministically.
 
 ---
 
@@ -192,4 +194,4 @@ This branch does not modify `main`, production credentials, or database schemas.
 
 ## 15. Final Release-Readiness Assessment
 
-**Ready for independent visual comparison and Vercel preview QA.** All critical visual defects, theme collisions, unsupported performance claims, subpage inconsistencies, mobile overlaps, and accessibility keyboard gaps are resolved, and all automated build, lint, unit, integration, static validation, and 19/19 Playwright E2E checks pass. Final Lighthouse scoring and manual screen-reader spot checks should be completed on the Vercel preview URL before merging.
+**Ready for independent visual comparison and Vercel preview QA.** All critical visual defects, theme collisions, unsupported performance claims, subpage inconsistencies, mobile overlaps, and accessibility keyboard gaps are resolved, and all automated build, lint, unit, integration, static validation, and 20/20 Playwright E2E checks pass. Final Lighthouse scoring and manual screen-reader spot checks should be completed on the Vercel preview URL before merging.
