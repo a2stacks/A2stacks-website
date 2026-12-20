@@ -102,20 +102,6 @@ export function initNavigation(userActivity, onSectionChange) {
     });
   }
 
-  const expandProjectsBtn = document.getElementById('expandProjectsBtn');
-  const pipelineSection = document.querySelector('.pipeline-section');
-  if (expandProjectsBtn && pipelineSection) {
-    expandProjectsBtn.addEventListener('click', () => {
-      const isExpanded = pipelineSection.classList.toggle('is-expanded');
-      expandProjectsBtn.setAttribute('aria-expanded', String(isExpanded));
-      const textSpan = expandProjectsBtn.querySelector('span:first-child');
-      const arrowSpan = expandProjectsBtn.querySelector('.arrow') || expandProjectsBtn.querySelector('span:last-child');
-      if (textSpan)
-        textSpan.textContent = isExpanded ? 'Collapse Projects' : 'View Full Engineering Portfolio (6 Projects)';
-      if (arrowSpan) arrowSpan.textContent = isExpanded ? '▴' : '▾';
-    });
-  }
-
   // 5. ScrollSpy
   const sections = document.querySelectorAll('section[id]');
   const navItems = document.querySelectorAll('.nav-links .nav-item');

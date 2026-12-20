@@ -71,6 +71,8 @@ function mount(paint) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const frame = canvas.parentElement;
+  const hero = frame.closest('.hero');
+  const field = hero.querySelector('.signal-field');
   const pause = frame.querySelector('button');
   let visible = false,
     paused = false,
@@ -119,6 +121,10 @@ function mount(paint) {
         assembly * 42 + Math.sin(time / 1450) * 3 - scroll * 18 + pulse
       ];
     } else if (!motion() || low) pose = [0, 0, 0, 0];
+    if (field) {
+      const [clock, turn, tilt] = pose;
+      field.style.transform = `translate3d(${turn * 75}px, ${tilt * 110 + Math.sin(clock / 2600) * 18}px, 0)`;
+    }
     paint(ctx, ...pose, mode, document.documentElement.dataset.theme === 'light', !limited && !low);
     canvas.classList.add('ready');
     if (moving && performance.now() - start > 24 && ++slow >= 8) {
@@ -142,20 +148,21 @@ function mount(paint) {
     size();
   }
   resume();
-  frame.addEventListener('pointermove', (e) => {
+  hero.addEventListener('pointermove', (e) => {
     if (e.pointerType === 'touch') return;
-    const rect = frame.getBoundingClientRect();
+    if (!motion() || low || paused) return;
+    const rect = hero.getBoundingClientRect();
     x = ((e.clientX - rect.left) / rect.width - 0.5) * 0.55;
     y = ((e.clientY - rect.top) / rect.height - 0.5) * 0.21;
   });
-  frame.addEventListener('pointerleave', () => {
+  hero.addEventListener('pointerleave', () => {
     x = 0;
     y = 0;
   });
   document.querySelectorAll('.flow-switch button').forEach((el, i) =>
     el.addEventListener('click', () => {
       mode = i;
-      frame.parentElement.querySelector('.flow-title span:last-child').textContent = 'A� / 0' + (i + 1);
+      frame.parentElement.querySelector('.flow-title span:last-child').textContent = 'A² / 0' + (i + 1);
       pulse = 16;
       refresh();
     })

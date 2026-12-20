@@ -57,3 +57,13 @@ test('Motion can be paused and resumed', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(button).toBeHidden();
 });
+
+test('Independent work expands with the keyboard', async ({ page }) => {
+  await page.goto(origin);
+  const work = page.locator('.work-index');
+  await expect(work.locator('.work-row:visible')).toHaveCount(2);
+  await work.locator('summary').press('Enter');
+  await expect(work.locator('.work-row:visible')).toHaveCount(6);
+  await work.locator('summary').press('Space');
+  await expect(work.locator('.work-row:visible')).toHaveCount(2);
+});
