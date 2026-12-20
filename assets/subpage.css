@@ -364,7 +364,7 @@ body.light-theme .service-detail-link {
   margin: 0;
 }
 
-.form-status-actions {
+.form-status-actions:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;

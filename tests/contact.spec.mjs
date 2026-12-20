@@ -39,9 +39,12 @@ for (const width of [390, 1280])
     await fill(page);
     await page.click('#submitBtn');
     await expect(page.locator('#submitBtn')).toBeDisabled();
+    await expect(page.locator('#formStatusActions')).toBeHidden();
     await page.locator('#contactForm').evaluate((f) => f.requestSubmit());
     release();
     await expect(page.locator('#formStatusTitle')).toContainText('unavailable');
+    await expect(page.locator('#retrySubmitBtn')).toBeVisible();
+    await expect(page.locator('#fallbackMailtoLink')).toBeVisible();
     await expect(page.locator('#userMessage')).toHaveValue('Build an assistant');
     await expect(page.locator('#fallbackMailtoLink')).toHaveAttribute('href', /^mailto:/);
     await page.click('#retrySubmitBtn');
@@ -49,6 +52,8 @@ for (const width of [390, 1280])
     await page.fill('#userMessage', 'Changed description');
     await page.click('#retrySubmitBtn');
     await expect(page.locator('#formStatusTitle')).toHaveText('Inquiry Received');
+    await expect(page.locator('#retrySubmitBtn')).toBeHidden();
+    await expect(page.locator('#fallbackMailtoLink')).toBeHidden();
     await expect(page.locator('#userName')).toHaveValue('');
     const keys = requests.map((r) => r.headers()['idempotency-key']);
     expect(keys).toHaveLength(3);
