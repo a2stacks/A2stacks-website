@@ -143,7 +143,7 @@
 /* Hero Section */
 .hero {
   position: relative;
-  padding: clamp(3.5rem, 6.5vw, 5.25rem) 0 clamp(3rem, 5.5vw, 4.25rem);
+  padding: clamp(1.5rem, 2.8vw, 2.2rem) 0 clamp(1.75rem, 3vw, 2.35rem);
   border-bottom: 1px solid var(--border-subtle);
   background-color: var(--bg-canvas);
   background-image: var(--hero-radial);
@@ -183,27 +183,37 @@
   position: relative;
   z-index: var(--z-base);
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: stretch;
+  gap: clamp(1.75rem, 3.8vw, 3.25rem);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-visual {
+  display: flex;
+  align-items: stretch;
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-size: var(--text-hero);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-3);
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.35vw, 1.125rem);
-  line-height: 1.72;
+  font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+  line-height: 1.62;
   color: var(--text-secondary);
-  max-width: 52ch;
-  margin-bottom: var(--space-8);
+  max-width: 54ch;
+  margin-bottom: var(--space-5);
 }
 
 .hero-actions {
@@ -211,16 +221,63 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-5);
+}
+
+.hero-focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  max-width: 54ch;
+  margin-bottom: var(--space-4);
+}
+
+.hero-focus-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  padding: 0.6rem 0.82rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+}
+
+.hero-focus-item:hover {
+  border-color: var(--accent-gold-border);
+  background: var(--bg-subtle);
+  transform: translateY(-1px);
+}
+
+.hero-focus-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.hero-focus-item strong {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-focus-item span:last-child {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  color: var(--text-muted);
 }
 
 .hero-proof-strip {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding-top: var(--space-6);
+  margin-top: auto;
+  padding-top: var(--space-5);
   border-top: 1px solid var(--border-subtle);
-  max-width: 52ch;
+  max-width: 54ch;
 }
 
 .proof-avatars {
@@ -264,8 +321,8 @@
 .principles-strip {
   position: relative;
   z-index: var(--z-base);
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: var(--space-8);
+  margin-top: clamp(1.75rem, 3vw, 2.35rem);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--border-default);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
