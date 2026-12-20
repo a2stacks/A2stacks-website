@@ -5,7 +5,7 @@
   "type": "module",
   "description": "A2Stacks Technologies static engineering studio website and serverless inquiry API",
   "scripts": {
-    "build": "node scripts/build-css.mjs",
+    "build": "node scripts/build-css.mjs && node scripts/check-storage.mjs",
     "test": "node --test tests/*.test.mjs",
     "lint": "node node_modules/eslint/bin/eslint.js assets/js api lib tests",
     "format": "node node_modules/prettier/bin/prettier.cjs --write \"assets/js/*.js\" \"api/*.js\" \"tests/*.mjs\" \"lib/*.js\"",
