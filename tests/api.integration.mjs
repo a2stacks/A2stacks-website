@@ -75,6 +75,9 @@ globalThis.fetch = async (url, { body, headers, signal }) => {
     });
   }
   if (url.startsWith('https://db.invalid/')) {
+    assert.match(url, /^https:\/\/db\.invalid\/rest\/v1\/rpc\/\w+$/);
+    assert.equal(headers.apikey, process.env.SUPABASE_SERVICE_ROLE_KEY.trim());
+    assert.equal(headers.Authorization, headers.apikey.startsWith('sb_secret_') ? undefined : 'Bearer ' + secret);
     if (fail === 'db') return Response.json({ error: secret }, { status: 503 });
     const fn = url.split('/').pop();
     const placeholders = Object.keys(args).map((key, i) => key + '=> $' + (i + 1));
@@ -151,6 +154,25 @@ test('verification required', async () => {
 test('outages fail closed with safe errors', async () => {
   for (fail of ['redis', 'db', 'timeout']) assert.equal((await request()).http, 503);
   assert.equal(keys.length, 0);
+});
+test('Data API and project URLs both reach the exact RPC route with either key format', async () => {
+  const base = process.env.SUPABASE_URL;
+  try {
+    for (const suffix of ['/', '/rest/v1', '/rest/v1/']) {
+      process.env.SUPABASE_URL = base + suffix;
+      for (const key of [secret, 'sb_secret_' + secret]) {
+        process.env.SUPABASE_SERVICE_ROLE_KEY = ' ' + key + '\n';
+        const result = await request();
+        assert.equal(result.http, 201);
+        assert.equal(result.body.notified, true);
+      }
+    }
+    process.env.SUPABASE_URL = base + '/unexpected';
+    assert.equal((await request()).http, 503);
+  } finally {
+    process.env.SUPABASE_URL = base;
+    process.env.SUPABASE_SERVICE_ROLE_KEY = secret;
+  }
 });
 test('parallel requests share a single record and notification, conflicting edit rejected', async () => {
   const key = randomUUID();
