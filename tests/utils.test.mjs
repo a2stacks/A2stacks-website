@@ -83,7 +83,7 @@ test('buildMailtoFallback encodes recipient and subject', () => {
     budget: 'MVP',
     message: 'Need a website.'
   });
-  assert.equal(url.startsWith('mailto:a2stacksofficial@gmail.com?subject='), true);
+  assert.equal(url.startsWith('mailto:inquiry@a2stacks.com?subject='), true);
 });
 
 test('findBotReply matches domain queries and falls back cleanly', () => {

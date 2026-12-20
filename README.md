@@ -80,6 +80,6 @@ This repository contains the ultra-luxurious, high-performance web experience fo
 
 ## ✦ Studio Contact
 
-- **Email**: [a2stacksofficial@gmail.com](mailto:a2stacksofficial@gmail.com)
+- **Email**: [info@a2stacks.com](mailto:info@a2stacks.com)
 - **Phone / WhatsApp**: [+91 79789 91323](https://wa.me/917978991323)
 - **Operational Hubs**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha

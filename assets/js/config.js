@@ -3,7 +3,7 @@
  * for A2Stacks Technologies.
  */
 
-export const CONTACT_EMAIL = 'a2stacksofficial@gmail.com';
+export const CONTACT_EMAIL = 'inquiry@a2stacks.com';
 export const CONTACT_PHONE = '+917978991323';
 export const WHATSAPP_NUMBER = '917978991323';
 
@@ -266,7 +266,7 @@ export const KNOWLEDGE_BASE = [
       'bharatpur'
     ],
     reply:
-      'Direct engineering communication channels:\n\n• **Email**: a2stacksofficial@gmail.com\n• **Call / WhatsApp**: +91 79789 91323\n• **Operational Hubs**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha\n\nWe guarantee a direct engineering response within 12 business hours!',
+      'Direct engineering communication channels:\n\n• **Email**: inquiry@a2stacks.com\n• **Call / WhatsApp**: +91 79789 91323\n• **Operational Hubs**: Angul, Odisha · Bharatpur, Bhubaneswar, Odisha\n\nWe guarantee a direct engineering response within 12 business hours!',
     actions: [
       { label: 'Chat on WhatsApp 💬', action: 'whatsapp', isWa: true },
       { label: 'Fill Inquiry Form ✍️', action: 'scroll', value: '#contact' }
