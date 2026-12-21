@@ -82,4 +82,4 @@ jobs:
           SERVER_PID=$!
           sleep 2
           trap 'kill "$SERVER_PID"' EXIT
-          npm run test:e2e
+          npm run test:e2e -- --workers=1

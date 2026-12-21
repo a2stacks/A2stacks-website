@@ -41,6 +41,13 @@ function attachVercelWebAnalytics() {
       (window.vaq = window.vaq || []).push(args);
     };
   }
+  window.va('beforeSend', (event) => {
+    const url = new URL(event.url, window.location.origin);
+    const campaign = sanitizeCampaignParams(url.search);
+    url.search = new URLSearchParams(campaign).toString();
+    url.hash = '';
+    return { ...event, url: url.toString() };
+  });
   if (!document.querySelector('script[src="/_vercel/insights/script.js"]')) {
     const s = document.createElement('script');
     s.defer = true;
@@ -79,7 +86,14 @@ export function trackConversion(eventName, metadata = {}, dedupKey = '') {
     window.dispatchEvent(new CustomEvent('a2stacks:conversion', { detail: payload }));
     if (typeof window.va === 'function') {
       try {
-        window.va('event', { name: payload.event, data: safeMeta });
+        // Standard Pro supports two event properties.
+        const data = Object.fromEntries(
+          ['utm_campaign', 'service', 'cta', 'utm_source', 'section', 'channel']
+            .filter((key) => safeMeta[key])
+            .slice(0, 2)
+            .map((key) => [key, safeMeta[key]])
+        );
+        window.va('event', { name: payload.event, data });
       } catch {
         /* Analytics must never affect delivery. */
       }
@@ -96,6 +110,14 @@ export function resetAnalyticsSessionForTests() {
 
 export function initAnalytics() {
   activeAttribution = typeof window !== 'undefined' ? sanitizeCampaignParams(window.location?.search) : {};
+  try {
+    const store = window.sessionStorage;
+    const key = 'a2stacks.campaign.v1';
+    if (Object.keys(activeAttribution).length) store.setItem(key, new URLSearchParams(activeAttribution).toString());
+    else activeAttribution = sanitizeCampaignParams(store.getItem(key));
+  } catch {
+    /* Storage may be unavailable in private browsing. */
+  }
   attachVercelWebAnalytics();
 
   const userActivity = {

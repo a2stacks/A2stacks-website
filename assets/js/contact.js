@@ -386,6 +386,7 @@ export function initContact() {
       const result = await response.json().catch(() => ({}));
       if (response.ok && result?.ok === true && result.stored === true) {
         lastSuccessfulSubmitAt = Date.now();
+        const confirmedKey = pending.key;
         pending = null;
         if (JSON.stringify(getFormData()) === snapshot) {
           contactForm.reset();
@@ -405,7 +406,7 @@ export function initContact() {
         trackConversion(
           'inquiry_success',
           { service: data.service, budget: data.budget, channel: 'email' },
-          pending?.key || snapshot
+          confirmedKey
         );
         return;
       }
