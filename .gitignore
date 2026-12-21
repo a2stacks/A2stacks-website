@@ -27,3 +27,4 @@ test-results/
 playwright-report/
 
 /assets/errors.js
+/dist/

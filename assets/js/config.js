@@ -351,7 +351,7 @@ export const KNOWLEDGE_BASE = [
   {
     keywords: ['price', 'pricing', 'cost', 'how much', 'budget', 'quote', 'rate', 'fee', 'charges', 'packages', '5999'],
     reply:
-      'We offer transparent, milestone-based pricing matched to your project scope:\n\n• **Business Websites**: Starting at **₹5,999** *(final quotation depends on project scope)*\n• **Custom Web Applications**: Scope-based quotation\n• **CRM, ERP & Enterprise Software**: Custom quotation\n• **AI Solutions & Android Apps**: Custom quotation\n\nAll scoped builds include a **30-day post-launch defect warranty** upon handover.',
+      'We offer transparent, milestone-based pricing matched to your project scope:\n\n• **Business Websites**: Starting at **₹5,999**. This covers one responsive page with up to five sections, a contact form and one revision. We deliver within five business days after you supply copy and images. Domain, hosting and paid integrations cost extra.\n• **Custom Web Applications**: Scope-based quotation\n• **CRM, ERP & Enterprise Software**: Custom quotation\n• **AI Solutions & Android Apps**: Custom quotation\n\nAll scoped builds include a **30-day post-launch defect warranty** upon handover.',
     actions: [
       { label: 'View Full Pricing Page', action: 'navigate', value: '/pricing' },
       { label: 'Request a Quote', action: 'scroll', value: '#contact' },

@@ -26,6 +26,7 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run check:links
+      - run: python3 scripts/check-seo.py
       - name: Run unit tests
         run: npm test
 
