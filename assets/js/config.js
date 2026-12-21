@@ -24,7 +24,9 @@ const PLAN_TO_SERVICE = {
   'business-website': 'Website design & development',
   'custom-web-app': 'Web software',
   'crm-erp': 'Custom CRM system',
-  'ai-android': 'AI chatbot'
+  'ai-android': 'AI chatbot',
+  ai: 'AI chatbot',
+  android: 'Android application'
 };
 
 export function resolvePlanToService(planSlug) {
@@ -51,17 +53,18 @@ export function buildSafeContactRedirectUrl(service = '', plan = '') {
 
 export function sanitizeCampaignParams(searchString) {
   const out = {};
-  const allowedKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
-  const params = new URLSearchParams(String(searchString || ''));
-  for (const key of allowedKeys) {
-    const raw = params.get(key);
-    if (!raw) continue;
-    const clean = raw
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, '')
-      .slice(0, 40);
-    if (clean) out[key] = clean;
+  const identifiers = {
+    utm_source: ['instagram', 'linkedin', 'facebook'],
+    utm_medium: ['paid_social', 'social', 'organic'],
+    utm_campaign: ['starter_5999', 'web_launch', 'q4_launch'],
+    utm_content: []
+  };
+  const params = new URLSearchParams(searchString || '');
+  for (const [key, approved] of Object.entries(identifiers)) {
+    const values = params.getAll(key);
+    if (values.length !== 1) continue;
+    const value = values[0].toLowerCase();
+    if (approved.includes(value)) out[key] = value;
   }
   return out;
 }

@@ -140,11 +140,15 @@ test('sanitizeCampaignParams accepts only strict allowlisted UTM values without 
   );
   assert.deepEqual(clean, {
     utm_source: 'instagram',
-    utm_medium: 'paid_social',
-    utm_campaign: 'website-5999script'
+    utm_medium: 'paid_social'
   });
   assert.equal('email' in clean, false);
   assert.equal('ref' in clean, false);
+  assert.deepEqual(
+    sanitizeCampaignParams('?utm_source=janedoe&utm_content=9000000000&utm_campaign=jane@example.com'),
+    {}
+  );
+  assert.deepEqual(sanitizeCampaignParams('?utm_source=instagram&utm_source=private'), {});
 });
 
 test('buildSafeContactRedirectUrl never embeds PII and allows only verified services or plans', () => {
