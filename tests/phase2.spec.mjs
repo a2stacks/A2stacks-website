@@ -29,7 +29,8 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
   test('homepage has zero horizontal overflow across all 9 target viewports', async ({ page }) => {
     for (const width of VIEWPORTS) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
+      await page.goto(BASE_URL, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
       const metrics = await page.evaluate(() => ({
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth

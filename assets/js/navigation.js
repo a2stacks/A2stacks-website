@@ -41,7 +41,7 @@ export function initNavigation(userActivity, onSectionChange) {
     menuToggle?.setAttribute('aria-expanded', 'true');
     menuToggle?.setAttribute('aria-label', 'Close navigation menu');
     document.body.classList.add('drawer-open');
-    window.setTimeout(() => drawerClose?.focus(), 60);
+    drawerClose?.focus();
   }
 
   function closeDrawer(restoreFocus = true) {
