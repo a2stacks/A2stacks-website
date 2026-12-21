@@ -8,7 +8,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "node scripts/build-layout.mjs && node scripts/build-errors.mjs && node scripts/build-css.mjs && node scripts/check-storage.mjs",
+    "build": "node scripts/build-layout.mjs && node scripts/build-errors.mjs && node scripts/build-css.mjs && node scripts/check-storage.mjs && node scripts/seo.mjs",
     "test": "node --test tests/*.test.mjs",
     "lint": "node node_modules/eslint/bin/eslint.js assets/js api lib tests scripts",
     "format": "node node_modules/prettier/bin/prettier.cjs --write \"assets/js/*.js\" \"api/*.js\" \"tests/*.mjs\" \"lib/*.js\"",
