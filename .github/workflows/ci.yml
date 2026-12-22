@@ -104,7 +104,7 @@ jobs:
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
           export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
-          python3 scripts/budgets.py
+          LIGHTHOUSE_HOSTED=1 python3 scripts/budgets.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

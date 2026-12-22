@@ -11,7 +11,7 @@ out.mkdir(parents=True, exist_ok=True)
 failed = []
 # Match Playwright's launch mode only on disposable hosted Linux runners.
 flags = "--headless"
-if os.getenv("RUNNER_ENVIRONMENT") == "github-hosted" and os.getenv("RUNNER_OS") == "Linux":
+if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("LIGHTHOUSE_HOSTED") == "1" and os.getenv("RUNNER_OS") == "Linux":
     flags += " --no-sandbox --disable-dev-shm-usage"
 limits = dict(total=650000, script=150000, stylesheet=95000, font=120000,
               image=250000, requests=32, lcp=4000, tbt=600, cls=0.15)
