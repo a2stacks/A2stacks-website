@@ -3,37 +3,143 @@
  * Strictly avoids recording PII, form field contents, or raw query strings.
  */
 
-import { sanitizeCampaignParams } from './config.js';
+import { ALLOWED_SERVICES, BUDGET_TIERS, sanitizeCampaignParams } from './config.js';
 
-const ALLOWED_META_KEYS = new Set([
-  'cta',
-  'service',
-  'budget',
-  'channel',
-  'section',
-  'status',
-  'plan',
-  'case_study',
-  'page_path',
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_content'
+export const events = Object.freeze({
+  page_view: [],
+  cta_click: ['cta'],
+  service_select: ['service', 'section'],
+  pricing_view: ['section'],
+  case_study_view: ['case_study', 'section'],
+  chatbot_open: [],
+  chatbot_interaction: [],
+  contact_form_start: ['section'],
+  inquiry_attempt: ['service', 'budget', 'channel'],
+  inquiry_success: ['service', 'budget', 'channel'],
+  inquiry_failure: ['service', 'budget', 'channel', 'status'],
+  whatsapp_click: ['section', 'channel', 'service', 'budget'],
+  email_click: [],
+  faq_expand: []
+});
+const paths = new Set([
+  '/',
+  '/ai-agents',
+  '/ai-development',
+  '/automation',
+  '/careers',
+  '/case-studies',
+  '/enterprise-software',
+  '/insights',
+  '/mobile-app-development',
+  '/pricing',
+  '/privacy-policy',
+  '/services',
+  '/terms',
+  '/web-development'
 ]);
-
+const allowed = {
+  cta: [
+    'case_study_cadlab_quote',
+    'hero_case_studies',
+    'hero_consultation',
+    'home_pricing_ai',
+    'home_pricing_android',
+    'home_pricing_crm',
+    'home_pricing_full_page',
+    'home_pricing_webapp',
+    'home_pricing_website',
+    'pricing_card_ai',
+    'pricing_card_android',
+    'pricing_card_crm',
+    'pricing_card_webapp',
+    'pricing_card_website',
+    'pricing_hero_starter',
+    'pricing_hero_whatsapp',
+    'pricing_proof_cases',
+    'pricing_proof_quote',
+    'services_ai_quote',
+    'services_android_quote',
+    'services_crm_quote',
+    'services_view_all',
+    'services_view_pricing',
+    'services_web_quote',
+    'web_dev_pricing',
+    'web_dev_quote'
+  ],
+  service: ALLOWED_SERVICES,
+  budget: BUDGET_TIERS,
+  channel: ['assistant', 'whatsapp', 'assistant_draft', 'direct_link', 'email'],
+  section: [
+    'assistant',
+    'contact',
+    'contact_form',
+    'pricing_page',
+    'pricing',
+    'case_studies',
+    'hero',
+    'services',
+    'work',
+    'engineers',
+    'faq',
+    'about',
+    'process'
+  ],
+  case_study: ['directory', 'cadlab_live', 'cadlab_overview', 'cadlab_metrics', 'cadlab_tech'],
+  status: ['400', '401', '403', '409', '413', '422', '429', '500', '502', '503', '504', 'network_error']
+};
+let activity;
+function referral() {
+  try {
+    const host = new URL(document.referrer).hostname.replace(/^www[.]/, '');
+    if (host === location.hostname) return '';
+    if (
+      [
+        'google.com',
+        'google.co.in',
+        'bing.com',
+        'linkedin.com',
+        'instagram.com',
+        'facebook.com',
+        'x.com',
+        't.co'
+      ].includes(host)
+    )
+      return host;
+    return 'other';
+  } catch {
+    return '';
+  }
+}
+function seen(key, eventName) {
+  const fullKey = eventName + '::' + key;
+  if (sessionTrackedKeys.has(fullKey)) return true;
+  sessionTrackedKeys.add(fullKey);
+  if (eventName === 'inquiry_success') {
+    try {
+      const storageKey = 'a2stacks.receipts.v1';
+      const saved = JSON.parse(sessionStorage.getItem(storageKey) || '[]');
+      if (saved.includes(key)) return true;
+      sessionStorage.setItem(storageKey, JSON.stringify([...saved.slice(-49), key]));
+    } catch {
+      /* In-memory fallback */
+    }
+  }
+  return false;
+}
 const sessionTrackedKeys = new Set();
 let activeAttribution = {};
 
 function currentSafePath() {
   if (typeof window === 'undefined' || !window.location) return '/';
   const raw = window.location.pathname || '/';
-  return raw.slice(0, 60);
+  const path = raw.replace(/\/$/, '') || '/';
+  return paths.has(path) ? path : '/';
 }
 
 function attachVercelWebAnalytics() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const host = window.location?.hostname || '';
-  const isDeployedHost = host === 'a2stacks.com' || host.endsWith('.vercel.app');
+  const isDeployedHost = host === 'a2stacks.com';
   if (!isDeployedHost) return;
 
   if (typeof window.va !== 'function') {
@@ -43,10 +149,11 @@ function attachVercelWebAnalytics() {
   }
   window.va('beforeSend', (event) => {
     const url = new URL(event.url, window.location.origin);
+    url.pathname = currentSafePath();
     const campaign = sanitizeCampaignParams(url.search);
     url.search = new URLSearchParams(campaign).toString();
     url.hash = '';
-    return { ...event, url: url.toString() };
+    return { ...event, url: url.toString(), referrer: '' };
   });
   if (!document.querySelector('script[src="/_vercel/insights/script.js"]')) {
     const s = document.createElement('script');
@@ -57,24 +164,9 @@ function attachVercelWebAnalytics() {
 }
 
 export function trackConversion(eventName, metadata = {}, dedupKey = '') {
-  if (dedupKey) {
-    const fullKey = `${eventName}::${dedupKey}`;
-    if (sessionTrackedKeys.has(fullKey)) return null;
-    sessionTrackedKeys.add(fullKey);
-  }
-
-  const combined = {
-    page_path: currentSafePath(),
-    ...activeAttribution,
-    ...(metadata || {})
-  };
-
-  const safeMeta = {};
-  for (const [key, value] of Object.entries(combined)) {
-    if (ALLOWED_META_KEYS.has(key) && typeof value === 'string' && value.trim()) {
-      safeMeta[key] = value.trim().slice(0, 80);
-    }
-  }
+  if (!Object.hasOwn(events, eventName) || (dedupKey && seen(dedupKey, eventName))) return null;
+  const safeMeta = { page_path: currentSafePath(), ...activeAttribution };
+  for (const key of events[eventName]) if (allowed[key].includes(metadata?.[key])) safeMeta[key] = metadata[key];
 
   const payload = {
     event: String(eventName),
@@ -84,7 +176,7 @@ export function trackConversion(eventName, metadata = {}, dedupKey = '') {
 
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('a2stacks:conversion', { detail: payload }));
-    if (typeof window.va === 'function') {
+    if (window.location?.hostname === 'a2stacks.com' && eventName !== 'page_view' && typeof window.va === 'function') {
       try {
         // Standard Pro supports two event properties.
         const data = Object.fromEntries(
@@ -104,11 +196,13 @@ export function trackConversion(eventName, metadata = {}, dedupKey = '') {
 }
 
 export function resetAnalyticsSessionForTests() {
+  activity = undefined;
   sessionTrackedKeys.clear();
   activeAttribution = {};
 }
 
 export function initAnalytics() {
+  if (activity) return activity;
   activeAttribution = typeof window !== 'undefined' ? sanitizeCampaignParams(window.location?.search) : {};
   try {
     const store = window.sessionStorage;
@@ -118,12 +212,38 @@ export function initAnalytics() {
   } catch {
     /* Storage may be unavailable in private browsing. */
   }
-  attachVercelWebAnalytics();
+  const source = referral();
+  try {
+    const refKey = 'a2stacks.referral.v1';
+    if (source) sessionStorage.setItem(refKey, source);
+    const prior = source || sessionStorage.getItem(refKey);
+    if (
+      [
+        'google.com',
+        'google.co.in',
+        'bing.com',
+        'linkedin.com',
+        'instagram.com',
+        'facebook.com',
+        'x.com',
+        't.co',
+        'other'
+      ].includes(prior)
+    )
+      activeAttribution.referral = prior;
+  } catch {
+    if (source) activeAttribution.referral = source;
+  }
+  try {
+    attachVercelWebAnalytics();
+  } catch {
+    /* Provider unavailable */
+  }
 
   const userActivity = {
     currentSection: 'hero',
     visitedSections: new Set(['hero']),
-    timeOnSite: 0,
+
     serviceInterests: [],
     conversionEvents: [],
     attribution: { ...activeAttribution },
@@ -131,10 +251,11 @@ export function initAnalytics() {
     hasInteractedWithBot: false
   };
 
-  setInterval(() => {
-    userActivity.timeOnSite++;
-  }, 1000);
-
+  activity = userActivity;
+  document.addEventListener('click', (event) => {
+    if (event.target.closest?.('a[href^="mailto:"]')) trackConversion('email_click');
+    if (event.target.closest?.('.faq-trigger[aria-expanded="true"]')) trackConversion('faq_expand');
+  });
   window.addEventListener('a2stacks:conversion', (e) => {
     if (userActivity.conversionEvents.length < 100) {
       userActivity.conversionEvents.push(e.detail);
@@ -142,6 +263,7 @@ export function initAnalytics() {
   });
 
   // Track /pricing view once per load; also track #pricing section when scrolled into view on /
+  trackConversion('page_view');
   const path = currentSafePath();
   if (path === '/pricing' || path === '/pricing/') {
     trackConversion('pricing_view', { section: 'pricing_page' }, 'pricing_page');

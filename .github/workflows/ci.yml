@@ -78,9 +78,36 @@ jobs:
 
       - name: Run Playwright E2E suite against local static server
         run: |
-          node scripts/build-errors.mjs
-          python3 -m http.server 4173 >/dev/null 2>&1 &
+          npm run build
+          python3 scripts/serve.py >/dev/null 2>&1 &
           SERVER_PID=$!
           sleep 2
           trap 'kill "$SERVER_PID"' EXIT
           npm run test:e2e -- --workers=1
+
+  performance:
+    name: Mobile performance budgets
+    needs: build-and-unit-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npm run build
+      - name: Measure built pages
+        run: |
+          python3 scripts/serve.py >/dev/null 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          export CHROME_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          LIGHTHOUSE_HOSTED=1 python3 scripts/budgets.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-mobile
+          path: scratch/lighthouse/*.json
+          retention-days: 14

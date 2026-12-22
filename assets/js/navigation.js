@@ -142,6 +142,15 @@ export function initNavigation(userActivity, onSectionChange) {
       istClock.textContent = 'Odisha (IST)';
     }
   }
-  updateISTClock();
-  if (istClock) setInterval(updateISTClock, 1000);
+  if (istClock) {
+    let timer;
+    const syncClock = () => {
+      clearInterval(timer);
+      if (document.hidden) return;
+      updateISTClock();
+      timer = setInterval(updateISTClock, 1000);
+    };
+    document.addEventListener('visibilitychange', syncClock);
+    syncClock();
+  }
 }

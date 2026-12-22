@@ -90,7 +90,7 @@ test('contact CTA and WhatsApp draft', async ({ page, context }) => {
 test('main navigation and mobile drawer', async ({ page }) => {
   await page.goto(base);
   await page.click('#navLinks a[href="/services"]');
-  await expect(page).toHaveURL(base + '/services/');
+  await expect(page).toHaveURL(base + '/services');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);
   await page.click('#menuToggle');
