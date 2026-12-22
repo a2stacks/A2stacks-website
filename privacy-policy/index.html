@@ -8,12 +8,10 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="alternate icon" href="/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.min.css?v=5.0">
   <link rel="stylesheet" href="/assets/subpage.min.css?v=5.0">
   <script src="/assets/theme.js?v=5.0"></script>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" crossorigin>
   <title>Privacy Policy | A2Stacks Technologies</title>
   <link rel="canonical" href="https://a2stacks.com/privacy-policy">
   <meta name="description" content="Learn how we handle inquiry details, campaign attribution, browser storage, analytics and customer communications.">
@@ -256,7 +254,7 @@
           <article class="subpage-card">
             <span class="subpage-card-num">03 · PROCESSING, STORAGE &amp; SECURITY</span>
             <h2 style="font-size:1.25rem;line-height:1.35">Minimal Browser Storage &amp; Inquiry Delivery</h2>
-            <p>We do not use advertising cookies or third-party tracking pixels. We save your theme in <code>localStorage</code>. To understand which campaigns lead to inquiries, we keep approved campaign identifiers in <code>sessionStorage</code> as you navigate this tab. A new recognized campaign replaces the previous set. Closing the tab normally clears it. Forms work when storage is blocked. We measure privacy-safe first-party conversion funnel events (such as pricing views, button clicks, inquiry attempts, and confirmed storage receipts) alongside allowlisted campaign parameters (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>), never collecting names, email addresses, phone numbers, or form text in analytics. On deployed Vercel production/preview hosts, we send page views and selected event metadata to Vercel Web Analytics. Event reporting depends on our hosting plan. Sentry receives filtered error reports. Cloudflare Turnstile processes browser and network signals for spam prevention. Our Vercel API temporarily counts requests in Upstash Redis using a keyed hash of your IP address. We store submitted briefs and notification status in Supabase PostgreSQL. Our server sends team notifications through Resend or, if configured, Web3Forms. When you open a manual email or WhatsApp draft, your chosen app receives the details you entered. You must send the draft yourself.</p>
+            <p>We do not use advertising cookies or third-party tracking pixels. We save your theme in <code>localStorage</code>. To understand which campaigns lead to inquiries, we keep approved campaign identifiers in <code>sessionStorage</code> as you navigate this tab. A new recognized campaign replaces the previous set. We also keep a broad referral source and up to 50 local submission keys in this tab to avoid counting a receipt twice. These keys stay out of analytics reports. Closing the tab normally clears this data. Forms work when storage is blocked. We measure privacy-safe first-party conversion funnel events (such as pricing views, button clicks, inquiry attempts, and confirmed storage receipts) alongside allowlisted campaign parameters (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>), never collecting names, email addresses, phone numbers, or form text in analytics. On our production website, we send page views and selected event metadata to Vercel Web Analytics. Event reporting depends on our hosting plan. Sentry receives filtered error reports. Cloudflare Turnstile processes browser and network signals for spam prevention. Our Vercel API temporarily counts requests in Upstash Redis using a keyed hash of your IP address. We store submitted briefs and notification status in Supabase PostgreSQL. Our server sends team notifications through Resend or, if configured, Web3Forms. When you open a manual email or WhatsApp draft, your chosen app receives the details you entered. You must send the draft yourself.</p>
           </article>
           <article class="subpage-card">
             <span class="subpage-card-num">04 · DATA RIGHTS &amp; CONTACT</span>

@@ -150,6 +150,7 @@ export function initChatbot(userActivity, contactApi) {
   }
 
   function openChatWindow() {
+    if (!isChatOpen) trackConversion('chatbot_open');
     isChatOpen = true;
     aaChatbotWindow?.classList.add('open');
     aaChatbotWindow?.setAttribute('aria-hidden', 'false');
@@ -392,6 +393,7 @@ export function initChatbot(userActivity, contactApi) {
     const text = overrideQuery || chatInput?.value?.trim();
     if (!text) return;
 
+    trackConversion('chatbot_interaction');
     if (userActivity) userActivity.hasInteractedWithBot = true;
     appendMessage('user', text);
     if (!overrideQuery && chatInput) chatInput.value = '';
@@ -498,6 +500,5 @@ export function initChatbot(userActivity, contactApi) {
     initChatConversation();
   });
 
-  initChatConversation();
   return { updateSpeechBubble };
 }

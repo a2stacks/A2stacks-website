@@ -170,7 +170,7 @@ textarea:focus-visible {
   .reveal-ready .reveal {
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+    transition: transform 0.55s var(--ease-out);
   }
 
   .reveal-ready .reveal.visible,

@@ -8,9 +8,19 @@ init({
   sendClientReports: false,
   beforeSend: (event) => cleanEvent(event, 'Browser exception', location.origin)
 });
+const reported = new WeakSet();
+function report(error) {
+  if (reported.has(error)) return;
+  reported.add(error);
+  try {
+    captureException(error);
+  } catch {
+    // A monitoring outage must not generate another exception.
+  }
+}
 window.addEventListener('error', (e) => {
-  if (e.error instanceof Error) captureException(e.error);
+  if (e.error instanceof Error) report(e.error);
 });
 window.addEventListener('unhandledrejection', (e) =>
-  captureException(e.reason instanceof Error ? e.reason : new Error('Unhandled rejection'))
+  report(e.reason instanceof Error ? e.reason : new Error('Unhandled rejection'))
 );

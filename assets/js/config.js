@@ -54,8 +54,8 @@ export function buildSafeContactRedirectUrl(service = '', plan = '') {
 export function sanitizeCampaignParams(searchString) {
   const out = {};
   const identifiers = {
-    utm_source: ['instagram', 'linkedin', 'facebook'],
-    utm_medium: ['paid_social', 'social', 'organic'],
+    utm_source: ['instagram', 'linkedin', 'facebook', 'x', 'google', 'bing'],
+    utm_medium: ['paid_social', 'social', 'organic', 'referral', 'cpc'],
     utm_campaign: ['starter_5999', 'web_launch', 'q4_launch'],
     utm_content: []
   };

@@ -34,6 +34,7 @@ export function initAnimations() {
     );
     revealElements.forEach((el) => observer.observe(el));
     setTimeout(() => {
+      observer.disconnect();
       revealElements.forEach((el) => el.classList.add('is-visible', 'visible'));
     }, 1200);
   }
@@ -79,7 +80,10 @@ export function initAnimations() {
 
     function size() {
       if (!frame) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, limitedDevice || lowQuality ? 1 : 2);
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        limitedDevice || lowQuality ? 1 : window.innerWidth < 760 ? 1.5 : 2
+      );
       const width = Math.min(1280, Math.round(frame.clientWidth * dpr));
       if (!width) return;
       assemblyCanvas.width = width;
@@ -96,7 +100,7 @@ export function initAnimations() {
 
       const dt = prev ? Math.min(64, now - prev) : 16;
       if (moving) raf = requestAnimationFrame(draw);
-      if (prev && moving && dt < (window.innerWidth < 760 ? 32 : 22)) return;
+      if (prev && moving && dt < (window.innerWidth < 760 ? 40 : 30)) return;
       prev = now;
       if (moving) time += dt;
 

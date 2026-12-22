@@ -49,8 +49,8 @@ test.describe('Phase 3 Conversion Optimization & Guided Assistant Regression Sui
     await page.click('a[data-track-cta="pricing_hero_starter"]');
     await page.waitForURL(/#contact$/);
     expect(page.url()).toContain('plan=business-website');
-    const attribution = await page.evaluate(async () =>
-      (await import('/assets/js/analytics.js')).trackConversion('test')
+    const attribution = await page.evaluate(
+      async () => (await import('/assets/js/analytics.js')).initAnalytics().attribution
     );
     expect(attribution.utm_source).toBe('facebook');
     expect(attribution.utm_campaign).toBe('web_launch');
