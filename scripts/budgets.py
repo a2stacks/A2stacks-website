@@ -1,5 +1,6 @@
 """Run pinned Lighthouse against scripts/serve.py, retaining raw reports."""
 import json
+import os
 import statistics
 import subprocess
 from pathlib import Path
@@ -8,6 +9,10 @@ from shutil import which
 out = Path("scratch/lighthouse")
 out.mkdir(parents=True, exist_ok=True)
 failed = []
+# Match Playwright's launch mode only on disposable hosted Linux runners.
+flags = "--headless"
+if os.getenv("RUNNER_ENVIRONMENT") == "github-hosted" and os.getenv("RUNNER_OS") == "Linux":
+    flags += " --no-sandbox --disable-dev-shm-usage"
 limits = dict(total=650000, script=150000, stylesheet=95000, font=120000,
               image=250000, requests=32, lcp=4000, tbt=600, cls=0.15)
 for asset in Path("dist/public/assets").rglob("*"):
@@ -20,7 +25,7 @@ for route in ("", "pricing", "web-development", "ai-agents"):
         file = out / f"{route or 'home'}-{i}.json"
         subprocess.run([which("npx"), "--yes", "lighthouse@13.9.1",
                         "http://127.0.0.1:4173/" + route, "--quiet",
-                        "--chrome-flags=--headless",
+                        f"--chrome-flags={flags}",
                         "--only-categories=performance", "--output=json",
                         f"--output-path={file}"], check=True, timeout=120)
         report = json.loads(file.read_text(encoding="utf8"))
