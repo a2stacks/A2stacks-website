@@ -225,3 +225,45 @@ test('outbox failure rolls back inquiry insert', async () => {
     await db.exec('alter table inquiry_jobs drop constraint simulate_failure');
   }
 });
+
+test('bounded concurrent bursts recover after dependency faults', { timeout: 15000 }, async (t) => {
+  for (const concurrency of [1, 5, 10, 20]) {
+    const key = randomUUID();
+    const beforeMail = keys.length;
+    const results = await Promise.all(
+      Array.from({ length: concurrency }, async () => {
+        const start = performance.now();
+        const response = await request(payload, key);
+        return { status: response.http, ms: performance.now() - start };
+      })
+    );
+    const times = results.map((r) => r.ms).sort((a, b) => a - b);
+    assert.equal(results.filter((r) => r.status === 201).length, 1);
+    assert.ok(results.every((r) => [200, 201].includes(r.status)));
+    assert.equal(keys.length - beforeMail, 1);
+    assert.equal(
+      (await db.query('select count(*)::int as n from inquiries where submission_key=$1', [key])).rows[0].n,
+      1
+    );
+    t.diagnostic(
+      JSON.stringify({
+        concurrency,
+        accepted: results.length,
+        medianMs: times[Math.ceil(times.length / 2) - 1],
+        p95Ms: times[Math.ceil(times.length * 0.95) - 1]
+      })
+    );
+  }
+  const key = randomUUID();
+  for (const [fault, status] of [
+    ['limited', 429],
+    ['timeout', 503],
+    ['db', 503],
+    ['redis', 503]
+  ]) {
+    fail = fault;
+    assert.equal((await request(payload, key)).http, status);
+  }
+  fail = '';
+  assert.equal((await request(payload, key)).http, 201);
+});
