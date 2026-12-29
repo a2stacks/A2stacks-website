@@ -52,7 +52,7 @@ export function initChatbot(userActivity, contactApi) {
     process: { emoji: '🛠', text: 'Want to see our 4-phase scope, staging, and 30-day warranty process?' },
     engineers: {
       emoji: '🤝',
-      text: 'Meet Asutosh Sahu & Ananta Kishore Swain—ask about their engineering work.'
+      text: 'Ask us about source code, launch support and project handover.'
     },
     faq: { emoji: '❓', text: 'Questions on IP ownership, pricing, or timelines? Ask me directly!' },
     contact: {
@@ -139,7 +139,7 @@ export function initChatbot(userActivity, contactApi) {
     }
 
     return {
-      text: `Hello! I am the **A2Stacks Guided Assistant**—a rule-based studio guide for projects led by **Asutosh Sahu** & **Ananta Kishore Swain**.\n\nI can answer questions about services and pricing (**Business Websites starting at ₹5,999**), or help prepare your project brief.`,
+      text: `Hello! I am the **A2Stacks Guided Assistant**—a rule-based studio guide for A2Stacks Technologies.\n\nI can answer questions about services and pricing (**Business Websites starting at ₹5,999**), or help prepare your project brief.`,
       actions: [
         { label: 'View Pricing', action: 'navigate', value: '/pricing' },
         { label: 'Explore Services', action: 'scroll', value: '#services' },
@@ -485,8 +485,7 @@ export function initChatbot(userActivity, contactApi) {
         cadlab: 'Tell me about your CADLAB project',
         timelines: 'What is your project timeline?',
         pricing: 'How does your pricing work?',
-        founders: 'Who are the senior engineers?',
-        engineers: 'Who are the senior engineers?',
+        engineers: 'Tell me about the team',
         ai: 'Can you build AI agents for our business?',
         whatsapp: 'I want to chat with your engineers on WhatsApp'
       };

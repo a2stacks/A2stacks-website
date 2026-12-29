@@ -29,7 +29,7 @@
   .project-showcase-grid,
   .intro-main-grid,
   .contact-grid,
-  .founders-grid,
+  .handover,
   .section-head-split,
   .pricing-grid {
     grid-template-columns: 1fr;
@@ -190,15 +190,6 @@
 
   .mockup-screen {
     padding: 1.1rem;
-  }
-
-  .founder-card-header {
-    align-items: flex-start;
-  }
-
-  .founder-portrait-frame {
-    width: 72px;
-    height: 72px;
   }
 
   .footer-bottom {

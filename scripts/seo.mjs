@@ -39,8 +39,8 @@ const pages = {
     'Plan a custom Android application for customers or field teams, including API integration and mobile workflows.'
   ],
   'case-studies': [
-    'Software Projects and Case Studies',
-    'Explore CADLAB and independent work by our founders across web platforms, Android apps, enterprise systems and AI.'
+    'CADLAB Website Case Study',
+    'See how A2Stacks built a responsive website for CADLAB to showcase geospatial services and route project inquiries.'
   ],
   insights: [
     'Business Software Guides',
@@ -72,8 +72,7 @@ const org = {
     'https://www.instagram.com/a2stacks/',
     'https://x.com/a2stackstech',
     'https://github.com/a2stacks'
-  ],
-  founder: ['Asutosh Sahu', 'Ananta Kishore Swain'].map((name) => ({ '@type': 'Person', name }))
+  ]
 };
 const provider = { '@id': org['@id'] };
 const site = { '@type': 'WebSite', '@id': origin + '/#website', url: origin + '/', name: brand, publisher: provider };
@@ -187,6 +186,8 @@ fs.writeFileSync(
 );
 const out = 'dist/public';
 fs.mkdirSync(out, { recursive: true });
+// Refresh published photos so retired images cannot survive incremental builds.
+fs.rmSync(out + '/assets/photos', { recursive: true, force: true });
 for (const file of [
   'favicon.ico',
   'robots.txt',
@@ -194,5 +195,8 @@ for (const file of [
   'assets',
   ...Object.keys(pages).map((route) => (route ? route + '/' : '') + 'index.html')
 ]) {
-  fs.cpSync(file, out + '/' + file, { recursive: true, filter: (path) => !path.endsWith('.map') });
+  fs.cpSync(file, out + '/' + file, {
+    recursive: true,
+    filter: (path) => !path.endsWith('.map') && !/[\\/]photos[\\/](?!cadlab-home\.jpg$)/.test(path)
+  });
 }
