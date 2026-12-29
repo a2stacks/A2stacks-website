@@ -194,8 +194,7 @@ PROJECT REQUIREMENTS & VISION:
 ${data.message}
 
 -----------------------------------------
-Prepared for A2Stacks Technologies
-Senior Engineers: Asutosh Sahu & Ananta Kishore Swain`;
+Prepared for A2Stacks Technologies`;
   return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
 }
 
@@ -238,7 +237,7 @@ export const KNOWLEDGE_BASE = [
       'about you'
     ],
     reply:
-      'Hello! I am the **A2Stacks Guided Assistant**, a rule-based studio guide helping visitors navigate capabilities, pricing, and project inquiries. Led by **Asutosh Sahu** and **Ananta Kishore Swain**, we build business websites, custom CRM/ERP portals, AI workflows, and Android apps.\n\nHow can I help with your project today?',
+      'Hello! I am the **A2Stacks Guided Assistant**, a rule-based studio guide helping visitors navigate capabilities, pricing, and project inquiries. We build business websites, custom CRM/ERP portals, AI workflows, and Android apps.\n\nHow can I help with your project today?',
     actions: [
       { label: '⚡ Explore Services', action: 'scroll', value: '#services' },
       { label: '₹ Pricing & Models', action: 'navigate', value: '/pricing' },
@@ -310,32 +309,18 @@ export const KNOWLEDGE_BASE = [
   {
     keywords: ['cadlab', 'case study', 'portfolio work', 'proof', 'past project', 'client'],
     reply:
-      'Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where A2Stacks engineered the corporate web architecture and responsive customer inquiry platform.\n\nWe also highlight our leads’ institutional work (Creative Techno College portal, Student Zone Android app, CTC Staff Management System) and independent applied AI projects.',
+      'Our featured client project is **CADLAB** ([cadlab.co.in](https://cadlab.co.in)), where A2Stacks engineered the corporate web architecture and responsive customer inquiry platform..',
     actions: [
       { label: 'Visit CADLAB Live ↗', action: 'cadlab' },
       { label: 'Explore Case Studies', action: 'navigate', value: '/case-studies' }
     ]
   },
   {
-    keywords: [
-      'founder',
-      'founders',
-      'asutosh',
-      'ananta',
-      'sahu',
-      'swain',
-      'team',
-      'who made',
-      'leadership',
-      'engineers',
-      'profiles',
-      'github',
-      'linkedin'
-    ],
+    keywords: ['founder', 'founders', 'team', 'who made', 'leadership', 'engineers', 'profiles', 'github', 'linkedin'],
     reply:
-      '**A2Stacks Technologies** is led directly by our senior engineers:\n\n• **Asutosh Sahu** (Lead Software Architect & Head of Engineering Dept)\n  Profiles: [LinkedIn](https://www.linkedin.com/in/asutosh-sahu-b3219426b/) · [GitHub](https://github.com/Asutosh-0/)\n\n• **Ananta Kishore Swain** (Lead AI & Systems Engineer)\n  Profiles: [LinkedIn](https://www.linkedin.com/in/ananta-kishore-swain-6282472bb/) · [GitHub](https://github.com/ananta12-d) · [Portfolio](https://ananta-portfolio-beta.vercel.app/)\n\nYou work directly with technical leads from scoping through launch.',
+      '**A2Stacks Technologies** is a software engineering company based in Odisha, India. Our team works directly with you from the first project brief through launch and handover.',
     actions: [
-      { label: 'Meet Engineering Team', action: 'scroll', value: '#engineers' },
+      { label: 'Project Handover', action: 'scroll', value: '#engineers' },
       { label: 'Start a Project', action: 'scroll', value: '#contact' }
     ]
   },

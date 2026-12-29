@@ -155,11 +155,10 @@ test.describe('Phase 2 Modernization Quality & Accessibility Checks', () => {
     await page.click('#cadlab3dBtn');
     await expect(page.locator('#cadlabMockupFrame')).toHaveClass(/is-3d/);
 
-    // Portfolio attribution filter
-    await page.click('[data-filter="research"]');
-    await expect(page.locator('#portfolioFilterStatus')).toContainText('Showing 1 of 2');
-    await page.click('[data-filter="all"]');
-    await expect(page.locator('#portfolioFilterStatus')).toContainText('Showing 2 of 2');
+    // Company portfolio and handover
+    await expect(page.locator('#work article')).toHaveCount(1);
+    await expect(page.locator('#engineers dt')).toHaveCount(3);
+    await expect(page.locator('a[href*="linkedin.com/in/"]')).toHaveCount(0);
 
     // Interactive process phase stepper
     await page.click('.process-card[data-phase="03"]');
